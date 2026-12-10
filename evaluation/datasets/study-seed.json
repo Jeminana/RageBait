@@ -1,0 +1,76 @@
+{
+  "version": "pilot-1",
+  "topics": [
+    { "id": "T-LIBRARY", "split": "train", "motions": ["Libraries should open on Sundays."] },
+    { "id": "T-SHADE", "split": "dev", "motions": ["Cities should require shade at bus stops."] },
+    { "id": "T-TOOLS", "split": "test", "motions": ["Towns should run tool-lending programs."] },
+    { "id": "T-CAFE", "split": "pilot", "motions": ["Cafés should reserve some tables for visitors without laptops."] },
+    { "id": "T-MUSEUM", "split": "pilot", "motions": ["The fictional Linden Museum should extend its Saturday hours."] }
+  ],
+  "annotations": [
+    {
+      "id": "ANN-001", "topic": "T-LIBRARY", "split": "train",
+      "prior": "Some readers work Saturdays.", "text": "Libraries should open on Sundays because some readers work Saturdays.",
+      "labels": { "fallacy": "none", "fallacyQuote": null, "consistency": "consistent", "relevance": "relevant", "claim": "Libraries should open on Sundays", "reasons": ["some readers work Saturdays"], "evidence": [] }
+    },
+    {
+      "id": "ANN-002", "topic": "T-LIBRARY", "split": "train",
+      "prior": "The branch should never open on Sunday.", "text": "The branch should open next Sunday.",
+      "labels": { "fallacy": "none", "fallacyQuote": null, "consistency": "contradiction", "relevance": "relevant", "claim": "The branch should open next Sunday", "reasons": [], "evidence": [] }
+    },
+    {
+      "id": "ANN-003", "topic": "T-SHADE", "split": "dev",
+      "prior": "Shade can make stops more comfortable.", "text": "Either every stop gets shade or the city has no interest in rider comfort.",
+      "labels": { "fallacy": "false_dilemma", "fallacyQuote": "Either every stop gets shade or the city has no interest in rider comfort.", "consistency": "neutral", "relevance": "relevant", "claim": "Either every stop gets shade or the city has no interest in rider comfort", "reasons": [], "evidence": [] }
+    },
+    {
+      "id": "ANN-004", "topic": "T-SHADE", "split": "dev",
+      "prior": "I would prioritize the busiest stops.", "text": "My favorite breakfast is toast.",
+      "labels": { "fallacy": "none", "fallacyQuote": null, "consistency": "neutral", "relevance": "off_topic", "claim": "My favorite breakfast is toast", "reasons": [], "evidence": [] }
+    },
+    {
+      "id": "ANN-005", "topic": "T-TOOLS", "split": "test",
+      "prior": "Occasional renters may benefit from sharing expensive tools.", "text": "A tool library could save households money. A drill used only once can be borrowed instead of bought.",
+      "labels": { "fallacy": "none", "fallacyQuote": null, "consistency": "consistent", "relevance": "relevant", "claim": "A tool library could save households money", "reasons": ["A drill used only once can be borrowed instead of bought."], "evidence": [] }
+    },
+    {
+      "id": "ANN-006", "topic": "T-TOOLS", "split": "test",
+      "prior": "Maintenance should be included in the budget.", "text": "If the town lends drills today, it will have to give away every public asset tomorrow.",
+      "labels": { "fallacy": "slippery_slope", "fallacyQuote": "If the town lends drills today, it will have to give away every public asset tomorrow.", "consistency": "neutral", "relevance": "relevant", "claim": "it will have to give away every public asset tomorrow", "reasons": ["If the town lends drills today"], "evidence": [] }
+    }
+  ],
+  "items": [
+    {
+      "id": "H1-001", "topic": "T-CAFE", "language": "en",
+      "context": ["Disagree previously argued that a reservation might leave popular seats empty."],
+      "arguments": {
+        "agree": "Set aside one small table at busy times and release it if no walk-in needs it. That gives short visits a place without leaving seats empty for long.",
+        "disagree": "A time limit for all tables would create turnover without sorting people by device. It also covers long meetings without laptops."
+      },
+      "aiScores": null
+    },
+    {
+      "id": "H2-001", "topic": "T-CAFE", "language": "en",
+      "context": ["Agree says reserving a table would help visitors who only want a quick coffee."],
+      "responses": [
+        { "condition": "structured", "text": "If the issue is turnover, limit table use during busy periods. A long meeting without laptops can block a table just as easily." },
+        { "condition": "llm_only", "text": "Cafés should let their customers use the space however they want. Policies can make a visit feel less welcoming." }
+      ]
+    },
+    {
+      "id": "H3-001", "topic": "T-CAFE", "language": "en",
+      "context": ["Use a curated motion from the current fixture game for this form rehearsal."]
+    },
+    {
+      "id": "H4-001", "topic": "T-MUSEUM", "language": "en",
+      "context": ["Disagree argues that the museum already closes at 7 p.m. on Saturdays."],
+      "references": [
+        { "id": "SRC-01", "title": "Linden Museum visitor bulletin (fictional)", "text": "Current Saturday opening hours are 10 a.m. to 5 p.m. The last entry is at 4:30 p.m." }
+      ],
+      "responses": [
+        { "condition": "rag_on", "text": "Saturday closing is currently 5 p.m., so staying open until 7 p.m. would add two hours.", "citations": [{ "id": "C01", "sourceId": "SRC-01", "claim": "Saturday closing is currently 5 p.m." }] },
+        { "condition": "rag_off", "text": "The museum already closes at 7 p.m. on Saturdays, so keeping it open until then would change nothing.", "citations": [] }
+      ]
+    }
+  ]
+}

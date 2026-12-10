@@ -1,0 +1,34 @@
+{
+  "name": "ragebait",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.18.0" },
+  "scripts": {
+    "dev": "vite",
+    "check": "tsc --noEmit",
+    "test": "node --test --test-isolation=none tests/*.test.mjs",
+    "nlp:analyze": "node evaluation/analysis_scripts/run-nlp.mjs analyze",
+    "nlp:eval": "node evaluation/analysis_scripts/run-nlp.mjs eval",
+    "opponent:compare": "node evaluation/analysis_scripts/run-opponent.mjs",
+    "debate:benchmark": "node evaluation/analysis_scripts/run-debate-modes.mjs",
+    "model:serve": "node scripts/start-local-model.mjs",
+    "model:smoke": "node evaluation/analysis_scripts/smoke-match.mjs",
+    "study:generate": "node evaluation/analysis_scripts/run-study.mjs generate",
+    "study:summary": "node evaluation/analysis_scripts/run-study.mjs summary",
+    "study:blind": "node evaluation/analysis_scripts/run-study.mjs blind",
+    "study:analyze": "node evaluation/analysis_scripts/run-human.mjs",
+    "build": "npm run check && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "typescript": "~5.9.3",
+    "vite": "^8.0.0"
+  }
+}

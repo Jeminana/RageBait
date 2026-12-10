@@ -1,0 +1,298 @@
+{
+  "dataset": "pilot-1",
+  "split": "test",
+  "synthetic": true,
+  "runtime": {
+    "analysis": {
+      "version": "rules-0.2",
+      "labelVersion": "study-seed-pilot-1",
+      "language": "en",
+      "miningLanguages": [
+        "en",
+        "ko",
+        "ms"
+      ],
+      "relevanceThreshold": 0.25,
+      "consistencyThreshold": 0.6,
+      "model": null
+    },
+    "fallback": null
+  },
+  "metrics": {
+    "E1": {
+      "count": 2,
+      "scored": 2,
+      "missing": 0,
+      "accuracy": 1,
+      "macroF1": 1,
+      "byLabel": {
+        "none": {
+          "support": 1,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        "slippery_slope": {
+          "support": 1,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        }
+      },
+      "confusion": {
+        "none": {
+          "none": 1,
+          "slippery_slope": 0
+        },
+        "slippery_slope": {
+          "none": 0,
+          "slippery_slope": 1
+        }
+      }
+    },
+    "E2": {
+      "count": 2,
+      "scored": 2,
+      "missing": 0,
+      "accuracy": 0.5,
+      "macroF1": 0.3333333333333333,
+      "byLabel": {
+        "consistent": {
+          "support": 1,
+          "precision": null,
+          "recall": 0,
+          "f1": 0
+        },
+        "neutral": {
+          "support": 1,
+          "precision": 0.5,
+          "recall": 1,
+          "f1": 0.6666666666666666
+        }
+      },
+      "confusion": {
+        "consistent": {
+          "consistent": 0,
+          "neutral": 1
+        },
+        "neutral": {
+          "consistent": 0,
+          "neutral": 1
+        }
+      }
+    },
+    "E3": {
+      "count": 2,
+      "scored": 2,
+      "missing": 0,
+      "accuracy": 0,
+      "macroF1": 0,
+      "byLabel": {
+        "off_topic": {
+          "support": 0,
+          "precision": 0,
+          "recall": null,
+          "f1": 0
+        },
+        "relevant": {
+          "support": 2,
+          "precision": null,
+          "recall": 0,
+          "f1": 0
+        }
+      },
+      "confusion": {
+        "off_topic": {
+          "off_topic": 0,
+          "relevant": 0
+        },
+        "relevant": {
+          "off_topic": 2,
+          "relevant": 0
+        }
+      }
+    },
+    "E4": {
+      "count": 2,
+      "scored": 2,
+      "missing": 0,
+      "exactMatch": 1,
+      "spans": {
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      },
+      "byField": {
+        "claim": {
+          "precision": 1,
+          "recall": 1,
+          "f1": 1,
+          "exactMatch": 1
+        },
+        "reasons": {
+          "precision": 1,
+          "recall": 1,
+          "f1": 1,
+          "exactMatch": 1
+        },
+        "evidence": {
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "exactMatch": 1
+        }
+      }
+    },
+    "sourceCounts": {
+      "specialized": 10
+    }
+  },
+  "cases": [
+    {
+      "id": "ANN-005",
+      "topic": "T-TOOLS",
+      "split": "test",
+      "text": "A tool library could save households money. A drill used only once can be borrowed instead of bought.",
+      "gold": {
+        "fallacy": "none",
+        "fallacyQuote": null,
+        "consistency": "consistent",
+        "relevance": "relevant",
+        "claim": "A tool library could save households money",
+        "reasons": [
+          "A drill used only once can be borrowed instead of bought."
+        ],
+        "evidence": []
+      },
+      "output": {
+        "version": "rules-0.2",
+        "condition": "structured",
+        "analysis": {
+          "mining": {
+            "source": "specialized",
+            "value": {
+              "claim": {
+                "start": 0,
+                "end": 42,
+                "text": "A tool library could save households money"
+              },
+              "reasons": [
+                {
+                  "start": 44,
+                  "end": 101,
+                  "text": "A drill used only once can be borrowed instead of bought."
+                }
+              ],
+              "evidence": []
+            }
+          },
+          "fallacy": {
+            "source": "specialized",
+            "value": {
+              "label": "none",
+              "span": null
+            }
+          },
+          "consistency": {
+            "source": "specialized",
+            "value": {
+              "label": "neutral",
+              "priorTurnId": null,
+              "priorSpan": null,
+              "currentSpan": null
+            }
+          },
+          "relevance": {
+            "source": "specialized",
+            "value": {
+              "label": "off_topic",
+              "motionScore": 0.2,
+              "opposingScore": null,
+              "opposingTurnId": null
+            }
+          },
+          "claimType": {
+            "source": "specialized",
+            "value": "hypothetical"
+          }
+        },
+        "fallbackEvents": []
+      }
+    },
+    {
+      "id": "ANN-006",
+      "topic": "T-TOOLS",
+      "split": "test",
+      "text": "If the town lends drills today, it will have to give away every public asset tomorrow.",
+      "gold": {
+        "fallacy": "slippery_slope",
+        "fallacyQuote": "If the town lends drills today, it will have to give away every public asset tomorrow.",
+        "consistency": "neutral",
+        "relevance": "relevant",
+        "claim": "it will have to give away every public asset tomorrow",
+        "reasons": [
+          "If the town lends drills today"
+        ],
+        "evidence": []
+      },
+      "output": {
+        "version": "rules-0.2",
+        "condition": "structured",
+        "analysis": {
+          "mining": {
+            "source": "specialized",
+            "value": {
+              "claim": {
+                "start": 32,
+                "end": 85,
+                "text": "it will have to give away every public asset tomorrow"
+              },
+              "reasons": [
+                {
+                  "start": 0,
+                  "end": 30,
+                  "text": "If the town lends drills today"
+                }
+              ],
+              "evidence": []
+            }
+          },
+          "fallacy": {
+            "source": "specialized",
+            "value": {
+              "label": "slippery_slope",
+              "span": {
+                "start": 0,
+                "end": 86,
+                "text": "If the town lends drills today, it will have to give away every public asset tomorrow."
+              }
+            }
+          },
+          "consistency": {
+            "source": "specialized",
+            "value": {
+              "label": "neutral",
+              "priorTurnId": null,
+              "priorSpan": null,
+              "currentSpan": null
+            }
+          },
+          "relevance": {
+            "source": "specialized",
+            "value": {
+              "label": "off_topic",
+              "motionScore": 0.2,
+              "opposingScore": null,
+              "opposingTurnId": null
+            }
+          },
+          "claimType": {
+            "source": "specialized",
+            "value": "mixed"
+          }
+        },
+        "fallbackEvents": []
+      }
+    }
+  ]
+}

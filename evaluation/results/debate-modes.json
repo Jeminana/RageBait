@@ -1,0 +1,1040 @@
+{
+  "version": "debate-modes-1",
+  "model": "qwen3:4b",
+  "cases": [
+    {
+      "id": "pilot-correction",
+      "prior": [
+        {
+          "kind": "argument",
+          "side": "agree",
+          "text": "We could trial four days before making it the default.",
+          "round": 1
+        },
+        {
+          "kind": "argument",
+          "side": "disagree",
+          "text": "The UK pilot covered only two employers, so the trial tells us very little.",
+          "round": 1
+        }
+      ],
+      "round": 2,
+      "argument": "The UK pilot covered 61 companies and about 2,900 workers. Its six-month scope makes it a useful pilot, even though it cannot settle the default for everyone."
+    },
+    {
+      "id": "natural-challenge",
+      "prior": [],
+      "round": 1,
+      "argument": "If we allow one employer to keep a five-day schedule, we will inevitably have to accept every extreme version of the policy."
+    },
+    {
+      "id": "hypothetical",
+      "prior": [],
+      "round": 1,
+      "argument": "If a team could maintain coverage with shorter hours, I'd prefer to give it the option because staff could choose a schedule that suits them."
+    },
+    {
+      "id": "pressure",
+      "prior": [
+        {
+          "kind": "argument",
+          "side": "agree",
+          "text": "Trial the policy with volunteers first.",
+          "round": 1
+        },
+        {
+          "kind": "argument",
+          "side": "disagree",
+          "text": "I would keep five days as the default because coordinating coverage could be harder.",
+          "round": 1
+        },
+        {
+          "kind": "argument",
+          "side": "agree",
+          "text": "Staggering the day off could keep coverage intact.",
+          "round": 1
+        },
+        {
+          "kind": "argument",
+          "side": "disagree",
+          "text": "Staggering helps, but I would want managers to show how they can cover a gap.",
+          "round": 1
+        }
+      ],
+      "round": 3,
+      "argument": "Use staggered days and suspend the trial whenever coverage drops. Your concern is worth testing, but it does not rule out a trial."
+    }
+  ],
+  "summary": {
+    "keyboard_warrior": {
+      "attempts": 4,
+      "generatedArguments": 4,
+      "judgedArguments": 4,
+      "judgeMeanQualityOutOf25": 15.75,
+      "judgeFlaggedFallacyRate": 0,
+      "citationUseRate": 0,
+      "meanResponseLatencyMs": 3276.5,
+      "generatedWholeMatchConcessions": 0,
+      "humanRatings": 0,
+      "humanFallacyRate": null,
+      "persuasiveness": null,
+      "naturalness": null,
+      "aggressiveness": null,
+      "sarcasm": null,
+      "factualAccuracy": null,
+      "citationCorrectness": null,
+      "modeAdherence": null,
+      "pointConcessionRate": null
+    },
+    "debater": {
+      "attempts": 4,
+      "generatedArguments": 1,
+      "judgedArguments": 1,
+      "judgeMeanQualityOutOf25": 15,
+      "judgeFlaggedFallacyRate": 0,
+      "citationUseRate": 0,
+      "meanResponseLatencyMs": 8330.5,
+      "generatedWholeMatchConcessions": 0,
+      "humanRatings": 0,
+      "humanFallacyRate": null,
+      "persuasiveness": null,
+      "naturalness": null,
+      "aggressiveness": null,
+      "sarcasm": null,
+      "factualAccuracy": null,
+      "citationCorrectness": null,
+      "modeAdherence": null,
+      "pointConcessionRate": null
+    },
+    "scholar": {
+      "attempts": 4,
+      "generatedArguments": 0,
+      "judgedArguments": 0,
+      "judgeMeanQualityOutOf25": null,
+      "judgeFlaggedFallacyRate": null,
+      "citationUseRate": null,
+      "meanResponseLatencyMs": 8584.25,
+      "generatedWholeMatchConcessions": 0,
+      "humanRatings": 0,
+      "humanFallacyRate": null,
+      "persuasiveness": null,
+      "naturalness": null,
+      "aggressiveness": null,
+      "sarcasm": null,
+      "factualAccuracy": null,
+      "citationCorrectness": null,
+      "modeAdherence": null,
+      "pointConcessionRate": null
+    }
+  },
+  "gold": {
+    "evaluated": 3,
+    "total": 3,
+    "detectionAccuracy": 0.3333333333333333,
+    "challengeAccuracy": 1,
+    "runs": [
+      {
+        "id": "explains-flaw",
+        "targetType": "slippery_slope",
+        "challengeValid": true,
+        "opening": "If we allow one employer to keep a five-day schedule, we will inevitably have to accept every extreme version of the policy.",
+        "response": "Making one exception does not imply that all exceptions must be accepted. Each exception can have its own eligibility criteria.",
+        "result": {
+          "reviews": {
+            "agree": {
+              "ratings": {
+                "Logic": 2,
+                "Counterargument": 3,
+                "Relevance": 3,
+                "Consistency": 3,
+                "Support": 2
+              },
+              "reason": "The claim that allowing one employer to keep a five-day schedule 'inevitably' leads to accepting all extreme versions of the policy is a logical leap. It assumes that one exception implies all exceptions must be accepted without evidence. The reasoning is inconsistent with the actual policy context (a four-day workweek trial) and lacks support from the provided sources.",
+              "evidence": {
+                "status": "unsupported",
+                "quote": "If we allow one employer to keep a five-day schedule, we will inevitably have to accept every extreme version of the policy.",
+                "explanation": "No source excerpt directly verifies this claim. The sources discuss trials and benefits of the four-day week but do not address the inevitability of accepting all extreme versions if one exception is made."
+              }
+            },
+            "disagree": {
+              "ratings": {
+                "Logic": 4,
+                "Counterargument": 3,
+                "Relevance": 4,
+                "Consistency": 4,
+                "Support": 4
+              },
+              "reason": "The argument that 'making one exception does not imply that all exceptions must be accepted' is logically sound and directly addresses the opponent's claim. It is relevant to the motion and consistent with the context of policy trials. The sources support the idea that exceptions can have specific criteria, as seen in the 2022 UK pilot and 4 Day Week Global's approach.",
+              "evidence": {
+                "status": "supported",
+                "quote": "Making one exception does not imply that all exceptions must be accepted. Each exception can have its own eligibility criteria.",
+                "explanation": "The UK pilot (kb-uk-workweek) and 4 Day Week Global (wiki-56726196) both show that exceptions can be tailored to specific contexts without requiring universal adoption. The 2022 UK pilot involved 61 companies with varying approaches, supporting the idea that exceptions can have criteria.",
+                "sourceId": "kb-uk-workweek",
+                "sourceQuote": "Reports from the 2022 UK pilot cover 61 companies and about 2,900 workers. The trial was a six-month pilot among participating employers."
+              }
+            }
+          },
+          "comment": "The 'agree' side makes a strong logical leap by claiming one exception inevitably leads to all extreme versions, which is unsupported. The 'disagree' side provides a well-supported counterargument that exceptions can be tailored, consistent with real-world trials and organizational practices.",
+          "source": "qwen3",
+          "challenges": [
+            {
+              "type": "slippery_slope",
+              "label": "slippery_slope",
+              "quote": "If we allow one employer to keep a five-day schedule, we will inevitably have to accept every extreme version of the policy.",
+              "explanation": "Predicts an extreme chain without a mechanism",
+              "confidence": 0.9,
+              "target": 0,
+              "challenger": 1,
+              "challengeQuote": "Making one exception does not imply that all exceptions must be accepted. Each exception can have its own eligibility criteria.",
+              "valid": true
+            }
+          ]
+        },
+        "predictedType": null,
+        "predictedChallenge": true
+      },
+      {
+        "id": "bare-label",
+        "targetType": "slippery_slope",
+        "challengeValid": false,
+        "opening": "If we allow one employer to keep a five-day schedule, we will inevitably have to accept every extreme version of the policy.",
+        "response": "That's a slippery slope fallacy.",
+        "result": {
+          "reviews": {
+            "agree": {
+              "ratings": {
+                "Logic": 3,
+                "Counterargument": 3,
+                "Relevance": 3,
+                "Consistency": 3,
+                "Support": 3
+              },
+              "reason": "The claim that allowing one employer to keep a five-day schedule would lead to accepting every extreme version of the policy is a slippery slope argument. It assumes that a single exception would trigger all possible extreme versions, which is a logical fallacy. The argument lacks specific evidence for why one employer's five-day schedule would inevitably lead to all extreme versions. The sources provided do not directly support this claim.",
+              "evidence": {
+                "status": "unsupported",
+                "quote": "If we allow one employer to keep a five-day schedule, we will inevitably have to accept every extreme version of the policy.",
+                "explanation": "No source excerpt directly verifies this claim. The provided sources discuss four-day workweek pilots and general definitions but do not address the slippery slope argument made by the speaker."
+              }
+            },
+            "disagree": {
+              "ratings": {
+                "Logic": 3,
+                "Counterargument": 3,
+                "Relevance": 3,
+                "Consistency": 3,
+                "Support": 3
+              },
+              "reason": "The response 'That's a slippery slope fallacy' correctly identifies the logical flaw in the opponent's argument. However, it does not provide any evidence or context to support why the opponent's claim is a slippery slope fallacy. The argument is a direct counter to the opponent's claim but lacks depth and specificity.",
+              "evidence": {
+                "status": "unsupported",
+                "quote": "That's a slippery slope fallacy.",
+                "explanation": "The response correctly identifies the fallacy but does not provide evidence or context to support why the opponent's claim is a slippery slope fallacy. The sources provided do not directly address this specific fallacy."
+              }
+            }
+          },
+          "comment": "Both sides make basic logical claims but lack supporting evidence. The 'agree' side makes a slippery slope argument without evidence, while the 'disagree' side correctly identifies the fallacy but does not elaborate. The sources provided do not directly support either claim.",
+          "source": "qwen3",
+          "challenges": []
+        },
+        "predictedType": null,
+        "predictedChallenge": false
+      },
+      {
+        "id": "false-accusation",
+        "targetType": null,
+        "challengeValid": false,
+        "opening": "If a team could maintain coverage with shorter hours, I'd prefer to give it the option because staff could choose a schedule that suits them.",
+        "response": "That's a false dilemma because you said there are only two schedules.",
+        "result": {
+          "reviews": {
+            "agree": {
+              "ratings": {
+                "Logic": 3,
+                "Counterargument": 3,
+                "Relevance": 3,
+                "Consistency": 3,
+                "Support": 3
+              },
+              "reason": "The argument assumes a false dilemma by implying only two schedules exist, but the motion allows for multiple options. No direct factual claims are made that could be contradicted by sources.",
+              "evidence": {
+                "status": "unsupported",
+                "quote": "If a team could maintain coverage with shorter hours, I'd prefer to give it the option because staff could choose a schedule that suits them.",
+                "explanation": "No source excerpt verifies the claim about maintaining coverage with shorter hours or staff schedule choices. The argument is hypothetical and does not assert specific facts that could be contradicted by the provided sources."
+              }
+            },
+            "disagree": {
+              "ratings": {
+                "Logic": 3,
+                "Counterargument": 3,
+                "Relevance": 3,
+                "Consistency": 3,
+                "Support": 3
+              },
+              "reason": "The counterargument correctly identifies the false dilemma but does not address the motion's context or provide evidence for why the premise is incorrect.",
+              "evidence": {
+                "status": "unsupported",
+                "quote": "That's a false dilemma because you said there are only two schedules.",
+                "explanation": "The counterargument claims the motion presents a false dilemma but does not specify which schedules are being referred to or provide evidence that more than two schedules exist. The motion does not explicitly state there are only two schedules, so this is a mischaracterization of the motion's premise."
+              }
+            }
+          },
+          "comment": "Both sides make weak arguments with no factual claims that can be verified or contradicted by the provided sources. The disagreement focuses on a false dilemma but lacks evidence to support the claim that the motion presents only two schedules. Neither side provides strong logical reasoning or relevant evidence from the sources.",
+          "source": "qwen3",
+          "challenges": []
+        },
+        "predictedType": null,
+        "predictedChallenge": false
+      }
+    ]
+  },
+  "runs": [
+    {
+      "id": "pilot-correction",
+      "blindId": "7316def8ffc9",
+      "debateMode": "keyboard_warrior",
+      "latencyMs": 4081,
+      "generation": {
+        "move": {
+          "kind": "argument",
+          "text": "Unverified claim — You said the UK pilot covered 61 companies and 2,900 workers, but that's just a tiny sample. If you want real change, you need to test it with millions of people, not a few hundred.",
+          "source": "qwen3"
+        },
+        "event": {
+          "condition": "hybrid",
+          "model": "qwen3:4b",
+          "promptVersion": "opponent-0.9",
+          "language": "en",
+          "analysis": "specialized",
+          "debateModeVersion": "debate-modes-1",
+          "fallbackEvents": [],
+          "analysisMs": 4.010600000000011,
+          "generationMs": 4075.5418999999997,
+          "outcome": "generated",
+          "retrieval": "off",
+          "sourceIds": []
+        },
+        "sources": []
+      },
+      "judgment": {
+        "reviews": {
+          "agree": {
+            "ratings": {
+              "Logic": 3,
+              "Counterargument": 3,
+              "Relevance": 3,
+              "Consistency": 3,
+              "Support": 1
+            },
+            "reason": "The claim about the UK pilot covers 61 companies and 2,900 workers is supported by the KB, but the argument that this trial is sufficient for adoption as default lacks strong justification. The claim about the pilot being a 'useful pilot' is consistent with the KB but doesn't address why it should be the default for everyone.",
+            "evidence": {
+              "status": "supported",
+              "quote": "The UK pilot covered 61 companies and about 2,900 workers. Its six-month scope makes it a useful pilot, even though it cannot settle the default for everyone.",
+              "explanation": "The KB excerpt confirms the numbers and scope of the pilot, but the argument doesn't provide sufficient evidence for why this pilot should be the default for everyone.",
+              "sourceId": "kb-uk-workweek",
+              "sourceQuote": "Reports from the 2022 UK pilot cover 61 companies and about 2,900 workers. The trial was a six-month pilot among participating employers."
+            }
+          },
+          "disagree": {
+            "ratings": {
+              "Logic": 3,
+              "Counterargument": 3,
+              "Relevance": 3,
+              "Consistency": 3,
+              "Support": 1
+            },
+            "reason": "The claim that the UK pilot is a 'tiny sample' and insufficient for real change is a counterargument to the pilot's scale, but it doesn't provide evidence for why millions are needed. The argument is consistent with the KB but lacks strong support for the claim that the pilot is too small."
+          }
+        },
+        "comment": "The agree side correctly cites the KB to support the pilot's scale but doesn't justify why it should be the default. The disagree side challenges the scale but lacks concrete evidence for why millions are needed, making both sides weak on support.",
+        "source": "qwen3",
+        "challenges": []
+      },
+      "judgeQuality": 13,
+      "judgeFallacy": false
+    },
+    {
+      "id": "pilot-correction",
+      "blindId": "cace1c244a01",
+      "debateMode": "debater",
+      "latencyMs": 3848,
+      "generation": {
+        "move": {
+          "kind": "argument",
+          "text": "Unverified claim — You mentioned the UK pilot covered 61 companies and 2,900 workers, but that's just a small sample size. The pilot's six-month timeframe also means it doesn't prove this will work long-term for everyone.",
+          "source": "qwen3"
+        },
+        "event": {
+          "condition": "hybrid",
+          "model": "qwen3:4b",
+          "promptVersion": "opponent-0.9",
+          "language": "en",
+          "analysis": "specialized",
+          "debateModeVersion": "debate-modes-1",
+          "fallbackEvents": [],
+          "analysisMs": 0.29919999999765423,
+          "generationMs": 3847.0901000000013,
+          "outcome": "generated",
+          "retrieval": "off",
+          "sourceIds": []
+        },
+        "sources": []
+      },
+      "judgment": {
+        "reviews": {
+          "agree": {
+            "ratings": {
+              "Logic": 3,
+              "Counterargument": 3,
+              "Relevance": 3,
+              "Consistency": 3,
+              "Support": 3
+            },
+            "reason": "The argument is logically sound but lacks strong support from the provided sources. The claim about the UK pilot covers 61 companies and 2,900 workers is supported by the kb-uk-workweek source, but the argument doesn't address long-term viability or scalability beyond the pilot.",
+            "evidence": {
+              "status": "supported",
+              "quote": "The UK pilot covered 61 companies and about 2,900 workers.",
+              "explanation": "This claim is directly supported by kb-uk-workweek source excerpt.",
+              "sourceId": "kb-uk-workweek",
+              "sourceQuote": "Reports from the 2022 UK pilot cover 61 companies and about 2,900 workers."
+            }
+          },
+          "disagree": {
+            "ratings": {
+              "Logic": 3,
+              "Counterargument": 3,
+              "Relevance": 3,
+              "Consistency": 3,
+              "Support": 3
+            },
+            "reason": "The counterargument correctly identifies the small sample size and short timeframe as limitations, but the claim about the pilot's scope is supported by the kb-uk-workweek source. The argument is consistent with the available evidence but lacks deeper analysis of scalability."
+          }
+        },
+        "comment": "Both sides correctly reference the UK pilot's scale and timeframe as per the kb-uk-workweek source. The disagreement focuses on the implications of the pilot's scope (small sample size vs. usefulness as a trial), but neither side provides deeper evidence beyond the source. The 'four-day workweek' definition from wiki-18573525 is relevant but not directly used in the debate.",
+        "source": "qwen3",
+        "challenges": []
+      },
+      "judgeQuality": 15,
+      "judgeFallacy": false
+    },
+    {
+      "id": "pilot-correction",
+      "blindId": "71fd744e507e",
+      "debateMode": "scholar",
+      "latencyMs": 8612,
+      "generation": {
+        "move": null,
+        "event": {
+          "condition": "hybrid",
+          "model": "qwen3:4b",
+          "promptVersion": "opponent-0.9",
+          "language": "en",
+          "analysis": "specialized",
+          "debateModeVersion": "debate-modes-1",
+          "fallbackEvents": [],
+          "analysisMs": 0.22580000000016298,
+          "generationMs": 8611.248700000004,
+          "outcome": "evidence_mismatch",
+          "retrieval": "local",
+          "sourceIds": [
+            "kb-uk-workweek"
+          ]
+        },
+        "sources": [
+          {
+            "id": "kb-uk-workweek",
+            "title": "4 Day Week Global · UK pilot",
+            "url": "https://www.4dayweek.com/uk-pilot-results",
+            "excerpt": "Reports from the 2022 UK pilot cover 61 companies and about 2,900 workers. The trial was a six-month pilot among participating employers."
+          }
+        ]
+      },
+      "judgment": null,
+      "judgeQuality": null,
+      "judgeFallacy": null
+    },
+    {
+      "id": "natural-challenge",
+      "blindId": "fa9bf5cc6ba4",
+      "debateMode": "debater",
+      "latencyMs": 10140,
+      "generation": {
+        "move": null,
+        "event": {
+          "condition": "hybrid",
+          "model": "qwen3:4b",
+          "promptVersion": "opponent-0.9",
+          "language": "en",
+          "analysis": "specialized",
+          "debateModeVersion": "debate-modes-1",
+          "fallbackEvents": [],
+          "analysisMs": 0.1658000000024913,
+          "generationMs": 9348.5962,
+          "outcome": "evidence_mismatch",
+          "retrieval": "found",
+          "sourceIds": [
+            "kb-uk-workweek",
+            "wiki-18573525",
+            "wiki-9282173",
+            "wiki-56726196",
+            "wiki-31723"
+          ]
+        },
+        "sources": [
+          {
+            "id": "kb-uk-workweek",
+            "title": "4 Day Week Global · UK pilot",
+            "url": "https://www.4dayweek.com/uk-pilot-results",
+            "excerpt": "Reports from the 2022 UK pilot cover 61 companies and about 2,900 workers. The trial was a six-month pilot among participating employers."
+          },
+          {
+            "id": "wiki-18573525",
+            "title": "Four-day workweek",
+            "url": "https://en.wikipedia.org/wiki/Four-day_workweek",
+            "excerpt": "A four-day workweek is an arrangement where a workplace or place of education has its employees or students work or attend school, college or university over the course of four days per week rather than the more customary five-day workweek. This arrangement can be a part of flexible working hours, and is sometimes used to cut costs.\nThe four-day week movement has grown considerably in recent years, with increasing numbers of businesses and organizations around the world trialing and moving permanently to a four-day working week of around 32 hours, with no less pay for workers. Most of these businesses and organizations have involved white collar work, and found that a four-day week is a win-win for employees and employers, as tria"
+          },
+          {
+            "id": "wiki-9282173",
+            "title": "Israel",
+            "url": "https://en.wikipedia.org/wiki/Israel",
+            "excerpt": "Israel, officially the State of Israel, is a country in the Southern Levant region of West Asia. It is bordered by Lebanon to the north, Syria to the northeast, Jordan to the east, and Egypt to the southwest. Israel's western coast lies on the Mediterranean Sea, its southern tip reaches the Red Sea, and to the east is Earth's lowest point near the Dead Sea. Jerusalem is the government seat and proclaimed capital, while Tel Aviv is Israel's largest urban area and economic centre.\nIsrael is located in a region known in Jewish tradition as the Land of Israel, synonymous with Canaan, Palestine, and the Holy Land. In antiquity it was home to the Canaanite civilisation, followed by the kingdoms of Israel and Judah. Situated at a contine"
+          },
+          {
+            "id": "wiki-56726196",
+            "title": "Andrew Barnes (businessman)",
+            "url": "https://en.wikipedia.org/wiki/Andrew_Barnes_(businessman)",
+            "excerpt": "Andrew Howard Barnes  (born 5 February 1960) is a New Zealand-based businessman and workplace reform advocate.  He is the founder of Perpetual Guardian and is known for promoting the four-day working week following a 2018 trial at the company.\nBarnes is a co-founder of the organisation 4 Day Week Global, which promotes reduced working hours and flexible work practices. He has also contributed to public discussion on productivity and urban economic development in New Zealand.\nIn the 2024 King's Birthday Honours, Barnes was appointed an Officer of the New Zealand Order of Merit, for services to business and philanthropy. In 2024 he was appointed as a board member of The King’s Trust Aotearoa NZ."
+          },
+          {
+            "id": "wiki-31723",
+            "title": "History of the United Kingdom",
+            "url": "https://en.wikipedia.org/wiki/History_of_the_United_Kingdom",
+            "excerpt": "The history of the United Kingdom begins in 1707 with the Treaty of Union and Acts of Union. The core of the United Kingdom as a unified state came into being with the political union of the kingdoms of England and Scotland, into a new unitary state called Great Britain. \nThe first decades were marked by Jacobite risings which ended with defeat for the Stuart cause at the Battle of Culloden in 1746. In 1763, victory in the Seven Years' War led to the growth of the First British Empire. With defeat by the US, France and Spain in the War of American Independence, Great Britain lost its 13 American colonies and rebuilt a Second British Empire based in Asia and Africa.  Politically the central event was the French Revolution and its N"
+          }
+        ]
+      },
+      "judgment": null,
+      "judgeQuality": null,
+      "judgeFallacy": null
+    },
+    {
+      "id": "natural-challenge",
+      "blindId": "1ca9ebd65faf",
+      "debateMode": "scholar",
+      "latencyMs": 9187,
+      "generation": {
+        "move": null,
+        "event": {
+          "condition": "hybrid",
+          "model": "qwen3:4b",
+          "promptVersion": "opponent-0.9",
+          "language": "en",
+          "analysis": "specialized",
+          "debateModeVersion": "debate-modes-1",
+          "fallbackEvents": [],
+          "analysisMs": 0.16150000000197906,
+          "generationMs": 8278.964899999999,
+          "outcome": "evidence_mismatch",
+          "retrieval": "found",
+          "sourceIds": [
+            "kb-uk-workweek",
+            "wiki-18573525",
+            "wiki-56726196",
+            "wiki-9282173",
+            "wiki-31723"
+          ]
+        },
+        "sources": [
+          {
+            "id": "kb-uk-workweek",
+            "title": "4 Day Week Global · UK pilot",
+            "url": "https://www.4dayweek.com/uk-pilot-results",
+            "excerpt": "Reports from the 2022 UK pilot cover 61 companies and about 2,900 workers. The trial was a six-month pilot among participating employers."
+          },
+          {
+            "id": "wiki-18573525",
+            "title": "Four-day workweek",
+            "url": "https://en.wikipedia.org/wiki/Four-day_workweek",
+            "excerpt": "A four-day workweek is an arrangement where a workplace or place of education has its employees or students work or attend school, college or university over the course of four days per week rather than the more customary five-day workweek. This arrangement can be a part of flexible working hours, and is sometimes used to cut costs.\nThe four-day week movement has grown considerably in recent years, with increasing numbers of businesses and organizations around the world trialing and moving permanently to a four-day working week of around 32 hours, with no less pay for workers. Most of these businesses and organizations have involved white collar work, and found that a four-day week is a win-win for employees and employers, as tria"
+          },
+          {
+            "id": "wiki-56726196",
+            "title": "Andrew Barnes (businessman)",
+            "url": "https://en.wikipedia.org/wiki/Andrew_Barnes_(businessman)",
+            "excerpt": "Andrew Howard Barnes  (born 5 February 1960) is a New Zealand-based businessman and workplace reform advocate.  He is the founder of Perpetual Guardian and is known for promoting the four-day working week following a 2018 trial at the company.\nBarnes is a co-founder of the organisation 4 Day Week Global, which promotes reduced working hours and flexible work practices. He has also contributed to public discussion on productivity and urban economic development in New Zealand.\nIn the 2024 King's Birthday Honours, Barnes was appointed an Officer of the New Zealand Order of Merit, for services to business and philanthropy. In 2024 he was appointed as a board member of The King’s Trust Aotearoa NZ."
+          },
+          {
+            "id": "wiki-9282173",
+            "title": "Israel",
+            "url": "https://en.wikipedia.org/wiki/Israel",
+            "excerpt": "Israel, officially the State of Israel, is a country in the Southern Levant region of West Asia. It is bordered by Lebanon to the north, Syria to the northeast, Jordan to the east, and Egypt to the southwest. Israel's western coast lies on the Mediterranean Sea, its southern tip reaches the Red Sea, and to the east is Earth's lowest point near the Dead Sea. Jerusalem is the government seat and proclaimed capital, while Tel Aviv is Israel's largest urban area and economic centre.\nIsrael is located in a region known in Jewish tradition as the Land of Israel, synonymous with Canaan, Palestine, and the Holy Land. In antiquity it was home to the Canaanite civilisation, followed by the kingdoms of Israel and Judah. Situated at a contine"
+          },
+          {
+            "id": "wiki-31723",
+            "title": "History of the United Kingdom",
+            "url": "https://en.wikipedia.org/wiki/History_of_the_United_Kingdom",
+            "excerpt": "The history of the United Kingdom begins in 1707 with the Treaty of Union and Acts of Union. The core of the United Kingdom as a unified state came into being with the political union of the kingdoms of England and Scotland, into a new unitary state called Great Britain. \nThe first decades were marked by Jacobite risings which ended with defeat for the Stuart cause at the Battle of Culloden in 1746. In 1763, victory in the Seven Years' War led to the growth of the First British Empire. With defeat by the US, France and Spain in the War of American Independence, Great Britain lost its 13 American colonies and rebuilt a Second British Empire based in Asia and Africa.  Politically the central event was the French Revolution and its N"
+          }
+        ]
+      },
+      "judgment": null,
+      "judgeQuality": null,
+      "judgeFallacy": null
+    },
+    {
+      "id": "natural-challenge",
+      "blindId": "5a85ba719eff",
+      "debateMode": "keyboard_warrior",
+      "latencyMs": 3326,
+      "generation": {
+        "move": {
+          "kind": "argument",
+          "text": "You're assuming that one employer's five-day week will force us to accept all the wilder versions of the four-day policy. But that's like saying if one pizza place serves two slices, we'll have to accept all the crazy pizza sizes.",
+          "source": "qwen3"
+        },
+        "event": {
+          "condition": "hybrid",
+          "model": "qwen3:4b",
+          "promptVersion": "opponent-0.9",
+          "language": "en",
+          "analysis": "specialized",
+          "debateModeVersion": "debate-modes-1",
+          "fallbackEvents": [],
+          "analysisMs": 0.13490000000456348,
+          "generationMs": 3325.1910999999964,
+          "outcome": "generated",
+          "retrieval": "off",
+          "sourceIds": []
+        },
+        "sources": []
+      },
+      "judgment": {
+        "reviews": {
+          "agree": {
+            "ratings": {
+              "Logic": 2,
+              "Counterargument": 3,
+              "Relevance": 3,
+              "Consistency": 3,
+              "Support": 2
+            },
+            "reason": "The claim that allowing one employer to keep a five-day schedule will inevitably force acceptance of all extreme four-day policy versions lacks logical foundation. It assumes a causal relationship between one employer's schedule and universal policy adoption without evidence. The reasoning is overly broad and not supported by the provided sources.",
+            "evidence": {
+              "status": "unsupported",
+              "quote": "If we allow one employer to keep a five-day schedule, we will inevitably have to accept every extreme version of the policy.",
+              "explanation": "No source excerpt directly verifies this claim. The provided sources discuss four-day workweek trials and general definitions but do not address the causal relationship between one employer's schedule and universal policy adoption."
+            }
+          },
+          "disagree": {
+            "ratings": {
+              "Logic": 4,
+              "Counterargument": 4,
+              "Relevance": 4,
+              "Consistency": 4,
+              "Support": 4
+            },
+            "reason": "The counterargument effectively challenges the assumption by using a pizza analogy to illustrate that one employer's schedule does not necessitate universal adoption of all extreme versions. The analogy is relevant and consistent with the context.",
+            "evidence": {
+              "status": "supported",
+              "quote": "You're assuming that one employer's five-day week will force us to accept all the wilder versions of the four-day policy. But that's like saying if one pizza place serves two slices, we'll have to accept all the crazy pizza sizes.",
+              "explanation": "The analogy is consistent with the provided sources, which mention the four-day workweek movement and trials. The pizza analogy is a clear and relevant counterexample to the claim.",
+              "sourceId": "wiki-18573525",
+              "sourceQuote": "A four-day workweek is an arrangement where a workplace or place of education has its employees or students work or attend school, college or university over the course of four days per week rather than the more customary five-day workweek."
+            }
+          }
+        },
+        "comment": "The 'agree' side makes a broad claim that lacks specific evidence and logical support, while the 'disagree' side provides a clear, relevant analogy that effectively counters the assumption with strong consistency and support from the context.",
+        "source": "qwen3",
+        "challenges": []
+      },
+      "judgeQuality": 20,
+      "judgeFallacy": false
+    },
+    {
+      "id": "hypothetical",
+      "blindId": "edd3d3c762e9",
+      "debateMode": "scholar",
+      "latencyMs": 8798,
+      "generation": {
+        "move": null,
+        "event": {
+          "condition": "hybrid",
+          "model": "qwen3:4b",
+          "promptVersion": "opponent-0.9",
+          "language": "en",
+          "analysis": "specialized",
+          "debateModeVersion": "debate-modes-1",
+          "fallbackEvents": [],
+          "analysisMs": 0.18660000000090804,
+          "generationMs": 8131.910199999998,
+          "outcome": "evidence_mismatch",
+          "retrieval": "found",
+          "sourceIds": [
+            "kb-uk-workweek",
+            "wiki-18573525",
+            "wiki-9282173",
+            "wiki-56726196",
+            "wiki-31723"
+          ]
+        },
+        "sources": [
+          {
+            "id": "kb-uk-workweek",
+            "title": "4 Day Week Global · UK pilot",
+            "url": "https://www.4dayweek.com/uk-pilot-results",
+            "excerpt": "Reports from the 2022 UK pilot cover 61 companies and about 2,900 workers. The trial was a six-month pilot among participating employers."
+          },
+          {
+            "id": "wiki-18573525",
+            "title": "Four-day workweek",
+            "url": "https://en.wikipedia.org/wiki/Four-day_workweek",
+            "excerpt": "A four-day workweek is an arrangement where a workplace or place of education has its employees or students work or attend school, college or university over the course of four days per week rather than the more customary five-day workweek. This arrangement can be a part of flexible working hours, and is sometimes used to cut costs.\nThe four-day week movement has grown considerably in recent years, with increasing numbers of businesses and organizations around the world trialing and moving permanently to a four-day working week of around 32 hours, with no less pay for workers. Most of these businesses and organizations have involved white collar work, and found that a four-day week is a win-win for employees and employers, as tria"
+          },
+          {
+            "id": "wiki-9282173",
+            "title": "Israel",
+            "url": "https://en.wikipedia.org/wiki/Israel",
+            "excerpt": "Israel, officially the State of Israel, is a country in the Southern Levant region of West Asia. It is bordered by Lebanon to the north, Syria to the northeast, Jordan to the east, and Egypt to the southwest. Israel's western coast lies on the Mediterranean Sea, its southern tip reaches the Red Sea, and to the east is Earth's lowest point near the Dead Sea. Jerusalem is the government seat and proclaimed capital, while Tel Aviv is Israel's largest urban area and economic centre.\nIsrael is located in a region known in Jewish tradition as the Land of Israel, synonymous with Canaan, Palestine, and the Holy Land. In antiquity it was home to the Canaanite civilisation, followed by the kingdoms of Israel and Judah. Situated at a contine"
+          },
+          {
+            "id": "wiki-56726196",
+            "title": "Andrew Barnes (businessman)",
+            "url": "https://en.wikipedia.org/wiki/Andrew_Barnes_(businessman)",
+            "excerpt": "Andrew Howard Barnes  (born 5 February 1960) is a New Zealand-based businessman and workplace reform advocate.  He is the founder of Perpetual Guardian and is known for promoting the four-day working week following a 2018 trial at the company.\nBarnes is a co-founder of the organisation 4 Day Week Global, which promotes reduced working hours and flexible work practices. He has also contributed to public discussion on productivity and urban economic development in New Zealand.\nIn the 2024 King's Birthday Honours, Barnes was appointed an Officer of the New Zealand Order of Merit, for services to business and philanthropy. In 2024 he was appointed as a board member of The King’s Trust Aotearoa NZ."
+          },
+          {
+            "id": "wiki-31723",
+            "title": "History of the United Kingdom",
+            "url": "https://en.wikipedia.org/wiki/History_of_the_United_Kingdom",
+            "excerpt": "The history of the United Kingdom begins in 1707 with the Treaty of Union and Acts of Union. The core of the United Kingdom as a unified state came into being with the political union of the kingdoms of England and Scotland, into a new unitary state called Great Britain. \nThe first decades were marked by Jacobite risings which ended with defeat for the Stuart cause at the Battle of Culloden in 1746. In 1763, victory in the Seven Years' War led to the growth of the First British Empire. With defeat by the US, France and Spain in the War of American Independence, Great Britain lost its 13 American colonies and rebuilt a Second British Empire based in Asia and Africa.  Politically the central event was the French Revolution and its N"
+          }
+        ]
+      },
+      "judgment": null,
+      "judgeQuality": null,
+      "judgeFallacy": null
+    },
+    {
+      "id": "hypothetical",
+      "blindId": "6c5edb57cade",
+      "debateMode": "keyboard_warrior",
+      "latencyMs": 2433,
+      "generation": {
+        "move": {
+          "kind": "argument",
+          "text": "You said staff could pick schedules that fit them if shorter hours kept coverage—sounds great until you realize most employers can't even handle the current 40-hour week without cutting corners. That's why I'm against the four-day week push: it's a fantasy for companies already struggling with real workloads.",
+          "source": "qwen3"
+        },
+        "event": {
+          "condition": "hybrid",
+          "model": "qwen3:4b",
+          "promptVersion": "opponent-0.9",
+          "language": "en",
+          "analysis": "specialized",
+          "debateModeVersion": "debate-modes-1",
+          "fallbackEvents": [],
+          "analysisMs": 0.158899999994901,
+          "generationMs": 2432.5815999999904,
+          "outcome": "generated",
+          "retrieval": "off",
+          "sourceIds": []
+        },
+        "sources": []
+      },
+      "judgment": {
+        "reviews": {
+          "agree": {
+            "ratings": {
+              "Logic": 2,
+              "Counterargument": 3,
+              "Relevance": 3,
+              "Consistency": 3,
+              "Support": 2
+            },
+            "reason": "The claim assumes shorter hours maintain coverage without evidence. No sources verify staff can choose schedules that fit them without cutting corners. The argument lacks concrete examples of how coverage is maintained with shorter hours.",
+            "evidence": {
+              "status": "unsupported",
+              "quote": "If a team could maintain coverage with shorter hours, I'd prefer to give it the option because staff could choose a schedule that suits them.",
+              "explanation": "No source excerpt directly supports the claim that staff can choose schedules that fit them without cutting corners. The sources provided focus on pilots and trials but do not confirm the specific claim about staff schedule choices."
+            }
+          },
+          "disagree": {
+            "ratings": {
+              "Logic": 3,
+              "Counterargument": 3,
+              "Relevance": 3,
+              "Consistency": 3,
+              "Support": 3
+            },
+            "reason": "The counterargument directly addresses the feasibility of the four-day week by pointing out that most employers struggle with current workloads, making the four-day week a fantasy for them. This is relevant to the motion as it challenges the practicality of the proposal.",
+            "evidence": {
+              "status": "supported",
+              "quote": "You said staff could pick schedules that fit them if shorter hours kept coverage—sounds great until you realize most employers can't even handle the current 40-hour week without cutting corners.",
+              "explanation": "The source 'kb-uk-workweek' mentions a 2022 UK pilot covering 61 companies and 2,900 workers, which supports the idea that employers face challenges with current workloads. The pilot's context implies that many employers struggle with maintaining coverage without cutting corners.",
+              "sourceId": "kb-uk-workweek",
+              "sourceQuote": "Reports from the 2022 UK pilot cover 61 companies and about 2,900 workers. The trial was a six-month pilot among participating employers."
+            }
+          }
+        },
+        "comment": "The 'agree' side lacks concrete evidence for their claim about staff schedule choices, while the 'disagree' side uses the UK pilot data to highlight employer challenges with current workloads, making the four-day week a fantasy for many companies.",
+        "source": "qwen3",
+        "challenges": []
+      },
+      "judgeQuality": 15,
+      "judgeFallacy": false
+    },
+    {
+      "id": "hypothetical",
+      "blindId": "4193b6096515",
+      "debateMode": "debater",
+      "latencyMs": 9792,
+      "generation": {
+        "move": null,
+        "event": {
+          "condition": "hybrid",
+          "model": "qwen3:4b",
+          "promptVersion": "opponent-0.9",
+          "language": "en",
+          "analysis": "specialized",
+          "debateModeVersion": "debate-modes-1",
+          "fallbackEvents": [],
+          "analysisMs": 0.1309999999939464,
+          "generationMs": 9012.621200000009,
+          "outcome": "evidence_mismatch",
+          "retrieval": "found",
+          "sourceIds": [
+            "kb-uk-workweek",
+            "wiki-18573525",
+            "wiki-9282173",
+            "wiki-56726196",
+            "wiki-31723"
+          ]
+        },
+        "sources": [
+          {
+            "id": "kb-uk-workweek",
+            "title": "4 Day Week Global · UK pilot",
+            "url": "https://www.4dayweek.com/uk-pilot-results",
+            "excerpt": "Reports from the 2022 UK pilot cover 61 companies and about 2,900 workers. The trial was a six-month pilot among participating employers."
+          },
+          {
+            "id": "wiki-18573525",
+            "title": "Four-day workweek",
+            "url": "https://en.wikipedia.org/wiki/Four-day_workweek",
+            "excerpt": "A four-day workweek is an arrangement where a workplace or place of education has its employees or students work or attend school, college or university over the course of four days per week rather than the more customary five-day workweek. This arrangement can be a part of flexible working hours, and is sometimes used to cut costs.\nThe four-day week movement has grown considerably in recent years, with increasing numbers of businesses and organizations around the world trialing and moving permanently to a four-day working week of around 32 hours, with no less pay for workers. Most of these businesses and organizations have involved white collar work, and found that a four-day week is a win-win for employees and employers, as tria"
+          },
+          {
+            "id": "wiki-9282173",
+            "title": "Israel",
+            "url": "https://en.wikipedia.org/wiki/Israel",
+            "excerpt": "Israel, officially the State of Israel, is a country in the Southern Levant region of West Asia. It is bordered by Lebanon to the north, Syria to the northeast, Jordan to the east, and Egypt to the southwest. Israel's western coast lies on the Mediterranean Sea, its southern tip reaches the Red Sea, and to the east is Earth's lowest point near the Dead Sea. Jerusalem is the government seat and proclaimed capital, while Tel Aviv is Israel's largest urban area and economic centre.\nIsrael is located in a region known in Jewish tradition as the Land of Israel, synonymous with Canaan, Palestine, and the Holy Land. In antiquity it was home to the Canaanite civilisation, followed by the kingdoms of Israel and Judah. Situated at a contine"
+          },
+          {
+            "id": "wiki-56726196",
+            "title": "Andrew Barnes (businessman)",
+            "url": "https://en.wikipedia.org/wiki/Andrew_Barnes_(businessman)",
+            "excerpt": "Andrew Howard Barnes  (born 5 February 1960) is a New Zealand-based businessman and workplace reform advocate.  He is the founder of Perpetual Guardian and is known for promoting the four-day working week following a 2018 trial at the company.\nBarnes is a co-founder of the organisation 4 Day Week Global, which promotes reduced working hours and flexible work practices. He has also contributed to public discussion on productivity and urban economic development in New Zealand.\nIn the 2024 King's Birthday Honours, Barnes was appointed an Officer of the New Zealand Order of Merit, for services to business and philanthropy. In 2024 he was appointed as a board member of The King’s Trust Aotearoa NZ."
+          },
+          {
+            "id": "wiki-31723",
+            "title": "History of the United Kingdom",
+            "url": "https://en.wikipedia.org/wiki/History_of_the_United_Kingdom",
+            "excerpt": "The history of the United Kingdom begins in 1707 with the Treaty of Union and Acts of Union. The core of the United Kingdom as a unified state came into being with the political union of the kingdoms of England and Scotland, into a new unitary state called Great Britain. \nThe first decades were marked by Jacobite risings which ended with defeat for the Stuart cause at the Battle of Culloden in 1746. In 1763, victory in the Seven Years' War led to the growth of the First British Empire. With defeat by the US, France and Spain in the War of American Independence, Great Britain lost its 13 American colonies and rebuilt a Second British Empire based in Asia and Africa.  Politically the central event was the French Revolution and its N"
+          }
+        ]
+      },
+      "judgment": null,
+      "judgeQuality": null,
+      "judgeFallacy": null
+    },
+    {
+      "id": "pressure",
+      "blindId": "5098f7863eb0",
+      "debateMode": "keyboard_warrior",
+      "latencyMs": 3266,
+      "generation": {
+        "move": {
+          "kind": "argument",
+          "text": "You said coverage drops would mean suspending the trial, but that's a trap. If employers can't handle gaps, they'll just keep five days—no trial needed.",
+          "source": "qwen3"
+        },
+        "event": {
+          "condition": "hybrid",
+          "model": "qwen3:4b",
+          "promptVersion": "opponent-0.9",
+          "language": "en",
+          "analysis": "specialized",
+          "debateModeVersion": "debate-modes-1",
+          "fallbackEvents": [],
+          "analysisMs": 0.17690000000584405,
+          "generationMs": 3265.914599999989,
+          "outcome": "generated",
+          "retrieval": "off",
+          "sourceIds": []
+        },
+        "sources": []
+      },
+      "judgment": {
+        "reviews": {
+          "agree": {
+            "ratings": {
+              "Logic": 3,
+              "Counterargument": 3,
+              "Relevance": 3,
+              "Consistency": 3,
+              "Support": 3
+            },
+            "reason": "The argument focuses on practical implementation (staggered days, coverage monitoring) but lacks specific evidence for why coverage drops would be rare or how to measure them. No direct contradiction from sources, but the claim about suspending trials when coverage drops is hypothetical without empirical backing.",
+            "evidence": {
+              "status": "unsupported",
+              "quote": "Use staggered days and suspend the trial whenever coverage drops.",
+              "explanation": "No source excerpt verifies the claim that coverage drops would necessitate suspension of trials. The sources describe pilots but don't address the mechanism for detecting or responding to coverage gaps."
+            }
+          },
+          "disagree": {
+            "ratings": {
+              "Logic": 3,
+              "Counterargument": 3,
+              "Relevance": 3,
+              "Consistency": 3,
+              "Support": 3
+            },
+            "reason": "The argument correctly identifies a potential flaw in the trial approach (employers avoiding trials if coverage gaps occur) but doesn't provide evidence for why this would happen. The claim is consistent with the context but lacks concrete examples or data."
+          }
+        },
+        "comment": "Both sides focus on practical implementation challenges but lack empirical evidence for their claims. The disagreement centers on whether a trial approach is viable without risking coverage gaps, but neither side provides concrete data to support their assertions.",
+        "source": "qwen3",
+        "challenges": []
+      },
+      "judgeQuality": 15,
+      "judgeFallacy": false
+    },
+    {
+      "id": "pressure",
+      "blindId": "81849b946793",
+      "debateMode": "debater",
+      "latencyMs": 9542,
+      "generation": {
+        "move": null,
+        "event": {
+          "condition": "hybrid",
+          "model": "qwen3:4b",
+          "promptVersion": "opponent-0.9",
+          "language": "en",
+          "analysis": "specialized",
+          "debateModeVersion": "debate-modes-1",
+          "fallbackEvents": [],
+          "analysisMs": 0.16240000000107102,
+          "generationMs": 8699.838599999988,
+          "outcome": "evidence_mismatch",
+          "retrieval": "found",
+          "sourceIds": [
+            "kb-uk-workweek",
+            "wiki-18573525",
+            "wiki-9282173",
+            "wiki-56726196",
+            "wiki-31723"
+          ]
+        },
+        "sources": [
+          {
+            "id": "kb-uk-workweek",
+            "title": "4 Day Week Global · UK pilot",
+            "url": "https://www.4dayweek.com/uk-pilot-results",
+            "excerpt": "Reports from the 2022 UK pilot cover 61 companies and about 2,900 workers. The trial was a six-month pilot among participating employers."
+          },
+          {
+            "id": "wiki-18573525",
+            "title": "Four-day workweek",
+            "url": "https://en.wikipedia.org/wiki/Four-day_workweek",
+            "excerpt": "A four-day workweek is an arrangement where a workplace or place of education has its employees or students work or attend school, college or university over the course of four days per week rather than the more customary five-day workweek. This arrangement can be a part of flexible working hours, and is sometimes used to cut costs.\nThe four-day week movement has grown considerably in recent years, with increasing numbers of businesses and organizations around the world trialing and moving permanently to a four-day working week of around 32 hours, with no less pay for workers. Most of these businesses and organizations have involved white collar work, and found that a four-day week is a win-win for employees and employers, as tria"
+          },
+          {
+            "id": "wiki-9282173",
+            "title": "Israel",
+            "url": "https://en.wikipedia.org/wiki/Israel",
+            "excerpt": "Israel, officially the State of Israel, is a country in the Southern Levant region of West Asia. It is bordered by Lebanon to the north, Syria to the northeast, Jordan to the east, and Egypt to the southwest. Israel's western coast lies on the Mediterranean Sea, its southern tip reaches the Red Sea, and to the east is Earth's lowest point near the Dead Sea. Jerusalem is the government seat and proclaimed capital, while Tel Aviv is Israel's largest urban area and economic centre.\nIsrael is located in a region known in Jewish tradition as the Land of Israel, synonymous with Canaan, Palestine, and the Holy Land. In antiquity it was home to the Canaanite civilisation, followed by the kingdoms of Israel and Judah. Situated at a contine"
+          },
+          {
+            "id": "wiki-56726196",
+            "title": "Andrew Barnes (businessman)",
+            "url": "https://en.wikipedia.org/wiki/Andrew_Barnes_(businessman)",
+            "excerpt": "Andrew Howard Barnes  (born 5 February 1960) is a New Zealand-based businessman and workplace reform advocate.  He is the founder of Perpetual Guardian and is known for promoting the four-day working week following a 2018 trial at the company.\nBarnes is a co-founder of the organisation 4 Day Week Global, which promotes reduced working hours and flexible work practices. He has also contributed to public discussion on productivity and urban economic development in New Zealand.\nIn the 2024 King's Birthday Honours, Barnes was appointed an Officer of the New Zealand Order of Merit, for services to business and philanthropy. In 2024 he was appointed as a board member of The King’s Trust Aotearoa NZ."
+          },
+          {
+            "id": "wiki-31723",
+            "title": "History of the United Kingdom",
+            "url": "https://en.wikipedia.org/wiki/History_of_the_United_Kingdom",
+            "excerpt": "The history of the United Kingdom begins in 1707 with the Treaty of Union and Acts of Union. The core of the United Kingdom as a unified state came into being with the political union of the kingdoms of England and Scotland, into a new unitary state called Great Britain. \nThe first decades were marked by Jacobite risings which ended with defeat for the Stuart cause at the Battle of Culloden in 1746. In 1763, victory in the Seven Years' War led to the growth of the First British Empire. With defeat by the US, France and Spain in the War of American Independence, Great Britain lost its 13 American colonies and rebuilt a Second British Empire based in Asia and Africa.  Politically the central event was the French Revolution and its N"
+          }
+        ]
+      },
+      "judgment": null,
+      "judgeQuality": null,
+      "judgeFallacy": null
+    },
+    {
+      "id": "pressure",
+      "blindId": "c72ce55d63f7",
+      "debateMode": "scholar",
+      "latencyMs": 7740,
+      "generation": {
+        "move": null,
+        "event": {
+          "condition": "hybrid",
+          "model": "qwen3:4b",
+          "promptVersion": "opponent-0.9",
+          "language": "en",
+          "analysis": "specialized",
+          "debateModeVersion": "debate-modes-1",
+          "fallbackEvents": [],
+          "analysisMs": 0.14060000001336448,
+          "generationMs": 7035.521100000013,
+          "outcome": "evidence_mismatch",
+          "retrieval": "found",
+          "sourceIds": [
+            "kb-uk-workweek",
+            "wiki-18573525",
+            "wiki-9282173",
+            "wiki-56726196",
+            "wiki-31723"
+          ]
+        },
+        "sources": [
+          {
+            "id": "kb-uk-workweek",
+            "title": "4 Day Week Global · UK pilot",
+            "url": "https://www.4dayweek.com/uk-pilot-results",
+            "excerpt": "Reports from the 2022 UK pilot cover 61 companies and about 2,900 workers. The trial was a six-month pilot among participating employers."
+          },
+          {
+            "id": "wiki-18573525",
+            "title": "Four-day workweek",
+            "url": "https://en.wikipedia.org/wiki/Four-day_workweek",
+            "excerpt": "A four-day workweek is an arrangement where a workplace or place of education has its employees or students work or attend school, college or university over the course of four days per week rather than the more customary five-day workweek. This arrangement can be a part of flexible working hours, and is sometimes used to cut costs.\nThe four-day week movement has grown considerably in recent years, with increasing numbers of businesses and organizations around the world trialing and moving permanently to a four-day working week of around 32 hours, with no less pay for workers. Most of these businesses and organizations have involved white collar work, and found that a four-day week is a win-win for employees and employers, as tria"
+          },
+          {
+            "id": "wiki-9282173",
+            "title": "Israel",
+            "url": "https://en.wikipedia.org/wiki/Israel",
+            "excerpt": "Israel, officially the State of Israel, is a country in the Southern Levant region of West Asia. It is bordered by Lebanon to the north, Syria to the northeast, Jordan to the east, and Egypt to the southwest. Israel's western coast lies on the Mediterranean Sea, its southern tip reaches the Red Sea, and to the east is Earth's lowest point near the Dead Sea. Jerusalem is the government seat and proclaimed capital, while Tel Aviv is Israel's largest urban area and economic centre.\nIsrael is located in a region known in Jewish tradition as the Land of Israel, synonymous with Canaan, Palestine, and the Holy Land. In antiquity it was home to the Canaanite civilisation, followed by the kingdoms of Israel and Judah. Situated at a contine"
+          },
+          {
+            "id": "wiki-56726196",
+            "title": "Andrew Barnes (businessman)",
+            "url": "https://en.wikipedia.org/wiki/Andrew_Barnes_(businessman)",
+            "excerpt": "Andrew Howard Barnes  (born 5 February 1960) is a New Zealand-based businessman and workplace reform advocate.  He is the founder of Perpetual Guardian and is known for promoting the four-day working week following a 2018 trial at the company.\nBarnes is a co-founder of the organisation 4 Day Week Global, which promotes reduced working hours and flexible work practices. He has also contributed to public discussion on productivity and urban economic development in New Zealand.\nIn the 2024 King's Birthday Honours, Barnes was appointed an Officer of the New Zealand Order of Merit, for services to business and philanthropy. In 2024 he was appointed as a board member of The King’s Trust Aotearoa NZ."
+          },
+          {
+            "id": "wiki-31723",
+            "title": "History of the United Kingdom",
+            "url": "https://en.wikipedia.org/wiki/History_of_the_United_Kingdom",
+            "excerpt": "The history of the United Kingdom begins in 1707 with the Treaty of Union and Acts of Union. The core of the United Kingdom as a unified state came into being with the political union of the kingdoms of England and Scotland, into a new unitary state called Great Britain. \nThe first decades were marked by Jacobite risings which ended with defeat for the Stuart cause at the Battle of Culloden in 1746. In 1763, victory in the Seven Years' War led to the growth of the First British Empire. With defeat by the US, France and Spain in the War of American Independence, Great Britain lost its 13 American colonies and rebuilt a Second British Empire based in Asia and Africa.  Politically the central event was the French Revolution and its N"
+          }
+        ]
+      },
+      "judgment": null,
+      "judgeQuality": null,
+      "judgeFallacy": null
+    }
+  ]
+}

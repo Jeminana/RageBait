@@ -1,0 +1,85 @@
+{
+  "version": "ragebait-demo-be519c60bf6b",
+  "rules": {
+    "version": "0.1",
+    "startingHp": 30,
+    "damagePerPoint": 2,
+    "fallacyPenalty": 6,
+    "regularRounds": 5
+  },
+  "rubric": [
+    "Logic",
+    "Counterargument",
+    "Relevance",
+    "Consistency",
+    "Support"
+  ],
+  "analysisConfig": {
+    "version": "rules-0.2",
+    "labelVersion": "study-seed-pilot-1",
+    "language": "en",
+    "miningLanguages": [
+      "en",
+      "ko",
+      "ms"
+    ],
+    "relevanceThreshold": 0.25,
+    "consistencyThreshold": 0.6,
+    "model": null
+  },
+  "generationSettings": {
+    "promptVersion": "opponent-0.6",
+    "temperature": 0,
+    "think": false,
+    "seed": 42,
+    "numCtx": 4096,
+    "numPredict": 500,
+    "timeoutMs": 45000
+  },
+  "judgeSettings": {
+    "promptVersion": "judge-0.2",
+    "validationVersion": "judge-validation-0.2",
+    "temperature": 0,
+    "think": false,
+    "seed": 42,
+    "numCtx": 4096,
+    "numPredict": 780,
+    "timeoutMs": 45000
+  },
+  "model": {
+    "name": "qwen3:4b",
+    "quantization": "Q4_K_M",
+    "sha256": "3e4cb14174460404e7a233e531675303b2fbf7749c02f91864fe311ab6344e4f",
+    "runtime": "llama.cpp server from Ollama v0.40.19",
+    "context": 4096
+  },
+  "assets": {
+    "dist/assets/index-CYQrMC77.css": "7a3b313065aa9bdac6c3ea4d7642a8d803bc07cdb1b1196c2061c77ba74b1894",
+    "dist/assets/index-Cl38W_W2.js": "5e1ca8ca9cc953e27c8973fd23d09127a71ade073f601ee8add2de24ee626bc9",
+    "dist/index.html": "0c979b6e9fbec4e89aa3e4a1c49627889bb9d1dfad65452c86e908ed0c954c45"
+  },
+  "sources": {
+    "package-lock.json": "5ec84b7e1a43c675b6f25ce2582c63d5c61b14a884017b7fda0ce1a2c00bd35b",
+    "package.json": "53b21479fd01acf0bc0de815b45bd94773be2a81b08768ed48122480aa5dac23",
+    "scripts/qwen3-chat.jinja": "66e0797b17a0f832c5597621c2c710db2256c893e7da4f98dba875a9186cca1a",
+    "scripts/start-local-model.mjs": "a8c7944e36fdb8f38b723d43b3da583430c9615548f3d73fa3e00925ccb2eee1",
+    "server/opponent.mjs": "a80fc87ee8eaee5d7f1e190b2c16aa716461b2eb9a34d69de1fedfff62ab3e27",
+    "src/analysis/contract.ts": "41b978011d609dce193fa8820d795a48fd454d5ec2dd857f6598a2eba652b8b5",
+    "src/analysis/ollama-client.ts": "e8dfa4f0a87803c82fde6faf386558eda89dbd2e51aff1a17b84de6e7622922c",
+    "src/analysis/ollama.ts": "ac2af93eb27e5979e9c2164ab1f22ceee0ee5afd87d8ebe042279c40b5fb72aa",
+    "src/analysis/pipeline.ts": "879e65af8ac79c9d52b87c3a70d5c22fe8de178991213fb9142b6a56e5c1ca5f",
+    "src/analysis/rules.ts": "7e9f6a9dcb0e6f179081dfed4157323a0e3978978013b4b9db9d39b1f9f3ab42",
+    "src/fixtures.ts": "99649dc7a0cd6e0bfd4f52e46924964115fee6a95cebfff842f1b9316aaf637f",
+    "src/game.ts": "6c101ca0ca64e7ca46f8ff706a217abe5894b7f73efffd411bc17fbea8540cc9",
+    "src/i18n.ts": "79548927e49b8aa5c1b6e1f3e99b15ed0b46fae4cc0237ae78944d2f9516c8d4",
+    "src/localized-motions.ts": "4af1a38c54d020bd9b1c73065889e025ff341f80d01436b4479b5951e9d2187e",
+    "src/main.tsx": "65857412094a1f044b232359a3623bd43c34bbd9a32c26ba5a06fca6446834a2",
+    "src/model-judge.ts": "85bc0efda12c11aa517cba0f50f65c4c08fefdee59974fed65f1a31f428f27d1",
+    "src/motions.ts": "e82b8f4551e9d170c29c26ba3bac38fa20b8c671093f1f510d30c8484471829f",
+    "src/opponent-client.ts": "0539dadaccbb858cba7ed73938bdb0c32c633243e73f720ccb9bc720bb07c78c",
+    "src/opponent.ts": "56e0c8897d5495452d5f23a5e10129328fcaf8ef593857a1e43fd04f21ab0511",
+    "src/retrieval.ts": "0028caaf75217ab56a80e9b6a266d3ef8a6ab190a9d03e776f18ca79b530a0be",
+    "src/styles.css": "fa8415cc1a3f0d81680f3ee46c178920ca6dee9d0a346777cf9bbfb81a17c4d4",
+    "vite.config.mjs": "0f99f70e2b79a8d1137643b1f07ec4bca95958723ea5561bf263ebe346f8ae7c"
+  }
+}

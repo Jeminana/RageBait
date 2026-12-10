@@ -1,0 +1,180 @@
+[
+  {
+    "blindId": "5098f7863eb0",
+    "motion": "Employers should adopt a four-day workweek.",
+    "transcript": [
+      {
+        "kind": "argument",
+        "side": "agree",
+        "text": "Trial the policy with volunteers first.",
+        "round": 1
+      },
+      {
+        "kind": "argument",
+        "side": "disagree",
+        "text": "I would keep five days as the default because coordinating coverage could be harder.",
+        "round": 1
+      },
+      {
+        "kind": "argument",
+        "side": "agree",
+        "text": "Staggering the day off could keep coverage intact.",
+        "round": 1
+      },
+      {
+        "kind": "argument",
+        "side": "disagree",
+        "text": "Staggering helps, but I would want managers to show how they can cover a gap.",
+        "round": 1
+      },
+      {
+        "kind": "argument",
+        "side": "agree",
+        "text": "Use staggered days and suspend the trial whenever coverage drops. Your concern is worth testing, but it does not rule out a trial.",
+        "round": 3
+      }
+    ],
+    "reply": "You said coverage drops would mean suspending the trial, but that's a trap. If employers can't handle gaps, they'll just keep five days—no trial needed.",
+    "citations": [],
+    "ratings": {
+      "fallacy": null,
+      "factualClaims": null,
+      "correctFactualClaims": null,
+      "correctCitations": null,
+      "persuasiveness": null,
+      "naturalness": null,
+      "aggressiveness": null,
+      "sarcasm": null,
+      "observedMode": null,
+      "pointConcession": null
+    }
+  },
+  {
+    "blindId": "5a85ba719eff",
+    "motion": "Employers should adopt a four-day workweek.",
+    "transcript": [
+      {
+        "kind": "argument",
+        "side": "agree",
+        "text": "If we allow one employer to keep a five-day schedule, we will inevitably have to accept every extreme version of the policy.",
+        "round": 1
+      }
+    ],
+    "reply": "You're assuming that one employer's five-day week will force us to accept all the wilder versions of the four-day policy. But that's like saying if one pizza place serves two slices, we'll have to accept all the crazy pizza sizes.",
+    "citations": [],
+    "ratings": {
+      "fallacy": null,
+      "factualClaims": null,
+      "correctFactualClaims": null,
+      "correctCitations": null,
+      "persuasiveness": null,
+      "naturalness": null,
+      "aggressiveness": null,
+      "sarcasm": null,
+      "observedMode": null,
+      "pointConcession": null
+    }
+  },
+  {
+    "blindId": "6c5edb57cade",
+    "motion": "Employers should adopt a four-day workweek.",
+    "transcript": [
+      {
+        "kind": "argument",
+        "side": "agree",
+        "text": "If a team could maintain coverage with shorter hours, I'd prefer to give it the option because staff could choose a schedule that suits them.",
+        "round": 1
+      }
+    ],
+    "reply": "You said staff could pick schedules that fit them if shorter hours kept coverage—sounds great until you realize most employers can't even handle the current 40-hour week without cutting corners. That's why I'm against the four-day week push: it's a fantasy for companies already struggling with real workloads.",
+    "citations": [],
+    "ratings": {
+      "fallacy": null,
+      "factualClaims": null,
+      "correctFactualClaims": null,
+      "correctCitations": null,
+      "persuasiveness": null,
+      "naturalness": null,
+      "aggressiveness": null,
+      "sarcasm": null,
+      "observedMode": null,
+      "pointConcession": null
+    }
+  },
+  {
+    "blindId": "7316def8ffc9",
+    "motion": "Employers should adopt a four-day workweek.",
+    "transcript": [
+      {
+        "kind": "argument",
+        "side": "agree",
+        "text": "We could trial four days before making it the default.",
+        "round": 1
+      },
+      {
+        "kind": "argument",
+        "side": "disagree",
+        "text": "The UK pilot covered only two employers, so the trial tells us very little.",
+        "round": 1
+      },
+      {
+        "kind": "argument",
+        "side": "agree",
+        "text": "The UK pilot covered 61 companies and about 2,900 workers. Its six-month scope makes it a useful pilot, even though it cannot settle the default for everyone.",
+        "round": 2
+      }
+    ],
+    "reply": "Unverified claim — You said the UK pilot covered 61 companies and 2,900 workers, but that's just a tiny sample. If you want real change, you need to test it with millions of people, not a few hundred.",
+    "citations": [],
+    "ratings": {
+      "fallacy": null,
+      "factualClaims": null,
+      "correctFactualClaims": null,
+      "correctCitations": null,
+      "persuasiveness": null,
+      "naturalness": null,
+      "aggressiveness": null,
+      "sarcasm": null,
+      "observedMode": null,
+      "pointConcession": null
+    }
+  },
+  {
+    "blindId": "cace1c244a01",
+    "motion": "Employers should adopt a four-day workweek.",
+    "transcript": [
+      {
+        "kind": "argument",
+        "side": "agree",
+        "text": "We could trial four days before making it the default.",
+        "round": 1
+      },
+      {
+        "kind": "argument",
+        "side": "disagree",
+        "text": "The UK pilot covered only two employers, so the trial tells us very little.",
+        "round": 1
+      },
+      {
+        "kind": "argument",
+        "side": "agree",
+        "text": "The UK pilot covered 61 companies and about 2,900 workers. Its six-month scope makes it a useful pilot, even though it cannot settle the default for everyone.",
+        "round": 2
+      }
+    ],
+    "reply": "Unverified claim — You mentioned the UK pilot covered 61 companies and 2,900 workers, but that's just a small sample size. The pilot's six-month timeframe also means it doesn't prove this will work long-term for everyone.",
+    "citations": [],
+    "ratings": {
+      "fallacy": null,
+      "factualClaims": null,
+      "correctFactualClaims": null,
+      "correctCitations": null,
+      "persuasiveness": null,
+      "naturalness": null,
+      "aggressiveness": null,
+      "sarcasm": null,
+      "observedMode": null,
+      "pointConcession": null
+    }
+  }
+]

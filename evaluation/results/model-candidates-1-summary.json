@@ -1,0 +1,166 @@
+{
+  "type": "plan",
+  "plan": {
+    "version": "model-candidates-1",
+    "digest": "beb578daf1044ed9423b0e299c7fa8ed2d21f9245c3b1a08db4515391dea2921",
+    "inputsDigest": "d5e6ae1bf0f63d014f7f440f088b0ddcb3e05e905ff697e8bfa266ffd2f02497"
+  },
+  "model": "qwen3:4b",
+  "modelDigest": "sha256:3e4cb14174460404e7a233e531675303b2fbf7749c02f91864fe311ab6344e4f",
+  "templateDigest": "66e0797b17a0f832c5597621c2c710db2256c893e7da4f98dba875a9186cca1a",
+  "analysisConfig": {
+    "version": "rules-0.2",
+    "labelVersion": "study-seed-pilot-1",
+    "language": "en",
+    "miningLanguages": [
+      "en",
+      "ko",
+      "ms"
+    ],
+    "relevanceThreshold": 0.25,
+    "consistencyThreshold": 0.6,
+    "model": null
+  },
+  "fallbackSettings": {
+    "promptVersion": "argument-fallback-0.2",
+    "temperature": 0,
+    "think": false,
+    "seed": 42,
+    "numPredict": 320,
+    "timeoutMs": 30000
+  },
+  "generationSettings": {
+    "promptVersion": "opponent-0.4",
+    "temperature": 0,
+    "think": false,
+    "seed": 42,
+    "numCtx": 4096,
+    "numPredict": 500,
+    "timeoutMs": 45000
+  },
+  "judgeSettings": {
+    "promptVersion": "judge-0.2",
+    "temperature": 0,
+    "think": false,
+    "seed": 42,
+    "numCtx": 4096,
+    "numPredict": 780,
+    "timeoutMs": 45000
+  },
+  "judgeRecovery": {
+    "version": "judge-validation-0.2",
+    "recovered": [
+      "H1-012",
+      "H1-020",
+      "H1-030"
+    ]
+  },
+  "byLanguage": {
+    "en": {
+      "inputs": 10,
+      "h1": 10,
+      "h2": 10,
+      "h4": 10
+    },
+    "ko": {
+      "inputs": 10,
+      "h1": 10,
+      "h2": 10,
+      "h4": 10
+    },
+    "ms": {
+      "inputs": 10,
+      "h1": 10,
+      "h2": 10,
+      "h4": 10
+    }
+  },
+  "H1": {
+    "inputs": 30,
+    "scored": 30
+  },
+  "E5_E7": {
+    "inputs": 30,
+    "completePairs": 30,
+    "arms": [
+      {
+        "condition": "hybrid",
+        "retrieval": false,
+        "generated": 30,
+        "missing": 0,
+        "extractionFallbacks": 0,
+        "extractionUnavailable": 0,
+        "meanGenerationMs": 3956.8033166666664
+      },
+      {
+        "condition": "llm_only",
+        "retrieval": false,
+        "generated": 30,
+        "missing": 0,
+        "extractionFallbacks": 0,
+        "extractionUnavailable": 0,
+        "meanGenerationMs": 3712.948829999998
+      }
+    ]
+  },
+  "E8": {
+    "inputs": 30,
+    "completePairs": 30,
+    "arms": [
+      {
+        "condition": "hybrid",
+        "retrieval": false,
+        "generated": 30,
+        "missing": 0,
+        "extractionFallbacks": 0,
+        "extractionUnavailable": 0,
+        "meanGenerationMs": 3497.8694433333344
+      },
+      {
+        "condition": "hybrid",
+        "retrieval": true,
+        "generated": 30,
+        "missing": 0,
+        "extractionFallbacks": 0,
+        "extractionUnavailable": 0,
+        "meanGenerationMs": 4093.1552433333213
+      }
+    ],
+    "referenceHits": 30,
+    "returnedCitations": 33
+  },
+  "retrieval": {
+    "caseCount": 30,
+    "recallAt5": 1,
+    "recallCases": 30,
+    "citationCorrectness": null,
+    "supportingLinks": 0,
+    "checkedLinks": 0
+  },
+  "humanCoverage": {
+    "H1": {
+      "participants": 0,
+      "records": 0,
+      "languages": {},
+      "missingCandidate": 0
+    },
+    "H2": {
+      "participants": 0,
+      "records": 0,
+      "languages": {},
+      "missingCandidate": 0
+    },
+    "H3": {
+      "participants": 0,
+      "records": 0,
+      "languages": {},
+      "missingCandidate": 0
+    },
+    "H4": {
+      "participants": 0,
+      "records": 0,
+      "languages": {},
+      "missingCandidate": 0
+    }
+  }
+}

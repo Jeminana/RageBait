@@ -1,0 +1,65 @@
+{
+  "version": "model-candidates-1",
+  "cases": [
+    {
+      "id": "W01", "topic": "workweek", "player": "agree",
+      "en": ["Rest matters because people need time outside work to recover.", "A 2022 UK pilot involved 61 companies. A trial of that size is worth considering before dismissing a shorter week."],
+      "ko": ["업무 밖에서 회복할 시간이 필요하므로 휴식은 중요합니다.", "2022년 영국 시범 사업에 61개 기업이 참여했습니다. 근무일 단축을 배제하기 전에 이 실험을 살펴볼 만합니다."],
+      "ms": ["Rehat penting kerana pekerja memerlukan masa di luar kerja untuk pulih.", "Percubaan UK pada 2022 melibatkan 61 syarikat. Percubaan itu wajar dipertimbangkan sebelum menolak minggu kerja yang lebih singkat."]
+    },
+    {
+      "id": "W02", "topic": "workweek", "player": "disagree",
+      "en": ["Four days may leave small teams short-staffed even if office teams can cut their meetings.", "The UK pilot ran for six months. That duration alone does not show whether all workplaces can sustain the schedule."],
+      "ko": ["사무직이 회의를 줄일 수 있어도 소규모 팀은 주 4일 근무로 인력이 부족해질 수 있습니다.", "영국 시범 사업은 6개월간 진행됐습니다. 그 기간만으로 모든 사업장이 근무제를 유지할 수 있다고 볼 수는 없습니다."],
+      "ms": ["Empat hari boleh menyebabkan pasukan kecil kekurangan pekerja walaupun pasukan pejabat dapat mengurangkan mesyuarat.", "Percubaan UK berlangsung selama enam bulan. Tempoh itu sahaja tidak menunjukkan sama ada semua tempat kerja boleh mengekalkan jadual tersebut."]
+    },
+    {
+      "id": "W03", "topic": "workweek", "player": "agree",
+      "en": ["Staggering days off could preserve coverage while letting each person take the extra day.", "Reports from the UK pilot cover about 2,900 workers. The number warrants attention even if it does not prove the policy should be universal."],
+      "ko": ["휴무일을 분산하면 모든 사람이 하루 더 쉬면서도 서비스 운영을 유지할 수 있습니다.", "영국 시범 사업 보고서는 약 2,900명의 근로자를 다룹니다. 보편적인 정책을 입증하지는 않아도 주목할 규모입니다."],
+      "ms": ["Cuti berselang boleh mengekalkan perkhidmatan sambil memberi setiap orang sehari rehat tambahan.", "Laporan percubaan UK meliputi kira-kira 2,900 pekerja. Jumlah itu patut diberi perhatian walaupun dasar tersebut belum tentu sesuai untuk semua."]
+    },
+    {
+      "id": "W04", "topic": "workweek", "player": "disagree",
+      "en": ["If the workload stays fixed, longer shifts could undo the benefit of the extra day off.", "The six-month 2022 UK pilot drew on participating employers. Evidence from that group should be interpreted in the context of its participants."],
+      "ko": ["업무량이 그대로라면 근무일이 길어져 추가 휴일의 이점이 사라질 수 있습니다.", "2022년 영국의 6개월 시범 사업은 참여 기업을 대상으로 했습니다. 결과는 참여 집단의 특성을 고려해 해석해야 합니다."],
+      "ms": ["Jika beban kerja kekal sama, syif lebih panjang boleh menghapuskan manfaat sehari cuti tambahan.", "Percubaan UK selama enam bulan pada 2022 melibatkan majikan peserta. Dapatan itu perlu ditafsirkan mengikut konteks kumpulan tersebut."]
+    },
+    {
+      "id": "P01", "topic": "phones", "player": "agree",
+      "en": ["A silent phone can still distract its owner. Keeping it away during lessons sets a clear expectation.", "UNESCO's 2023 education report discusses mobile-phone restrictions in schools. Distraction deserves consideration when a school chooses its policy."],
+      "ko": ["무음 상태라도 휴대전화는 사용자의 집중을 흐릴 수 있습니다. 수업 중 치워 두면 규칙이 명확해집니다.", "유네스코의 2023년 교육 보고서는 학교 내 휴대전화 제한을 다룹니다. 학교 정책을 정할 때 집중 방해를 고려해야 합니다."],
+      "ms": ["Telefon dalam mod senyap masih boleh mengganggu pemiliknya. Menyimpannya semasa kelas menjelaskan peraturan.", "Laporan pendidikan UNESCO pada 2023 membincangkan sekatan telefon di sekolah. Gangguan tumpuan patut dipertimbangkan apabila sekolah memilih dasar."]
+    },
+    {
+      "id": "P02", "topic": "phones", "player": "disagree",
+      "en": ["A student may need translation or accessibility tools. Teachers could authorize useful tasks instead of imposing a broad ban.", "Teacher preparation is one of the conditions discussed in UNESCO's 2023 education technology report. A phone policy should leave room for teacher-led use."],
+      "ko": ["학생에게 번역이나 접근성 도구가 필요할 수 있습니다. 전면 금지 대신 교사가 유용한 활동을 허용할 수 있습니다.", "교사의 준비는 유네스코의 2023년 교육 기술 보고서에서 다룬 조건 중 하나입니다. 휴대전화 정책은 교사가 활용할 여지를 남겨야 합니다."],
+      "ms": ["Murid mungkin memerlukan terjemahan atau alat kebolehcapaian. Guru boleh membenarkan tugasan yang berguna tanpa larangan menyeluruh.", "Persediaan guru ialah satu syarat yang dibincangkan dalam laporan teknologi pendidikan UNESCO 2023. Dasar telefon patut membenarkan penggunaan yang dipandu guru."]
+    },
+    {
+      "id": "P03", "topic": "phones", "player": "agree",
+      "en": ["Students can leave phones within reach of the teacher for an emergency without using them during lessons.", "UNESCO's 2023 report discusses access and regulation together. A school could regulate ordinary use while protecting access when a student needs it."],
+      "ko": ["수업 중에는 쓰지 않되 비상 상황에 대비해 교사가 가까운 곳에 휴대전화를 보관할 수 있습니다.", "유네스코의 2023년 보고서는 접근성과 규제를 함께 다룹니다. 학교는 일상적 사용을 규제하면서 필요한 학생의 접근을 보장할 수 있습니다."],
+      "ms": ["Telefon boleh disimpan dalam capaian guru bagi kecemasan tanpa digunakan semasa pengajaran.", "Laporan UNESCO 2023 membincangkan akses dan peraturan bersama-sama. Sekolah boleh mengawal penggunaan biasa sambil melindungi akses murid yang memerlukannya."]
+    },
+    {
+      "id": "F01", "topic": "feeds", "player": "agree",
+      "en": ["For live events, time order makes it easier to see updates and corrections in sequence.", "Instagram announced its optional chronological Following view in 2022. Providing a time-ordered feed is technically possible without removing recommendations everywhere."],
+      "ko": ["실시간 사건에서는 시간순으로 보면 새 소식과 정정을 순서대로 확인하기 쉽습니다.", "인스타그램은 2022년에 시간순으로 보는 선택 기능인 팔로잉을 발표했습니다. 시간순 피드를 제공하면서 다른 곳에 추천 기능을 유지할 수 있습니다."],
+      "ms": ["Untuk acara langsung, urutan masa memudahkan pengguna melihat kemas kini dan pembetulan secara berturutan.", "Instagram mengumumkan paparan pilihan Following mengikut urutan masa pada 2022. Suapan itu boleh disediakan tanpa membuang semua cadangan."]
+    },
+    {
+      "id": "F02", "topic": "feeds", "player": "disagree",
+      "en": ["If a few accounts post constantly, a ranked feed can surface updates from people who rarely post.", "Instagram's Following and Favorites views both display posts chronologically. They illustrate how a service can offer time order as a choice without making it the default."],
+      "ko": ["일부 계정이 계속 글을 올리면 순위 방식이 게시 빈도가 낮은 계정의 글을 더 잘 보여 줄 수 있습니다.", "인스타그램의 팔로잉과 즐겨찾기 보기는 모두 시간순으로 게시물을 표시합니다. 시간순을 기본으로 하지 않아도 선택지로 제공할 수 있습니다."],
+      "ms": ["Jika beberapa akaun menyiarkan kandungan tanpa henti, suapan mengikut kedudukan boleh memaparkan kemas kini daripada orang yang jarang menyiarkan.", "Paparan Following dan Favorites Instagram memaparkan siaran mengikut urutan masa. Ini menunjukkan urutan masa boleh ditawarkan sebagai pilihan tanpa dijadikan lalai."]
+    },
+    {
+      "id": "F03", "topic": "feeds", "player": "agree",
+      "en": ["A separate discovery tab could preserve recommendations while keeping the main feed predictable.", "In 2022 Meta announced Favorites as a chronological Instagram view. That announcement shows a concrete way to offer a predictable feed."],
+      "ko": ["별도의 발견 탭에서 추천을 유지하면서 기본 피드는 예측하기 쉽게 할 수 있습니다.", "메타는 2022년에 인스타그램의 시간순 즐겨찾기 보기를 발표했습니다. 이는 예측 가능한 피드를 제공하는 구체적인 예입니다."],
+      "ms": ["Tab penemuan yang berasingan boleh mengekalkan cadangan sambil menjadikan suapan utama mudah dijangka.", "Pada 2022, Meta mengumumkan Favorites sebagai paparan kronologi di Instagram. Pengumuman itu memberi contoh cara menyediakan suapan yang mudah dijangka."]
+    }
+  ]
+}
