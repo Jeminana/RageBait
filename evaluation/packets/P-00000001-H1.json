@@ -1,0 +1,18 @@
+{
+  "study": "H1",
+  "participantId": "P-00000001",
+  "version": "model-candidates-1",
+  "candidate": true,
+  "items": [
+    {
+      "itemId": "H1-001",
+      "language": "en",
+      "motion": "The four-day workweek should be the default.",
+      "context": [],
+      "arguments": {
+        "agree": "Rest matters because people need time outside work to recover.",
+        "disagree": "The four-day workweek isn't the default because it would force people to work longer hours without adequate rest, which contradicts the need for recovery time outside work."
+      }
+    }
+  ]
+}

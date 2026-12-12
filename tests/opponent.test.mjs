@@ -1,9 +1,10 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { localOpponent } from "../server/opponent.mjs";
+import { modelPermissionAnswer, opponentPermissionQuestion } from "../src/permission.ts";
 import { createMatch, continueMatch, playMove } from "../src/game.ts";
 import { motions } from "../src/motions.ts";
-import { localizedMotions } from "../src/localized-motions.ts";
+import { localizedMotions, localizedPlayMotions, proverbMeaning } from "../src/localized-motions.ts";
 import { matchServices } from "../src/opponent-client.ts";
 import { createOpponent, readOpponentContext } from "../src/opponent.ts";
 import { opponentSentences, repeatsOpponentSentence } from "../src/opponent-dialogue.ts";
@@ -20,6 +21,40 @@ const input = (extra = {}) => readOpponentContext({
 });
 const reply = (extra = {}) => ({
   kind: "argument", side: "disagree", language: "en", text: "Cutting meetings helps office teams, but it does not cover customer-facing shifts.", ...extra,
+});
+
+test("public motions have playable localized fixtures, POIs, and a recognized model request ID", async () => {
+  const proverbs = new Set();
+  for (const language of ["en", "ko", "ms"]) {
+    const presets = localizedPlayMotions(language);
+    assert.deepEqual(presets.map(({ id }) => id), ["pets", "love", "proverb"]);
+    proverbs.add(presets[2].title);
+    const services = matchServices({ mode: "hybrid", language, intensity: "casual" },
+      async () => Response.json({ move: null }));
+    for (const motion of presets) {
+      const context = input({ motion: motion.title, motionId: motion.id, language, transcript: [] });
+      assert.equal(context.settings.motion.id, motion.id);
+      for (const player of ["agree", "disagree"]) {
+        const match = await createMatch({ ...settings, motion, player, language }, services);
+        assert.ok(opponentPermissionQuestion(match, player));
+        const played = await playMove(match, { kind: "argument", text: motion.angles[0].argument[player] }, services);
+        assert.equal(played.results.length, 1);
+        assert.ok(played.transcript.some(({ side, source, passed }) =>
+          side !== player && source === "fixture_fallback" && !passed));
+      }
+    }
+  }
+  assert.equal(proverbs.size, 3);
+});
+
+test("the live opponent receives the figurative motion for a proverb", async () => {
+  const motion = localizedPlayMotions("ms")[2];
+  const context = input({ motion: motion.title, motionId: motion.id, language: "ms", player: "disagree", transcript: [] });
+  const generate = createOpponent({ model: "fixture", chat: async (messages) => {
+    assert.equal(JSON.parse(messages[1].content).motion, proverbMeaning.ms);
+    return { kind: "argument", side: "agree", language: "ms", text: motion.angles[0].argument.agree };
+  } });
+  assert.equal((await generate(context, "hybrid")).move?.kind, "argument");
 });
 
 test("hybrid and LLM-only prompts differ only by the extracted claim and reasons", async () => {
@@ -87,6 +122,27 @@ test("a second identical model draft is rejected", async () => {
   ] }), "llm_only");
   assert.equal(result.move, null);
   assert.equal(result.event.outcome, "repeated_reply");
+});
+
+test("a new recap and an added clause do not disguise a repeated reason", async () => {
+  const previous = "A restaurant that cannot find cover at short notice may need to close early.";
+  const fresh = "You suggest keeping a standby list. Small teams could still lose a trained cook when nobody on the list can work the kitchen.";
+  let drafts = 0;
+  const generate = createOpponent({ model: "fixture", chat: async (messages) => {
+    if (messages[0].content.startsWith("Classify")) return { stance: "disagree" };
+    if (++drafts === 1) return reply({
+      text: "You suggest keeping a standby list. A restaurant that cannot find cover at short notice may need to close early, even on Fridays.",
+    });
+    const { history, focusTurnId } = JSON.parse(messages[1].content);
+    assert.equal(history.length, 1);
+    assert.equal(history[0].id, focusTurnId);
+    return reply({ text: fresh });
+  } });
+  const result = await generate(input({ round: 2, transcript: [
+    entry("agree", playerArg), entry("disagree", previous), entry("agree", "Could a list of standby staff solve that?", 2),
+  ] }), "llm_only");
+  assert.equal(drafts, 2);
+  assert.equal(result.move?.text, fresh);
 });
 
 test("the scripted opponent avoids repeating itself across rounds on the same point", async () => {
@@ -302,17 +358,44 @@ test("custom motion requests keep the entered topic and handle model unavailabil
     assert.equal(motionId, "custom");
     return Response.json({}, { status: 503 });
   });
-  const move = await services.opponent(custom);
-  assert.equal(move.source, "fixture_fallback");
-  assert.equal(move.passed, true);
+  await assert.rejects(services.opponent(custom), /No valid reply/);
   const exchange = [entry("agree", "Shared tools cost less per user."), entry("disagree", "Repairs add costs for the library.")];
   const context = { ...custom, transcript: exchange };
-  const judgment = await services.judge(context, exchange);
-  assert.equal(judgment.source, "fixture_fallback");
-  const tiebreak = await services.breakTie(context, exchange);
-  assert.equal(tiebreak.source, "fixture_fallback");
+  await assert.rejects(services.judge(context, exchange), /No valid score/);
+  await assert.rejects(services.breakTie(context, exchange), /No valid tiebreak/);
   const sameAsPreset = input({ motionId: "custom" });
   assert.equal(sameAsPreset.settings.motion.id, "custom");
+});
+
+test("an unusable custom-motion draft gets one automatic rewrite", async () => {
+  let calls = 0;
+  const generate = createOpponent({ model: "fixture", chat: async (messages) => {
+    assert.match(messages[0].content, /focusTurnId/);
+    assert.match(messages[0].content, /answer it directly/);
+    if (++calls === 1) return reply({ text: "" });
+    assert.match(messages[0].content, /first draft could not be used/);
+    return reply();
+  } });
+  const result = await generate(input({ motionId: "custom" }), "llm_only");
+  assert.equal(calls, 2);
+  assert.equal(result.event.outcome, "generated");
+});
+
+test("a POI addresses the new question and cannot reuse an earlier opponent sentence", async () => {
+  const earlier = "Small restaurants may struggle to cover short shifts.";
+  const speech = "Managers need flexibility when someone is sick.";
+  const question = "Could a list of standby staff solve that?";
+  const context = input({ transcript: [entry("disagree", earlier)] });
+  const answer = "A standby list could help if staff can get to the restaurant on short notice.";
+  const result = await modelPermissionAnswer(async (messages) => {
+    const payload = JSON.parse(messages[1].content);
+    assert.equal(payload.question, question);
+    assert.equal(payload.speech, speech);
+    assert.deepEqual(payload.priorReplies, [earlier]);
+    return { answer };
+  }, context, "en", question, speech);
+  assert.equal(result.answer, answer);
+  await assert.rejects(modelPermissionAnswer(async () => ({ answer: earlier }), context, "en", question, speech), /Repeated point/);
 });
 
 test("Malay hybrid uses localized extraction and keeps the LLM-only call separate", async () => {

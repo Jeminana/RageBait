@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RageBait offline demo</title>
+<style>
+  :root { color-scheme: dark; font: 16px Arial, sans-serif; color: #f5f5f5; background: #121218; }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  main { width: min(90vw, 1180px); margin: 20px auto; }
+  header, nav { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  header { justify-content: space-between; border-bottom: 2px solid #e63946; margin-bottom: 14px; }
+  h1 { font-size: clamp(22px, 3vw, 38px); margin: 0 0 10px; }
+  p { margin: 10px 0; line-height: 1.4; }
+  #fixture-label { color: #fbbf24; font-weight: bold; }
+  canvas { display: block; width: 100%; max-height: 69vh; object-fit: contain; background: #191921; }
+  button { min-height: 40px; border: 1px solid #53535e; background: #23232c; color: inherit; border-radius: 5px; padding: 5px 12px; cursor: pointer; }
+  button:focus-visible { outline: 3px solid #60a5fa; }
+  button:disabled { opacity: .45; cursor: default; }
+  #play { background: #a92132; border-color: #e63946; }
+  time { font-variant-numeric: tabular-nums; color: #a1a1aa; }
+</style>
+<main>
+  <header><h1 id="scene">RageBait offline demo</h1><span id="fixture-label">Scripted fixture</span></header>
+  <canvas id="screen" width="1560" height="870" role="img" aria-labelledby="scene caption"></canvas>
+  <p id="caption" aria-live="polite"></p>
+  <nav aria-label="Walkthrough controls">
+    <button type="button" id="previous">Previous</button>
+    <button type="button" id="play">Start timed walkthrough</button>
+    <button type="button" id="next">Next</button>
+    <button type="button" id="restart">Restart</button>
+    <button type="button" id="language" lang="ko">한국어</button>
+    <time id="time">0:00 / 2:30</time>
+  </nav>
+</main>
+<script>
+  const korean = location.hash === "#ko";
+  const labels = korean
+    ? { start: "자동 시연 시작", pause: "일시 정지", resume: "계속" }
+    : { start: "Start timed walkthrough", pause: "Pause", resume: "Resume" };
+  const englishStages = [
+    { until: 25, title: "Choose a motion, side and opponent",
+      caption: "Four-day workweek · Agree · Debater. One minute per side.",
+      images: [["01-welcome", 425, 0, 1070, 1070]] },
+    { until: 55, title: "Argument and counterargument",
+      caption: "The player makes a case for rest and staggered shifts. The fixture reply raises the workload trade-off.",
+      images: [["05-debater-exchange", 425, 82, 1070, 860]] },
+    { until: 85, title: "Challenge an unsupported leap",
+      caption: "The fixture opponent calls out the deliberately flawed argument. Round 2 records the target quote and the confirmed challenge.",
+      images: [["08-validated-fallacy", 440, 0, 1035, 370]] },
+    { until: 115, title: "Review the five-round match",
+      caption: "The winner is decided on total points. Open a round to see the rubric, argument analysis and judge comment.",
+      images: [["07-results", 425, 70, 1070, 975], ["09-rubric-feedback", 444, 414, 1031, 630]] },
+    { until: 130, title: "Play in Korean and Malay",
+      caption: "The interface and the fixture replies use the selected match language.",
+      images: [["12-korean", 425, 84, 1070, 891], ["13-malay", 425, 84, 1070, 920]] },
+    { until: 140, title: "Open Scholar’s source",
+      caption: "Expand the citation to see the claim, source excerpt and link attached by the fixture.",
+      images: [["11-scholar-citation", 425, 90, 1070, 875], ["11-scholar-citation", 1085, 521, 394, 322]] },
+    { until: 150, title: "Understand → Challenge → Evaluate",
+      caption: "Return to the slide deck for the architecture and benchmark results.",
+      images: [["04-arena", 425, 80, 1070, 874]] },
+  ];
+  const koreanStages = [
+    { until: 25, title: "주제·입장·상대 선택",
+      caption: "주 4일 근무제 · 찬성 · 토론가. 한쪽당 발언 시간은 1분입니다.",
+      images: [["15-ko-setup", 425, 0, 1070, 1070]] },
+    { until: 55, title: "주장과 반론",
+      caption: "플레이어는 휴일을 나누면 운영과 휴식을 함께 챙길 수 있다고 말합니다. 상대는 교대 운영의 어려움을 지적합니다.",
+      images: [["16-ko-exchange", 425, 82, 1070, 860]] },
+    { until: 85, title: "논리적 오류에 대한 이의",
+      caption: "2라운드에서 상대가 논리적 비약을 지적했습니다. 결과 화면에서 ‘이의 인정’과 지적된 원문을 확인할 수 있습니다.",
+      images: [["18-ko-challenge", 445, 0, 1030, 610]] },
+    { until: 115, title: "다섯 라운드 경기 결과",
+      caption: "총점으로 승자를 정합니다. 라운드별 논증 분석과 기준별 점수를 볼 수 있습니다.",
+      images: [["17-ko-results", 425, 70, 1070, 975]] },
+    { until: 130, title: "한국어와 말레이어 토론 화면",
+      caption: "경기 언어를 선택하면 인터페이스와 시연 응답의 언어가 바뀝니다. 영어도 지원합니다.",
+      images: [["16-ko-exchange", 425, 84, 1070, 891], ["13-malay", 425, 84, 1070, 920]] },
+    { until: 140, title: "학자 모드의 인용 확인",
+      caption: "영어 시연 화면에서 인용을 열면 연결된 주장, 출처 발췌문과 링크가 나옵니다.",
+      images: [["11-scholar-citation", 425, 90, 1070, 875], ["11-scholar-citation", 1085, 521, 394, 322]] },
+    { until: 150, title: "이해 → 반박 → 평가",
+      caption: "발표 자료로 돌아가 실제 모델을 사용하는 경우의 시스템 구조를 설명합니다.",
+      images: [["16-ko-exchange", 425, 82, 1070, 860]] },
+  ];
+  const stages = korean ? koreanStages : englishStages;
+  const byId = (name) => document.getElementById(name);
+  const canvas = byId("screen");
+  const ctx = canvas.getContext("2d");
+  const cache = new Map();
+  let selected = 0;
+  let elapsed = 0;
+  let startedAt = 0;
+  let playing = false;
+  let frame;
+
+  for (const stage of stages) {
+    for (const [file] of stage.images) {
+      if (cache.has(file)) continue;
+      const image = new Image();
+      image.addEventListener("load", draw);
+      image.src = "assets/screenshots/" + file + ".png";
+      cache.set(file, image);
+    }
+  }
+
+  function draw() {
+    ctx.fillStyle = "#191921";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    const { images } = stages[selected];
+    const columns = images.length;
+    images.forEach(([file, x, y, w, h], index) => {
+      const image = cache.get(file);
+      if (!image?.naturalWidth) return;
+      const region = canvas.width / columns;
+      const scale = Math.min((region - 24) / w, (canvas.height - 24) / h);
+      const dw = w * scale;
+      const dh = h * scale;
+      ctx.drawImage(image, x, y, w, h, index * region + (region - dw) / 2,
+        (canvas.height - dh) / 2, dw, dh);
+    });
+  }
+
+  function show(index) {
+    selected = index;
+    byId("scene").textContent = stages[index].title;
+    byId("caption").textContent = stages[index].caption;
+    byId("previous").disabled = index === 0;
+    byId("next").disabled = index === stages.length - 1;
+    draw();
+  }
+
+  function updateTime() {
+    const seconds = Math.floor(elapsed);
+    byId("time").textContent =
+      `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")} / 2:30`;
+  }
+
+  function pause() {
+    playing = false;
+    cancelAnimationFrame(frame);
+    byId("play").textContent = elapsed > 0 && elapsed < 150 ? labels.resume : labels.start;
+  }
+
+  function tick(now) {
+    elapsed = Math.min(150, (now - startedAt) / 1000);
+    const nextStage = stages.findIndex(({ until }) => elapsed < until);
+    const index = nextStage < 0 ? stages.length - 1 : nextStage;
+    if (index !== selected) show(index);
+    updateTime();
+    if (elapsed >= 150) pause();
+    if (playing) frame = requestAnimationFrame(tick);
+  }
+
+  function seek(index) {
+    if (index < 0 || index >= stages.length) return;
+    elapsed = index ? stages[index - 1].until : 0;
+    startedAt = performance.now() - elapsed * 1000;
+    if (!playing) pause();
+    show(index);
+    updateTime();
+  }
+
+  function toggle() {
+    if (playing) return pause();
+    if (elapsed >= 150) seek(0);
+    playing = true;
+    startedAt = performance.now() - elapsed * 1000;
+    byId("play").textContent = labels.pause;
+    frame = requestAnimationFrame(tick);
+  }
+
+  byId("play").addEventListener("click", toggle);
+  byId("previous").addEventListener("click", () => seek(selected - 1));
+  byId("next").addEventListener("click", () => seek(selected + 1));
+  byId("restart").addEventListener("click", () => { pause(); seek(0); });
+  byId("language").addEventListener("click", () => { location.hash = korean ? "en" : "ko"; });
+  addEventListener("hashchange", () => location.reload());
+  if (korean) {
+    document.documentElement.lang = "ko";
+    document.title = "RageBait 오프라인 시연";
+    byId("fixture-label").textContent = "사전 설정 시연 모드";
+    byId("previous").textContent = "이전";
+    byId("play").textContent = labels.start;
+    byId("next").textContent = "다음";
+    byId("restart").textContent = "처음부터";
+    byId("language").textContent = "English";
+    byId("language").lang = "en";
+    document.querySelector("nav").setAttribute("aria-label", "시연 조작");
+  }
+  addEventListener("keydown", (event) => {
+    if (event.key === "ArrowLeft") seek(selected - 1);
+    if (event.key === "ArrowRight") seek(selected + 1);
+    if (event.code === "Space" && !(event.target instanceof HTMLButtonElement)) {
+      event.preventDefault();
+      toggle();
+    }
+  });
+  show(0);
+</script>
+</html>

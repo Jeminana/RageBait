@@ -80,18 +80,6 @@ small { font-size: .875rem; }
 .choice input:focus-visible + .choice-content { outline: 3px solid #176b8c; outline-offset: 2px; }
 .choice input:disabled, .choice:has(input:disabled) { cursor: default; }
 .choice input:disabled + .choice-content { opacity: .65; }
-.custom-motion { display: grid; gap: 5px; min-width: 0; }
-.custom-motion label { font-size: .9rem; font-weight: 650; }
-.custom-motion input {
-  width: 100%;
-  min-height: 44px;
-  padding: 8px 11px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--paper);
-  color: inherit;
-  font: inherit;
-}
 .choice small { display: block; color: var(--muted); line-height: 1.35; }
 .choice strong { display: block; line-height: 1.25; }
 .motion-list small { margin-bottom: 3px; }
@@ -144,7 +132,7 @@ progress::-webkit-progress-bar { background: #ece5db; }
 .round-review > .muted { margin: 10px 0; }
 .argument-form label { display: block; font-weight: 700; margin-bottom: 6px; }
 .arena-tools { display: flex; gap: 8px; margin-top: 8px; }
-.arena-tools button {
+.arena-tools > button {
   display: grid;
   place-items: center;
   width: 44px;
@@ -155,7 +143,7 @@ progress::-webkit-progress-bar { background: #ece5db; }
   color: #ffdca8;
   font: bold 1.25rem Georgia, serif;
 }
-.arena-tools button:hover, .arena-tools button[aria-expanded="true"] { background: #ffdca8; color: #4c272b; }
+.arena-tools > button:hover { background: #ffdca8; color: #4c272b; }
 .arena-dialog {
   width: min(34rem, calc(100% - 32px));
   max-height: 80dvh;
@@ -168,6 +156,13 @@ progress::-webkit-progress-bar { background: #ece5db; }
   box-shadow: 0 16px 48px #10090a75;
 }
 .arena-dialog[open] { display: flex; flex-direction: column; }
+.argument-guide-dialog {
+  color-scheme: light;
+  --paper: #fffdf8;
+  --line: #d5c4b8;
+  --muted: #645952;
+  --deep-red: #702634;
+}
 .arena-dialog::backdrop { background: #10090ab8; }
 .arena-dialog header {
   display: flex;
@@ -342,6 +337,19 @@ textarea { width: 100%; min-height: 94px; padding: 10px; resize: vertical; borde
 .turn-length .choice-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .turn-length .choice-content { justify-content: center; padding: 9px 4px; }
 .turn-length > .muted { margin-top: 6px; font-size: .84rem; }
+.setup-argument-guide {
+  width: 100%;
+  margin-top: 16px;
+  min-height: 44px;
+  padding: 11px 13px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--paper);
+  color: inherit;
+  font-weight: 700;
+  text-align: left;
+}
+.setup-argument-guide:hover { border-color: #d38c77; color: #ffbc8d; }
 
 .arena {
   color: #f8eadc;

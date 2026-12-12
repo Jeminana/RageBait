@@ -32,24 +32,33 @@ export function matchServices(options: OpponentOptions, request = fetch) {
   }
   const services: Services = options.mode === "fixture" ? fixtures : {
     async opponent(context, signal) {
-      const report: Generation | null = await post("opponent", context, undefined, signal);
+      const timeout = AbortSignal.timeout(75_000);
+      const report: Generation | null = await post("opponent", context, undefined, signal ? AbortSignal.any([signal, timeout]) : timeout);
       signal?.throwIfAborted();
-      if (report?.move) return { ...report.move, source: "qwen3" };
+      if (report?.move && (report.move.kind === "concede" ||
+          (report.move.kind === "argument" && typeof report.move.text === "string" && report.move.text.trim() && !report.move.passed))) {
+        return { ...report.move, source: "qwen3" };
+      }
+      if (context.settings.motion.id === "custom") throw new Error("No valid reply for the custom motion.");
       return { ...await fixtures.opponent(context), source: "fixture_fallback" };
     },
     async judge(context, exchange) {
-      return readJudgment(await post("judge", context, { action: "round" }), exchange, context.settings.debateMode ? context.transcript : undefined) ??
-        { ...await fixtures.judge(context, exchange), source: "fixture_fallback" };
+      const judgment = readJudgment(await post("judge", context, { action: "round" }), exchange, context.settings.debateMode ? context.transcript : undefined);
+      if (judgment) return judgment;
+      if (context.settings.motion.id === "custom") throw new Error("No valid score for the custom motion.");
+      return { ...await fixtures.judge(context, exchange), source: "fixture_fallback" };
     },
     async breakTie(context, exchange) {
-      return readDecision(await post("judge", context, { action: "tiebreak" })) ??
-        { ...await fixtures.breakTie(context, exchange), source: "fixture_fallback" };
+      const decision = readDecision(await post("judge", context, { action: "tiebreak" }));
+      if (decision) return decision;
+      if (context.settings.motion.id === "custom") throw new Error("No valid tiebreak for the custom motion.");
+      return { ...await fixtures.breakTie(context, exchange), source: "fixture_fallback" };
     },
   };
   return { ...services,
     async answerPermission(context: Context, question: string, speech: string): Promise<SpeechMessage | null> {
       if (options.mode === "fixture") return scriptedPermissionAnswer(context, question, speech);
-      const reply = await post("permission", { ...context, transcript: [] }, { question, speech });
+      const reply = await post("permission", context, { question, speech });
       if (typeof reply?.answer === "string" && reply.answer.trim()) return { text: reply.answer, source: "qwen3" };
       if (reply?.answer === null) return null;
       const fallback = scriptedPermissionAnswer(context, question, speech);

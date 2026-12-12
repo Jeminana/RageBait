@@ -13,7 +13,7 @@ npm run dev
 
 Open the URL Vite prints. The default fixture mode runs in the browser without a model or API keys. English, Korean and Malay are available in setup. Players can mix all three in an argument while the opponent replies in the match language. The current match lives in memory and resets when you reload the page.
 
-With Hybrid or LLM-only enabled, select **Write your own motion** to debate a topic you enter. The preset motions have curated sources and scripted arguments.
+Choose from three everyday motions with scripted arguments in each language. The topics are cats versus dogs as pets, loving versus being loved, and a proverb chosen for the game language.
 
 ```sh
 npm test
@@ -26,7 +26,7 @@ npm run build
 | --- | --- |
 | Rubric | Five criteria, up to 5 points each, total out of 25 |
 | Match | Five rounds on the original motion |
-| Setup | First motion, Agree, Debater, 1 minute per side |
+| Setup | Cats versus dogs, Agree, Debater, 1 minute per side |
 
 Press **Enter** to send an argument, answer, or Point of Information (POI). Use **Shift+Enter** to add a line. The opponent's speaking slot ends when its timer runs out.
 
@@ -44,9 +44,9 @@ Open **Try a fixture argument** beneath the debate input to insert a sample. You
 | --- | --- |
 | A win on points | Choose Debater and use **Strong rebuttal** in all five rounds. |
 | A validated call-out | Choose Debater and Agree, then use **Fallacy example**. The fixture responds to the unsupported leap. |
-| A cited reply | Choose Scholar and submit an opening argument on a curated motion. |
+| A cited reply | Open `?study=h3`, choose Scholar, and submit an opening argument on a curated motion. |
 
-The H3 study route uses the earlier HP-based format with Final Stand rules.
+The H3 study route uses its original motions and the HP-based format with Final Stand rules.
 
 ## Model integration
 
@@ -71,3 +71,18 @@ The [demo rehearsal](docs/DEMO_REHEARSAL.md) records the tested build and live m
 Testers can select **Report a bug** from any screen while playing through the Vite dev or preview server. Reports are saved as JSON files in `.ragebait-runtime/bug-reports/` on the computer running the server. Each file contains the tester's description, a report ID, the time, and game settings such as the screen, language, and round. The form sends only those fields.
 
 The adjacent **Feedback** button collects general comments and suggestions in `.ragebait-runtime/feedback/`.
+
+## Future improvements
+
+### Follow-up playtest feedback
+
+| Area | What the tester reported | Proposed improvement |
+| --- | --- | --- |
+| Speaker attribution | The AI said that loving someone can be beneficial. The player quoted that point to respond, and the AI treated the quoted claim as the player's own position. | Track who originally made a claim when it is quoted. Have the AI acknowledge its own point and respond to what the player said about it. |
+| Argument summaries | The tester asked what **Argument summaries** meant on the results screen. | Rename it **Key points from this round** and explain that it shows selected lines from each side's arguments. Make the full arguments easy to find. |
+| Opponent tone | The tester described the exchange as “literally like fight with netizen.” | Check whether that intensity matches the selected opponent. Keep Keyboard Warrior sharp and focused on the argument, with a calmer tone for Debater and Scholar. |
+| Tied scores | The tester reported that the AI won a match with equal scores and expected a draw. | End a timed match with equal total scores as a **Draw** and show both totals. |
+
+### Player-written motions
+
+Bring back player-written motions after testing reply and scoring reliability across a wider range of topics. Provide examples of clear propositions and let players retry the same exchange when the model fails.

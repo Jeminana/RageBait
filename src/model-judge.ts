@@ -6,6 +6,7 @@ import { needsLookup, retrieveSources, setupSources } from "./retrieval.ts";
 import type { Source } from "./retrieval.ts";
 import { turnLanguage } from "./turn-language.ts";
 import { rulesAnalyzer } from "./analysis/rules.ts";
+import { motionStatement } from "./localized-motions.ts";
 
 export const judgeSettings = {
   promptVersion: "judge-0.3", validationVersion: "judge-validation-0.2", temperature: 0,
@@ -192,7 +193,7 @@ function judgeMessages(context: OpponentContext, exchange: Exchange, system: str
   return [
     { role: "system", content: `${system} Write all user-facing feedback (reason, comment, fallacy.label, explanation) in ${feedbackLanguage[context.language]} Follow this language even when the debate text uses another language. Keep JSON keys and side IDs unchanged. Copy fallacy.quote verbatim in its original language.` },
     { role: "user", content: JSON.stringify({
-      motion: context.settings.motion.title, feedbackLanguage: languageNames[context.language], round: context.round,
+      motion: motionStatement(context.settings.motion, context.language), feedbackLanguage: languageNames[context.language], round: context.round,
       history: context.settings.turnMinutes ? history.slice(-4).map((entry) =>
         entry.kind === "argument" ? { side: entry.side, round: entry.round, text: entry.text.slice(0, 240) } : entry) : history, exchange,
     }) },
@@ -231,12 +232,13 @@ export function createModelJudge(chat: Chat, retrieve = retrieveSources) {
       const exchange = readExchange(context);
       if (context.settings.debateMode) {
         const { motion } = context.settings;
+        const statement = motionStatement(motion, context.language);
         const sources = new Map(setupSources(motion.id).map((source) => [source.id, source]));
         const lookups = await Promise.all(exchange.map((entry, index) => {
           const language = turnLanguage(entry.text, context.language);
           const turn = { ...entry, id: String(index) };
-          if (needsLookup({ language, motion: motion.title, turn, history: [] })) {
-            return retrieve(motion.id, motion.title, language, turn, { enabled: true });
+          if (needsLookup({ language, motion: statement, turn, history: [] })) {
+            return retrieve(motion.id, statement, language, turn, { enabled: true });
           }
         }));
         for (const lookup of lookups) for (const source of lookup?.sources ?? []) sources.set(source.id, source);
@@ -254,12 +256,12 @@ export function createModelJudge(chat: Chat, retrieve = retrieveSources) {
         const current = turns.slice(-2).map(({ index }) => index);
         const output = record(await chat([
           { role: "system", content: modeInstructions + feedback },
-          { role: "user", content: JSON.stringify({ motion: motion.title, current,
+          { role: "user", content: JSON.stringify({ motion: statement, current,
             turns, sources: offered.map(({ id, excerpt }) => ({ id, excerpt })) }) },
         ], { ...judgeSettings, numCtx: 8192, numPredict: 720, schema: modeJudgmentSchema }));
         const reasoning = record(await chat([
           { role: "system", content: reasoningInstructions + feedback },
-          { role: "user", content: JSON.stringify({ motion: motion.title, current,
+          { role: "user", content: JSON.stringify({ motion: statement, current,
             turns: turns.map(({ index, side, text }) => ({ index, side, text })) }) },
         ], { ...judgeSettings, numCtx: 8192, numPredict: 740, schema: reasoningSchema }));
         const reviews = record(output?.reviews);
@@ -273,7 +275,7 @@ export function createModelJudge(chat: Chat, retrieve = retrieveSources) {
           for (const [index, argument] of exchange.entries()) {
             const review = result.reviews[argument.side];
             if (review.evidence?.status !== "unsupported" || turnLanguage(review.evidence.quote, context.language) !== "en") continue;
-            const type = rulesAnalyzer.claimType({ language: "en", motion: motion.title,
+            const type = rulesAnalyzer.claimType({ language: "en", motion: statement,
               turn: { id: String(index), side: argument.side, text: review.evidence.quote }, history: [] });
             if (type === "subjective" || type === "hypothetical") delete review.evidence;
           }

@@ -20,7 +20,7 @@ $env:RAGEBAIT_LLAMA_URL = 'http://127.0.0.1:11435'
 npm run dev
 ```
 
-Choose a debate mode, engine, language and compatible intensity in setup. English, Korean and Malay are available throughout the game. Opponent generation, rubric scoring and challenge validation are separate model requests. If a call fails or returns invalid data, the game can use a visibly labeled scripted fallback. The rules engine applies HP from the rubric and the mode's confirmed fallacy and evidence penalties.
+Choose a preset motion, debate mode, engine, language and compatible intensity in setup. English, Korean and Malay are available throughout the game. Opponent generation, rubric scoring and challenge validation are separate model requests. The game can use a labeled scripted fallback. During the opponent's timed turn, choose **No POI** to move on as soon as you've read the reply.
 
 To use an existing Ollama service, set `RAGEBAIT_MODEL` and leave `RAGEBAIT_LLAMA_URL` unset. The optional `RAGEBAIT_OLLAMA_URL` defaults to `http://127.0.0.1:11434`. Both providers accept loopback origins.
 

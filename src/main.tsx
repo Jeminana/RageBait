@@ -2,14 +2,13 @@ import { createContext, useContext, useEffect, useRef, useState } from "react";
 import type { FormEvent, KeyboardEvent, ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import {
-  completeTimedTurn, continueMatch, createMatch, isReasonedChallenge, motionTitleLimit, opposite, permissionQuestionLimit,
+  completeTimedTurn, continueMatch, createMatch, isReasonedChallenge, opposite, permissionQuestionLimit,
   playMove, rubric, rules, sides, turnMinutesOptions,
 } from "./game.ts";
-import type { Match, Round, RoundResult, Settings, Side, SpeechMessage } from "./game.ts";
+import type { Match, Motion, Round, RoundResult, Settings, Side, SpeechMessage } from "./game.ts";
 import { debateModeIds, debateModes, modeIntensity } from "./debate-modes.ts";
 import type { DebateMode } from "./debate-modes.ts";
 import { fixtureArguments } from "./fixtures.ts";
-import { motions } from "./motions.ts";
 import { defaultOpponent, matchServices } from "./opponent-client.ts";
 import type { OpponentOptions } from "./opponent-client.ts";
 import { setupSources } from "./retrieval.ts";
@@ -19,7 +18,7 @@ import { emptyH3Choice } from "./h3-transcript.ts";
 import type { H3TranscriptChoice } from "./h3-transcript.ts";
 import { translate } from "./i18n.ts";
 import type { Label } from "./i18n.ts";
-import { localizedMotions } from "./localized-motions.ts";
+import { localizedMotions, localizedPlayMotions, proverbMeaning } from "./localized-motions.ts";
 import type { Language } from "./opponent.ts";
 import { useTimedTurn } from "./timed-turn.ts";
 import type { TimedTurn } from "./timed-turn.ts";
@@ -27,10 +26,6 @@ import { summarizeSpeech } from "./round-summary.ts";
 import "./styles.css";
 
 type SetupSettings = Extract<Settings, { difficulty?: never }>;
-const defaultSettings: SetupSettings = {
-  motion: motions[0], player: "agree", debateMode: "debater", feedback: "match", turnMinutes: 1,
-};
-
 function sendOnEnter(event: KeyboardEvent<HTMLTextAreaElement>) {
   if (event.key !== "Enter" || event.shiftKey || event.ctrlKey || event.altKey || event.metaKey ||
       event.nativeEvent.isComposing || event.nativeEvent.keyCode === 229) return;
@@ -71,18 +66,14 @@ function Choice<T extends string>({ name, value, checked, disabled, onChange, ch
   );
 }
 
-function Setup({ settings, setSettings, start, busy, model, options, setOptions, studyControls }: {
+function Setup({ settings, setSettings, start, busy, model, options, setOptions, studyControls, availableMotions }: {
   settings: SetupSettings; setSettings: (settings: SetupSettings) => void; start: () => void; busy: boolean;
   model: string | null; options: OpponentOptions; setOptions: (options: OpponentOptions) => void;
-  studyControls?: ReactNode;
+  studyControls?: ReactNode; availableMotions: Motion[];
 }) {
   const t = useText();
   const update = <K extends keyof SetupSettings,>(key: K, value: SetupSettings[K]) => setSettings({ ...settings, [key]: value });
-  const customSelected = settings.motion.id === "custom";
-  const customAvailable = !!model && options.mode !== "fixture";
-  const [customTitle, setCustomTitle] = useState(() => customSelected ? settings.motion.title : "");
-  const canStart = !busy && (!customSelected || (customAvailable && !!settings.motion.title.trim()));
-  const selectCustom = (title: string) => update("motion", { id: "custom", title, category: "", angles: [] });
+  const openingExample = availableMotions.find(({ id }) => id === settings.motion.id)?.angles[0]?.argument[settings.player];
   return <>
     <section className="hero">
       <div className="hero-copy">
@@ -95,7 +86,7 @@ function Setup({ settings, setSettings, start, busy, model, options, setOptions,
         <div className="speech speech-front">+</div>
       </div>
     </section>
-    <form className="setup-grid" onSubmit={(event) => { event.preventDefault(); if (canStart) start(); }}>
+    <form className="setup-grid" onSubmit={(event) => { event.preventDefault(); if (!busy) start(); }}>
       <section className="panel motion-panel">
         <fieldset className="model-settings" disabled={busy}>
           <legend>{t("Language")}</legend>
@@ -109,29 +100,15 @@ function Setup({ settings, setSettings, start, busy, model, options, setOptions,
         <fieldset>
           <legend>{t("Choose a motion")}</legend>
           <div className="motion-list">
-            {localizedMotions(options.language).map((motion) => (
+            {availableMotions.map((motion) => (
               <Choice key={motion.id} name="motion" value={motion.id} checked={settings.motion.id === motion.id}
                 onChange={() => update("motion", motion)}>
                 <span className="radio-mark" />
-                <span><small>{motion.category}</small><strong>{motion.title}</strong></span>
-              </Choice>
-            ))}
-            {!studyControls && <>
-              <Choice name="motion" value="custom" checked={customSelected} disabled={busy || !customAvailable}
-                onChange={() => selectCustom(customTitle)}>
-                <span className="radio-mark" />
-                <span><strong>{t("Write your own motion")}</strong>
-                  {!customAvailable && <small>{t("Custom motions need a live AI engine.")}</small>}
+                <span><small>{motion.category}</small><strong>{motion.title}</strong>
+                  {motion.id === "proverb" && <small>{proverbMeaning[options.language]}</small>}
                 </span>
               </Choice>
-              {customSelected && <div className="custom-motion">
-                <label htmlFor="custom-motion">{t("Your motion")}</label>
-                <input id="custom-motion" type="text" value={customTitle} maxLength={motionTitleLimit}
-                  onChange={(event) => { setCustomTitle(event.target.value); selectCustom(event.target.value); }}
-                  placeholder={t("Example: Libraries should lend tools as well as books.")}
-                  required disabled={busy || !customAvailable} />
-              </div>}
-            </>}
+            ))}
           </div>
         </fieldset>
         <fieldset>
@@ -158,6 +135,7 @@ function Setup({ settings, setSettings, start, busy, model, options, setOptions,
           </div>
           <p className="muted">{t("Each side gets this much time every round.")}</p>
         </fieldset>}
+        <ArgumentGuidePopup id="setup-guide" example={openingExample} fixture={options.mode === "fixture"} />
       </section>
       <section className="panel settings-panel">
         <fieldset>
@@ -196,7 +174,7 @@ function Setup({ settings, setSettings, start, busy, model, options, setOptions,
                 {settings.debateMode === "keyboard_warrior" && <option value="heated">{t("Heated")}</option>}
               </select>
             </label>
-            {!customSelected && <label className="checkbox">
+            {setupSources(settings.motion.id).length > 0 && <label className="checkbox">
               <input type="checkbox" checked={settings.debateMode === "scholar" || options.retrieval} disabled={settings.debateMode === "scholar"}
                 onChange={(event) => setOptions({ ...options, retrieval: event.target.checked })} />
               {t("Use reference sources")}
@@ -204,7 +182,7 @@ function Setup({ settings, setSettings, start, busy, model, options, setOptions,
           </>}
         </fieldset>}
         {studyControls}
-        <button type="submit" className="primary start" disabled={!canStart}>{t("Start debate")}</button>
+        <button type="submit" className="primary start" disabled={busy}>{t("Start debate")}</button>
       </section>
     </form>
   </>;
@@ -291,6 +269,29 @@ function ArgumentGuide({ example, fixture }: { example?: string; fixture: boolea
   );
 }
 
+function ArgumentGuidePopup({ id, example, fixture, icon = false }: {
+  id: string; example?: string; fixture: boolean; icon?: boolean;
+}) {
+  const t = useText();
+  const dialog = useRef<HTMLDialogElement>(null);
+  const title = t("How to make a stronger argument");
+  return <>
+    <button type="button" className={icon ? undefined : "setup-argument-guide"} aria-label={icon ? title : undefined}
+      title={icon ? title : undefined} aria-haspopup="dialog" aria-controls={id} onClick={() => dialog.current?.showModal()}>
+      {icon ? <span aria-hidden="true">i</span> : title}
+    </button>
+    <dialog id={id} className="arena-dialog argument-guide-dialog" ref={dialog} aria-labelledby={`${id}-title`}>
+      <header>
+        <h2 id={`${id}-title`}>{title}</h2>
+        <button type="button" className="arena-dialog-close" aria-label={t("Close")} onClick={() => dialog.current?.close()}>
+          <span aria-hidden="true">×</span>
+        </button>
+      </header>
+      <ArgumentGuide example={example} fixture={fixture} />
+    </dialog>
+  </>;
+}
+
 function ArgumentPane({ match, side, messages = [], children }: {
   match: Match; side: Side; messages?: readonly SpeechMessage[]; children?: ReactNode;
 }) {
@@ -365,7 +366,7 @@ function TimedComposer({ timed, isSpeaker, busy, samples, endingLabel, openConce
   if (!floor) return null;
   const waiting = busy || floor.ending;
   const active = !waiting && seconds !== undefined && seconds > 0;
-  const opponentReady = floor.messages.length > 0;
+  if (!isSpeaker && (!floor.messages.length || floor.deadline === null)) return null;
   return <div className="timed-composer">
     {isSpeaker ? (
       <form className="argument-form arena-composer" onSubmit={(event) => { event.preventDefault(); timed.send(); }}>
@@ -381,7 +382,9 @@ function TimedComposer({ timed, isSpeaker, busy, samples, endingLabel, openConce
         <div className="argument-actions">
           <button type="button" className="text-button" aria-haspopup="dialog" aria-controls="concede-dialog"
             disabled={!active} onClick={openConcession}>{t(endingLabel)}</button>
-          <button type="button" className="secondary" disabled={waiting} onClick={() => void timed.finish()}>{t("End my turn")}</button>
+          <button type="button" className="secondary" disabled={waiting} onClick={() => void timed.finish()}>
+            {t(floor.deadline === null ? "Retry scoring" : "End my turn")}
+          </button>
           <button type="submit" className="primary" disabled={!active || !floor.draft.trim()}>{t(answering ? "Send answer" : "Send message")}</button>
         </div>
       </form>
@@ -390,15 +393,13 @@ function TimedComposer({ timed, isSpeaker, busy, samples, endingLabel, openConce
         {!permission ? <>
           <label htmlFor="permission-question"><strong>{t("Your question")}</strong></label>
           <textarea id="permission-question" value={floor.draft} onChange={(event) => timed.setDraft(event.target.value)} onKeyDown={sendOnEnter}
-            placeholder={t("Type your question first…")} maxLength={permissionQuestionLimit} disabled={!active || !opponentReady} />
+            placeholder={t("Ask a short question about the opponent’s argument.")} maxLength={permissionQuestionLimit} disabled={!active} />
           <small className="muted">{t("Enter to send · Shift+Enter for a new line")}</small>
         </> : <>
           <strong>{t("Your POI")}</strong>
           <p>{permission.text}</p>
         </>}
       </form>
-      {floor.deadline === null && <button type="button" className="secondary" disabled={waiting}
-        onClick={() => void timed.finish()}>{t("Retry scoring")}</button>}
     </>}
   </div>;
 }
@@ -408,6 +409,7 @@ function PermissionControls({ timed, playerSpeaking, busy }: { timed: TimedTurn;
   const { floor, seconds } = timed;
   const ready = seconds !== undefined && seconds > 0 && !busy && !floor?.ending;
   const permission = floor?.permission;
+  if (!playerSpeaking && (!floor?.messages.length || floor.deadline === null)) return null;
   return <section className="panel arena-permission" aria-labelledby="permission-heading">
     <h2 id="permission-heading">{t("Point of Information (POI)")}</h2>
     {playerSpeaking && permission?.status === "offered" ? (
@@ -416,24 +418,32 @@ function PermissionControls({ timed, playerSpeaking, busy }: { timed: TimedTurn;
         <button type="button" className="text-button" disabled={!ready} onClick={() => timed.respond(false)}>{t("Decline")}</button>
       </div>
     ) : !playerSpeaking && !permission ? (
-      <button type="submit" form="permission-form" className="primary" disabled={!ready || !floor?.messages.length || !floor.draft.trim()}>{t("Offer a POI")}</button>
+      <div className="permission-actions">
+        <button type="submit" form="permission-form" className="primary" disabled={!ready || !floor?.draft.trim()}>{t("Offer a POI")}</button>
+        <button type="button" className="secondary" disabled={!ready} onClick={timed.endOpponentTurn}>{t("No POI")}</button>
+      </div>
     ) : permission?.status === "answering" ? (
       <p role="status">{t("Answering the POI")}</p>
     ) : !playerSpeaking && permission ? (
-      <p role="status">{t(permission.status === "offered" ? "Waiting for the speaker…"
-        : permission.status === "answered" ? "The opponent answered in their speech." : "The opponent declined.")}</p>
+      <>
+        <p role="status">{t(permission.status === "offered" ? "Waiting for the speaker…"
+          : permission.status === "answered" ? "The opponent answered in their speech." : "The opponent declined.")}</p>
+        {permission.status !== "offered" &&
+          <button type="button" className="secondary" disabled={!ready} onClick={timed.endOpponentTurn}>{t("Continue debate")}</button>}
+      </>
     ) : null}
-    <p className="muted">{t("The clock keeps running during a POI.")}</p>
+    <p className="muted">{t(!playerSpeaking && !permission ? "Ask a question or select No POI to end the opponent’s turn."
+      : "The clock keeps running during a POI.")}</p>
   </section>;
 }
 
-function Debate({ match, draft, setDraft, busy, submit, concede, advance, retrieval, fixture, timed }: {
+function Debate({ match, draft, setDraft, busy, submit, concede, advance, reset, retrieval, fixture, timed }: {
   match: Match; draft: string; setDraft: (draft: string) => void; busy: boolean;
-  submit: (event: FormEvent<HTMLFormElement>) => void; concede: () => void; advance: () => void; retrieval: boolean; fixture: boolean;
+  submit: (event: FormEvent<HTMLFormElement>) => void; concede: () => void; advance: () => void; reset: () => void;
+  retrieval: boolean; fixture: boolean;
   timed?: TimedTurn;
 }) {
   const t = useText();
-  const guideDialog = useRef<HTMLDialogElement>(null);
   const concedeDialog = useRef<HTMLDialogElement>(null);
   const arena = useRef<HTMLElement>(null);
   const nextRoundButton = useRef<HTMLButtonElement>(null);
@@ -452,6 +462,10 @@ function Debate({ match, draft, setDraft, busy, submit, concede, advance, retrie
   const ending = concessionCopy[mode];
   const sources = retrieval ? setupSources(match.settings.motion.id) : [];
   const seconds = timed?.seconds;
+  const floor = timed?.floor;
+  const replyFailed = floor?.replyFailed;
+  const scoringFailed = match.phase === "turn" && floor?.deadline === null &&
+    (playerSpeaking || !!floor.messages.length) && !floor.ending;
   const opponentQuestion = playerSpeaking ? timed?.floor?.permission : undefined;
   const timer = seconds === undefined ? "–:––" : `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
   return <>
@@ -506,15 +520,20 @@ function Debate({ match, draft, setDraft, busy, submit, concede, advance, retrie
             <div>
               <h2>{t("Match status")}</h2>
               <p className="turn-status" role="status">{t(busy ? "Resolving the turn…" : match.phase === "review" ? "Round complete"
+                : replyFailed ? "The AI couldn’t reply. This turn hasn’t been scored."
+                : scoringFailed ? "Scoring couldn’t finish. Your arguments are saved for retry."
                 : playerSpeaking ? "Your turn" : !timed?.floor?.messages.length ? "Opponent is preparing…" : "Opponent has the floor")}</p>
             </div>
             <div className="arena-tools">
-              <button type="button" aria-label={t("How to make a stronger argument")} title={t("How to make a stronger argument")}
-                aria-haspopup="dialog" aria-controls="arena-guide" onClick={() => guideDialog.current?.showModal()}>
-                <span aria-hidden="true">i</span>
-              </button>
+              <ArgumentGuidePopup id="arena-guide" example={samples?.standard} fixture={fixture} icon />
             </div>
           </header>
+          {(replyFailed || scoringFailed) && <div className="permission-actions">
+            {replyFailed && <button type="button" className="primary" onClick={timed?.retryReply}>{t("Retry AI reply")}</button>}
+            {scoringFailed && !playerSpeaking &&
+              <button type="button" className="primary" onClick={() => void timed?.finish()}>{t("Retry scoring")}</button>}
+            <button type="button" className="text-button" onClick={reset}>{t("Back to setup")}</button>
+          </div>}
           {match.round === "final" && <p className="muted">{t("One final exchange decides the winner. HP stays where it is.")}</p>}
           {match.phase === "review" && (
             <div className="round-review">
@@ -528,15 +547,6 @@ function Debate({ match, draft, setDraft, busy, submit, concede, advance, retrie
               </button>
             </div>
           )}
-          <dialog id="arena-guide" className="arena-dialog" ref={guideDialog} aria-labelledby="arena-guide-title">
-            <header>
-              <h2 id="arena-guide-title">{t("How to make a stronger argument")}</h2>
-              <button type="button" className="arena-dialog-close" aria-label={t("Close")} onClick={() => guideDialog.current?.close()}>
-                <span aria-hidden="true">×</span>
-              </button>
-            </header>
-            <ArgumentGuide example={samples?.standard} fixture={fixture} />
-          </dialog>
         </aside>
       </div>
       <dialog id="concede-dialog" className="arena-dialog concede-dialog" ref={concedeDialog} aria-labelledby="concede-title" aria-describedby="concede-description">
@@ -664,10 +674,13 @@ function Results({ match, reset, transcriptStatus }: {
 }
 
 function App() {
-  const [settings, setSettings] = useState(defaultSettings);
-  const [options, setOptions] = useState(defaultOpponent);
   const [study, setStudy] = useState<H3TranscriptChoice | null>(() =>
     new URLSearchParams(window.location.search).get("study") === "h3" ? emptyH3Choice : null);
+  const [options, setOptions] = useState(defaultOpponent);
+  const availableMotions = (study ? localizedMotions : localizedPlayMotions)(options.language);
+  const [settings, setSettings] = useState<SetupSettings>(() => ({
+    motion: availableMotions[0], player: "agree", debateMode: "debater", feedback: "match", turnMinutes: 1,
+  }));
   const [model, setModel] = useState<string | null>(null);
   const [checkingModel, setCheckingModel] = useState(true);
   const [match, setMatch] = useState<Match | null>(null);
@@ -724,6 +737,12 @@ function App() {
   }
   const timed = useTimedTurn(match, services, (move) =>
     match ? transition(() => completeTimedTurn(match, move, services)) : Promise.resolve(false));
+  function reset() {
+    setMatch(null);
+    setDraft("");
+    setError("");
+    if (study) setStudy(emptyH3Choice);
+  }
 
   return <Locale.Provider value={options.language}>
     <header className="site-header">
@@ -741,10 +760,10 @@ function App() {
     <main className={`shell ${screen}-page`} ref={main} tabIndex={-1}>
       {error && <p className="error" role="alert">{error}</p>}
       {!match && <Setup settings={settings} setSettings={setSettings} busy={busy || checkingModel} model={model} options={options} setOptions={setOptions}
+        availableMotions={availableMotions}
         studyControls={study && <H3TranscriptSetup choice={study} change={setStudy} disabled={busy} t={t} />}
         start={() => {
-          const motion = settings.motion.id === "custom" ? { ...settings.motion, title: settings.motion.title.trim() }
-            : localizedMotions(options.language).find(({ id }) => id === settings.motion.id) ?? settings.motion;
+          const motion = availableMotions.find(({ id }) => id === settings.motion.id) ?? availableMotions[0];
           void transition(() => createMatch({
             ...settings, motion, language: options.language, turnMinutes: study ? undefined : settings.turnMinutes,
           }, services));
@@ -761,16 +780,11 @@ function App() {
             if (match.settings.turnMinutes) void timed.finish(true);
             else void transition(() => playMove(match, { kind: "concede" }, services), true);
           }}
-          advance={() => void transition(() => continueMatch(match, services))} />
+          advance={() => void transition(() => continueMatch(match, services))} reset={reset} />
       )}
       {match?.phase === "finished" && <Results match={match}
         transcriptStatus={study?.saveTranscript && <H3TranscriptStatus choice={study} match={match} options={options} t={t} />}
-        reset={() => {
-          setMatch(null);
-          setDraft("");
-          setError("");
-          if (study) setStudy(emptyH3Choice);
-        }} />}
+        reset={reset} />}
       <footer>{t(options.mode === "fixture" ? "Opponent replies and judge scores are scripted fixtures." : "The opponent and judge run locally. Scripted fallback is labeled when used.")}</footer>
     </main>
   </Locale.Provider>;
