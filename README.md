@@ -1,6 +1,26 @@
 # RageBait
 
-Play a timed debate against a scripted fixture or a local Qwen3 opponent. Choose a motion, take either side, and pick Keyboard Warrior, Debater, or Scholar. Agree opens every exchange.
+RageBait is an NLP course project and a browser game for practicing written debate. You choose a motion, take the Agree or Disagree side, and trade arguments over five timed rounds. The game shows how each round was assessed, so you can see what the judge considered relevant, consistent, or well supported. The interface and opponent replies are available in English, Korean, and Malay.
+
+The project asks whether giving a large language model structured information about an argument can improve its evaluation of debate quality. We built a rule-based analyzer, integrated it with a local Qwen3 model, and compared the model's judgments with human ratings. We also evaluated the NLP components separately to see which errors the end-to-end scores could hide.
+
+## How the game works
+
+| Mode | What to expect |
+| --- | --- |
+| **Keyboard Warrior** | A provocative opponent that can use flawed reasoning. Players can challenge a specific fallacy. |
+| **Debater** | A civil opponent that responds to the player's reasoning and identifies trade-offs. |
+| **Scholar** | An evidence-oriented discussion with a closing summary of the positions. |
+
+Agree opens each round. Players can ask a short follow-up question, called a Point of Information (POI), or select **No POI** to move on. Keyboard Warrior and Debater use a five-criterion rubric covering logic, counterargument, relevance, consistency, and support. Scholar ends with a discussion conclusion.
+
+## How the NLP works
+
+1. The game passes the motion, current turn, and earlier turns to the structured argument analyzer. It extracts spans for claims, reasons, and evidence, and checks for candidate fallacies, contradictions, and topical relevance. The extraction rules support all three game languages. The specialized fallacy, consistency, and relevance rules are English-only.
+2. In **Hybrid** mode, local Qwen3 receives the available analyzer outputs alongside the transcript and uses them to generate a reply. **LLM-only** mode uses the transcript and the same debate policy. A separate judge call handles the rubric and validates challenges against quoted passages.
+3. The default **scripted fixture** provides preset replies and scoring for a quick demonstration without a model download. The Korean gameplay video uses this mode.
+
+The React and TypeScript interface runs through Vite. The game engine handles turn order and scoring, while the analyzer, opponent, and judge have separate interfaces. [Argument analysis guide](docs/ARGUMENT_ANALYSIS.md) · [Local Qwen3 setup](docs/LOCAL_OPPONENT.md)
 
 ## Course submission
 
@@ -29,7 +49,7 @@ npm test
 npm run build
 ```
 
-## Provisional rules
+## Match controls
 
 | Setting | Default |
 | --- | --- |
@@ -37,7 +57,7 @@ npm run build
 | Match | Five rounds on the original motion |
 | Setup | Cats versus dogs, Agree, Debater, 1 minute per side |
 
-Press **Enter** to send an argument, answer, or Point of Information (POI). Use **Shift+Enter** to add a line. The opponent's speaking slot ends when its timer runs out.
+Press **Enter** to send an argument, answer, or POI. Use **Shift+Enter** to add a line. **End my turn** submits your current draft and ends your speaking slot. **No POI** ends the opponent's turn early.
 
 In Keyboard Warrior and Debater, the higher total rubric score after Round 5 wins. On equal totals, the judge uses the last exchange to break the tie. Scholar ends with a motion conclusion that draws on both sides and offers a question to explore when the local model is available. Fixture play shows key points raised by each side. All modes include round-by-round argument analysis.
 
@@ -61,7 +81,11 @@ The H3 study route uses its original motions. Keyboard Warrior and Debater use t
 
 The engine in `src/game.ts` accepts separate opponent, judge, and tiebreaker functions. It owns turn order and decides when the match is complete. Versioned mode policies live in `src/debate-modes.ts`. The existing hybrid and LLM-only comparisons hold the checkpoint, debate context, and decoding settings constant across both conditions.
 
-## Study preparation
+## Evaluation findings
+
+- **Argument quality.** Nine reviewers rated 30 frozen English argument pairs, with three assessments per pair. In the primary display order, Qwen3 matched the human-majority choice on **8 of 29** majority-resolved pairs both with and without the structured analysis. Structured input slightly reduced score error in this pilot, while agreement stayed the same. [Human evaluation report](FINAL_HUMAN_EVALUATION_REPORT.md) · [Research conclusions](FINAL_RESEARCH_CONCLUSIONS.md)
+- **Topic relevance.** On **140 human-judged Touché test pairs**, macro-F1 was **0.723** for the production overlap rule, **0.734** for the tuned lemmatized rule, and **0.673** for MiniLM. MiniLM performed best on the separate **140-case synthetic test** at **0.581 macro-F1**, while often marking passages on the same subject as relevant even when they addressed a different question. The synthetic labels still need independent review. [Expanded topic relevance experiment](evaluation/topic-relevance/TOPIC_RELEVANCE_EXPERIMENT.md)
+- **Component limitations.** The rules missed all **40** contradictions in the SNLI sample. On 100 IAM-derived turns, evidence exact-span F1 was **0.075**. The extractor often located the evidence sentence and labeled it as a reason. [Expanded component baselines](evaluation/topic-relevance/EXPANDED_COMPONENT_BASELINES.md)
 
 See the [human evaluation plan](docs/HUMAN_EVALUATION.md) for the H1–H4 forms, recruitment drafts, and synthetic pilot commands.
 
