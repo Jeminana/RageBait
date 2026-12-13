@@ -1,6 +1,6 @@
 # RageBait human evaluation
 
-This plan implements Task 3 of the [master specification](../RageBait_Master_Specification.md#8-codex-implementation-checklist). The materials are ready for a facilitator dry run with synthetic data. Record pilot feedback and confirm the consent details before collecting participant responses.
+This plan implements Task 3 of the [master specification](RageBait_Master_Specification.md#8-codex-implementation-checklist). The materials are ready for a facilitator dry run with synthetic data. Record pilot feedback and confirm the consent details before collecting participant responses.
 
 | Study | Materials | Planned assignment |
 | --- | --- | --- |

@@ -42,7 +42,7 @@ Keyboard Warrior supports all three intensity presets. Debater supports Respectf
 
 The migration reuses the fixture, Qwen3 engine, argument-analysis modules and retrieval catalog. New reports and consented study transcripts record the selected mode and its configuration version. Browser matches are held in memory, so there are no saved browser matches to convert. Historical H1–H4 materials and benchmark outputs retain their original inputs.
 
-The matched Qwen3 pilot and its acceptance limitations are recorded in the [local opponent guide](docs/LOCAL_OPPONENT.md#local-qwen3-pilot-8-december-2026).
+The matched Qwen3 pilot and its acceptance limitations are recorded in the [local opponent guide](LOCAL_OPPONENT.md#local-qwen3-pilot-8-december-2026).
 
 ## 3. Judge and scoring
 

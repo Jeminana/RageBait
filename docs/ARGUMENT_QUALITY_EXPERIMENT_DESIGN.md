@@ -1,6 +1,6 @@
 # RageBait argument quality experiment
 
-This is an offline pilot. The public game, production scoring rules and final presentation are unchanged. The freeze comprises the [30 English pairs](evaluation/argument-quality/pairs.json), their [SHA-256](evaluation/argument-quality/pairs.sha256), the independent [practice pairs](evaluation/argument-quality/practice.json), and the analysis rules below. The audit that motivated the experiment is in [FINAL_PRESENTATION_AUDIT.md](FINAL_PRESENTATION_AUDIT.md).
+This is an offline pilot. The public game, production scoring rules and final presentation are unchanged. The freeze comprises the [30 English pairs](../evaluation/argument-quality/pairs.json), their [SHA-256](../evaluation/argument-quality/pairs.sha256), the independent [practice pairs](../evaluation/argument-quality/practice.json), and the analysis rules below. The audit that motivated the experiment is in [FINAL_PRESENTATION_AUDIT.md](FINAL_PRESENTATION_AUDIT.md).
 
 ## Questions and hypotheses
 

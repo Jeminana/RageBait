@@ -8,7 +8,7 @@ Structured signals changed how the same Qwen3 judge scored arguments. They yield
 
 ## Presentation research questions
 
-These questions were formulated during project synthesis. Their numbering is local to the presentation. The [original offline design](ARGUMENT_QUALITY_EXPERIMENT_DESIGN.md) and [original H1–H4 plan](docs/HUMAN_EVALUATION.md) retain their historical questions and endpoints.
+These questions were formulated during project synthesis. Their numbering is local to the presentation. The [original offline design](ARGUMENT_QUALITY_EXPERIMENT_DESIGN.md) and [original H1–H4 plan](HUMAN_EVALUATION.md) retain their historical questions and endpoints.
 
 | Presentation question | Evidence | Interpretation |
 | --- | --- | --- |
@@ -17,7 +17,7 @@ These questions were formulated during project synthesis. Their numbering is loc
 | **RQ3. Does structured NLP assistance reduce sensitivity to argument presentation order?** | Outcome changes fell from **13/30 to 6/30** and ties rose from **23/60 to 44/60**. A direct tally of the fixed log finds all changes were winner ↔ tie. Both-order ties rose from **5/30 to 19/30**; stable non-tie winners fell from **12/30 to 5/30**. No direct Agree ↔ Disagree reversals occurred. Exact ten-score agreement on identical-input repeats was **6/6 vs 5/6**. | This sample shows fewer categorical changes under display reversal. A tendency to tie in both orders can lower the count. The tally establishes neither a causal share for ties nor a general reduction in positional bias. Display order changed while actual speech chronology stayed fixed. |
 | **RQ4. What practical limitations emerge in interactive gameplay?** | The owner reports **10 testers, 20 matches and 100 rounds**. Reconstructed feedback describes attribution and repetition failures, unclear responses, waiting, motion quality, summary interpretation, fairness expectations and provocative online-like exchanges. | Case-level evidence identifies product and NLP priorities. The most actionable NLP case is the AI assigning its own quoted claim to the player. There are no prevalence estimates or controlled experience outcomes. Updated Scholar was untested. |
 
-Agreement uses 29 pairs with a majority, including one majority Equal. All 30 pairs enter scoring and order analyses. The 90 assessments from nine reviewers support 180 individual argument ratings and 900 criterion ratings. Overall gameplay participation is owner-reported and overlap is unknown. [Human results](FINAL_HUMAN_EVALUATION_REPORT.md) · [Fixed model log](evaluation/results/argument-quality/full.jsonl) · [Aggregate results](FINAL_EVALUATION_RESULTS.csv) · [Gameplay provenance](QUALITATIVE_GAMEPLAY_FEEDBACK.md)
+Agreement uses 29 pairs with a majority, including one majority Equal. All 30 pairs enter scoring and order analyses. The 90 assessments from nine reviewers support 180 individual argument ratings and 900 criterion ratings. Overall gameplay participation is owner-reported and overlap is unknown. [Human results](FINAL_HUMAN_EVALUATION_REPORT.md) · [Fixed model log](../evaluation/results/argument-quality/full.jsonl) · [Aggregate results](FINAL_EVALUATION_RESULTS.csv) · [Gameplay provenance](QUALITATIVE_GAMEPLAY_FEEDBACK.md)
 
 ## Three presentation evidence layers
 

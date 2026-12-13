@@ -1,120 +1,72 @@
-# RageBait
+# RageBait · AI 토론 게임과 논증 평가
 
-RageBait is an NLP course project and a browser game for practicing written debate. You choose a motion, take the Agree or Disagree side, and trade arguments over five timed rounds. The game shows how each round was assessed, so you can see what the judge considered relevant, consistent, or well supported. The interface and opponent replies are available in English, Korean, and Malay.
+RageBait는 글로 토론을 연습할 수 있는 브라우저 게임이자 자연어 처리(NLP) 수업 프로젝트입니다. 논제를 고르고 찬성 또는 반대 입장에서 상대와 다섯 라운드 동안 주장을 주고받습니다. 라운드별 분석과 채점 결과를 확인하며 어떤 논점이 주제에 맞았는지, 근거가 충분했는지 살펴볼 수 있습니다. 게임 화면과 상대의 답변은 한국어, 영어, 말레이어로 제공됩니다.
 
-The project asks whether giving a large language model structured information about an argument can improve its evaluation of debate quality. We built a rule-based analyzer, integrated it with a local Qwen3 model, and compared the model's judgments with human ratings. We also evaluated the NLP components separately to see which errors the end-to-end scores could hide.
+이 프로젝트의 연구 질문은 **주장·이유·근거를 구조화하여 제공하면 대규모 언어 모델이 논증의 품질을 더 잘 평가할 수 있는가?**입니다. 규칙 기반 분석기를 구현하고, 로컬 Qwen3가 평가한 결과를 사람의 평가와 비교했습니다. 개별 NLP 기능의 성능도 별도로 측정했습니다.
 
-## How the game works
+**English overview.** RageBait is a five-round browser debate game and an NLP course project. It combines rule-based argument analysis with an optional local Qwen3 opponent. The evaluation compares model judgments with human ratings and measures individual NLP components on separate test sets. The default scripted mode runs without downloading a model.
 
-| Mode | What to expect |
+## 제출 자료 · Course submission
+
+| 자료 | 내용 |
 | --- | --- |
-| **Keyboard Warrior** | A provocative opponent that can use flawed reasoning. Players can challenge a specific fallacy. |
-| **Debater** | A civil opponent that responds to the player's reasoning and identifies trade-offs. |
-| **Scholar** | An evidence-oriented discussion with a closing summary of the positions. |
+| [한국어 시연 영상](demo/RageBait_Cats_vs_Dogs_Korean_2min.mp4) | 고양이 대 개 논제의 찬성 측 플레이. 2분 분량으로 다섯 라운드와 최종 결과를 보여 줍니다. |
+| [확장 NLP 실험](evaluation/topic-relevance/TOPIC_RELEVANCE_EXPERIMENT.md) | 기본 규칙, 표제어 추출을 적용한 규칙, MiniLM의 주제 관련성 비교 |
+| [인간 평가 보고서](docs/FINAL_HUMAN_EVALUATION_REPORT.md) · [집계 결과 CSV](docs/FINAL_EVALUATION_RESULTS.csv) | 논증 품질 실험과 게임 플레이 피드백 |
+| [문서 목차 · Documentation](docs/README.md) | 프로젝트 명세, 실행 가이드, 실험 설계, 결과 보고서, 발표 준비 자료 |
 
-Agree opens each round. Players can ask a short follow-up question, called a Point of Information (POI), or select **No POI** to move on. Keyboard Warrior and Debater use a five-criterion rubric covering logic, counterargument, relevance, consistency, and support. Scholar ends with a discussion conclusion.
+## 실행 방법 · Quick start
 
-## How the NLP works
-
-1. The game passes the motion, current turn, and earlier turns to the structured argument analyzer. It extracts spans for claims, reasons, and evidence, and checks for candidate fallacies, contradictions, and topical relevance. The extraction rules support all three game languages. The specialized fallacy, consistency, and relevance rules are English-only.
-2. In **Hybrid** mode, local Qwen3 receives the available analyzer outputs alongside the transcript and uses them to generate a reply. **LLM-only** mode uses the transcript and the same debate policy. A separate judge call handles the rubric and validates challenges against quoted passages.
-3. The default **scripted fixture** provides preset replies and scoring for a quick demonstration without a model download. The Korean gameplay video uses this mode.
-
-The React and TypeScript interface runs through Vite. The game engine handles turn order and scoring, while the analyzer, opponent, and judge have separate interfaces. [Argument analysis guide](docs/ARGUMENT_ANALYSIS.md) · [Local Qwen3 setup](docs/LOCAL_OPPONENT.md)
-
-## Course submission
-
-- [Korean gameplay demo (2-minute MP4)](demo/RageBait_Cats_vs_Dogs_Korean_2min.mp4) records all five rounds and the results screen for the cats-versus-dogs motion in scripted opponent mode.
-- [Expanded NLP evaluation](evaluation/topic-relevance/TOPIC_RELEVANCE_EXPERIMENT.md) compares the production rules, lemmatization, and MiniLM. See the [dataset and reproduction instructions](evaluation/topic-relevance/DATASET_DOCUMENTATION.md) and the [fallacy, consistency, and extraction results](evaluation/topic-relevance/EXPANDED_COMPONENT_BASELINES.md).
-- [Human evaluation report](FINAL_HUMAN_EVALUATION_REPORT.md) and [aggregate results](FINAL_EVALUATION_RESULTS.csv) document the frozen argument-quality study and gameplay feedback.
-
-## Run locally
-
-Use Node.js 22.18 or later.
+Node.js 22.18 이상이 필요합니다. 저장소 루트에서 다음 명령을 실행한 뒤 Vite가 표시하는 주소를 브라우저에서 엽니다.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Open the URL Vite prints. The default fixture mode runs in the browser without a model or API keys. English, Korean and Malay are available in setup. Players can mix all three in an argument while the opponent replies in the match language. The current match lives in memory and resets when you reload the page.
-
-Choose from three everyday motions with scripted arguments in each language. The topics are cats versus dogs as pets, loving versus being loved, and a proverb chosen for the game language.
+기본 설정은 **고양이 대 개 · 찬성 · Debater · 진영별 1분**입니다. 기본 시연 모드는 미리 작성된 답변과 채점 규칙으로 실행되며 모델 다운로드나 API 키가 필요 없습니다. 페이지를 새로고침하면 진행 중인 경기가 초기화됩니다. 모델이 생성하는 답변을 사용하려면 [로컬 Qwen3 설정 가이드](docs/LOCAL_OPPONENT.md)를 참고하세요.
 
 ```sh
 npm test
 npm run build
 ```
 
-## Match controls
+## 게임 방식
 
-| Setting | Default |
+| 모드 | 특징 |
 | --- | --- |
-| Rubric | Five criteria, up to 5 points each, total out of 25 |
-| Match | Five rounds on the original motion |
-| Setup | Cats versus dogs, Agree, Debater, 1 minute per side |
+| **Keyboard Warrior** | 도발적인 상대와 겨룹니다. 상대 발언에서 논리적 오류를 발견하면 해당 구절을 지목해 이의를 제기할 수 있습니다. |
+| **Debater** | 상대가 내 주장의 이유를 검토하고 반론을 제시합니다. |
+| **Scholar** | 근거 중심의 토론을 진행하고, 마지막에 양측의 논점을 정리합니다. |
 
-Press **Enter** to send an argument, answer, or POI. Use **Shift+Enter** to add a line. **End my turn** submits your current draft and ends your speaking slot. **No POI** ends the opponent's turn early.
+매 라운드는 찬성 측부터 시작합니다. **Enter**로 발언을 보내고 **Shift+Enter**로 줄을 바꿉니다. **내 발언 마치기**를 누르면 입력 중인 내용까지 제출합니다. 상대 발언 중에는 짧은 질문(POI)을 보내거나 **질문 없이 진행**을 눌러 다음 단계로 넘어갈 수 있습니다.
 
-In Keyboard Warrior and Debater, the higher total rubric score after Round 5 wins. On equal totals, the judge uses the last exchange to break the tie. Scholar ends with a motion conclusion that draws on both sides and offers a question to explore when the local model is available. Fixture play shows key points raised by each side. All modes include round-by-round argument analysis.
+Keyboard Warrior와 Debater는 **논리, 반론, 관련성, 일관성, 근거**를 각 5점 만점으로 평가합니다. 다섯 라운드의 총점으로 승패를 정하며, 총점이 같으면 마지막 논쟁을 기준으로 판정합니다. Scholar에서는 양측의 핵심 논점을 정리하며, 로컬 모델을 사용할 때는 토론을 이어갈 질문도 제안할 수 있습니다.
 
-Use the arena's concession button to end the match early. Agreeing with or conceding a point stays in the transcript as an argument.
+## NLP 구성
 
-To challenge a fallacy, refer to the earlier argument and explain why the conclusion fails to follow. The judge checks the context and reports the target passage, fallacy type, explanation, and confidence. A detected fallacy can lower Logic.
+1. **논증 분석.** 규칙 기반 분석기가 논제, 현재 발언, 앞선 발언을 입력받아 주장·이유·근거의 위치를 찾습니다. 논리적 오류 후보, 이전 주장과의 일관성, 주제 관련성도 확인합니다. 논증 구간 추출은 한국어·영어·말레이어를 지원하며, 규칙 기반 오류·일관성·관련성 검사는 영어를 대상으로 합니다.
+2. **상대 답변 생성.** Hybrid 모드는 토론 기록과 구조화된 분석 결과를 로컬 Qwen3에 제공합니다. LLM-only 모드는 같은 토론 정책을 적용하면서 토론 기록을 사용합니다.
+3. **논증 평가.** 상대 답변 생성과 채점을 별도 요청으로 처리합니다. 심판은 평가 기준에 따라 점수를 매기고, 이의 제기에서 지목한 발언을 확인합니다.
 
-## Try the fixtures
+게임 화면은 React와 TypeScript로 구현하고 Vite로 실행합니다. 게임 엔진은 라운드 진행과 채점을 관리하며, 분석기·상대·심판은 별도 인터페이스를 사용합니다. [논증 분석 가이드](docs/ARGUMENT_ANALYSIS.md) · [로컬 모델 및 비교 실험](docs/LOCAL_OPPONENT.md)
 
-Open **Try a fixture argument** beneath the debate input to insert a sample. You can also write your own argument. The fixture uses preset scores for exact samples, a default rating for other text, and a small set of exact fallacy quotes. The opponent quotes the latest player argument and selects a scripted angle using motion-specific keywords. Results reflect this scripted behavior.
+## 평가 결과 · Evaluation highlights
 
-| To see | Play |
-| --- | --- |
-| A win on points | Choose Debater and use **Strong rebuttal** in all five rounds. |
-| A validated call-out | Choose Debater and Agree, then use **Fallacy example**. The fixture responds to the unsupported leap. |
-| A cited reply | Open `?study=h3`, choose Scholar, and submit an opening argument on a curated motion. |
+- **논증 품질.** 평가자 9명이 사전에 고정한 영어 논증 30쌍을 평가했습니다. 주 분석에서 Qwen3는 구조화된 분석을 사용한 경우와 사용하지 않은 경우 모두, 사람의 다수결이 나온 **29쌍 중 8쌍**에서 일치했습니다. 구조화된 입력을 추가했을 때 점수 오차는 소폭 줄었고 판정 일치율은 그대로였습니다. [인간 평가 보고서](docs/FINAL_HUMAN_EVALUATION_REPORT.md) · [연구 결론](docs/FINAL_RESEARCH_CONCLUSIONS.md)
+- **주제 관련성.** 사람이 평가한 Touché 테스트 140쌍에서 macro-F1은 기본 규칙 **0.723**, 표제어 적용 규칙 **0.734**, MiniLM **0.673**이었습니다. 별도의 합성 테스트 140쌍에서는 MiniLM이 **0.581**로 가장 높았습니다. 합성 라벨은 독립 검토를 거치지 않았습니다. [실험 보고서](evaluation/topic-relevance/TOPIC_RELEVANCE_EXPERIMENT.md) · [데이터와 재현 방법](evaluation/topic-relevance/DATASET_DOCUMENTATION.md)
+- **구성 요소의 한계.** SNLI 표본에서 규칙은 모순 사례 40건을 모두 놓쳤습니다. IAM에서 구성한 발언 100건에서 근거 구간의 정확 일치 F1은 **0.075**였으며, 근거 문장의 위치를 찾아도 이유로 분류하는 경우가 많았습니다. [구성 요소별 결과](evaluation/topic-relevance/EXPANDED_COMPONENT_BASELINES.md)
 
-The H3 study route uses its original motions. Keyboard Warrior and Debater use the HP-based format with Final Stand rules. Scholar uses the same discussion conclusion as timed play.
+## 시연 팁
 
-## Model integration
+- 입력창 아래의 예시 메뉴에서 **강한 반론**을 선택할 수 있습니다. 기본 시연 모드의 Debater에서 다섯 라운드에 사용하면 점수제 승리 흐름을 확인할 수 있습니다.
+- 같은 모드의 찬성 측에서 **논리 오류 예시**를 사용하면 상대의 이의 제기를 볼 수 있습니다.
+- 출처를 보여 주려면 주소 끝에 `?study=h3`를 붙여 Scholar와 출처가 연결된 논제를 선택하세요. 이 경로는 기존 연구용 논제와 규칙을 사용합니다. [영어 빠른 시연 대본](demo/Cats_vs_Dogs_English_Copy_Paste.md) · [시연 리허설](docs/DEMO_REHEARSAL.md)
 
-The engine in `src/game.ts` accepts separate opponent, judge, and tiebreaker functions. It owns turn order and decides when the match is complete. Versioned mode policies live in `src/debate-modes.ts`. The existing hybrid and LLM-only comparisons hold the checkpoint, debate context, and decoding settings constant across both conditions.
+<a id="follow-up-playtest-feedback"></a>
 
-## Evaluation findings
+## 후속 개선
 
-- **Argument quality.** Nine reviewers rated 30 frozen English argument pairs, with three assessments per pair. In the primary display order, Qwen3 matched the human-majority choice on **8 of 29** majority-resolved pairs both with and without the structured analysis. Structured input slightly reduced score error in this pilot, while agreement stayed the same. [Human evaluation report](FINAL_HUMAN_EVALUATION_REPORT.md) · [Research conclusions](FINAL_RESEARCH_CONCLUSIONS.md)
-- **Topic relevance.** On **140 human-judged Touché test pairs**, macro-F1 was **0.723** for the production overlap rule, **0.734** for the tuned lemmatized rule, and **0.673** for MiniLM. MiniLM performed best on the separate **140-case synthetic test** at **0.581 macro-F1**, while often marking passages on the same subject as relevant even when they addressed a different question. The synthetic labels still need independent review. [Expanded topic relevance experiment](evaluation/topic-relevance/TOPIC_RELEVANCE_EXPERIMENT.md)
-- **Component limitations.** The rules missed all **40** contradictions in the SNLI sample. On 100 IAM-derived turns, evidence exact-span F1 was **0.075**. The extractor often located the evidence sentence and labeled it as a reason. [Expanded component baselines](evaluation/topic-relevance/EXPANDED_COMPONENT_BASELINES.md)
+플레이테스트에서는 인용한 상대 발언을 플레이어의 주장으로 잘못 해석한 사례가 있었습니다. 주장 단위로 원래 화자와 인용 관계를 추적하는 방법을 다음 개선 과제로 제안합니다. 결과 화면의 논점 요약 설명, 상대의 말투, 동점 처리 방식도 후속 검토 대상입니다. [플레이테스트 피드백](docs/QUALITATIVE_GAMEPLAY_FEEDBACK.md) · [개선 사항과 한계](docs/SYSTEM_IMPROVEMENTS_AND_LIMITATIONS.md)
 
-See the [human evaluation plan](docs/HUMAN_EVALUATION.md) for the H1–H4 forms, recruitment drafts, and synthetic pilot commands.
-
-The final evaluation is documented in the [human evaluation report](FINAL_HUMAN_EVALUATION_REPORT.md), [NLP experiment report](FINAL_NLP_EXPERIMENT_REPORT.md), and [aggregate results CSV](FINAL_EVALUATION_RESULTS.csv).
-
-## Structured argument analysis
-
-See the [argument analysis guide](docs/ARGUMENT_ANALYSIS.md) for the standalone analyzer, E1–E4 fixture metrics, and local model fallback configuration.
-
-## Local model opponent
-
-See the [Qwen3 opponent guide](docs/LOCAL_OPPONENT.md) for local setup, hybrid and LLM-only play, and the matched comparison command.
-
-The [demo rehearsal](docs/DEMO_REHEARSAL.md) records the tested build and live match. The [study run guide](docs/STUDY_RUN.md) covers the generated evaluation candidates and participant handoff.
-
-## Bug reports and feedback
-
-Testers can select **Report a bug** from any screen while playing through the Vite dev or preview server. Reports are saved as JSON files in `.ragebait-runtime/bug-reports/` on the computer running the server. Each file contains the tester's description, a report ID, the time, and game settings such as the screen, language, and round. The form sends only those fields.
-
-The adjacent **Feedback** button collects general comments and suggestions in `.ragebait-runtime/feedback/`.
-
-## Future improvements
-
-### Follow-up playtest feedback
-
-| Area | What the tester reported | Proposed improvement |
-| --- | --- | --- |
-| Speaker attribution | The AI said that loving someone can be beneficial. The player quoted that point to respond, and the AI treated the quoted claim as the player's own position. | Track who originally made a claim when it is quoted. Have the AI acknowledge its own point and respond to what the player said about it. |
-| Argument summaries | The tester asked what **Argument summaries** meant on the results screen. | Rename it **Key points from this round** and explain that it shows selected lines from each side's arguments. Make the full arguments easy to find. |
-| Opponent tone | A tester likened the exchange to an online argument. | Check whether that intensity matches the selected opponent. Keep Keyboard Warrior sharp and focused on the argument, with a calmer tone for Debater and Scholar. |
-| Tied scores | The tester reported that the AI won a match with equal scores and expected a draw. | End a timed match with equal total scores as a **Draw** and show both totals. |
-
-### Player-written motions
-
-Bring back player-written motions after testing reply and scoring reliability across a wider range of topics. Provide examples of clear propositions and let players retry the same exchange when the model fails.
+Vite 서버로 실행 중에는 게임 화면의 버그 신고와 의견 보내기 기능을 사용할 수 있습니다. 제출 내용은 서버를 실행하는 컴퓨터의 `.ragebait-runtime/bug-reports/`와 `.ragebait-runtime/feedback/`에 저장됩니다.

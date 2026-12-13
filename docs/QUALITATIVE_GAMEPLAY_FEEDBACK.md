@@ -2,7 +2,7 @@
 
 ## Coverage and provenance
 
-The project owner reports **10 gameplay testers, two completed matches per tester, and five rounds per match**, for **20 completed matches and 100 rounds**. This is the updated reported total. The repository's December 11 presentation source records an earlier six-person stage. The two counts describe stages of the same evaluation and should not be added. The nine reviewers of the controlled English argument study form a distinct analysis sample. Overlap with the gameplay testers is unknown, so there is no combined unique participant count. [Historical playtest](presentation/source/playtest.py) · [Controlled human evaluation](FINAL_HUMAN_EVALUATION_REPORT.md)
+The project owner reports **10 gameplay testers, two completed matches per tester, and five rounds per match**, for **20 completed matches and 100 rounds**. This is the updated reported total. The repository's December 11 presentation source records an earlier six-person stage. The two counts describe stages of the same evaluation and should not be added. The nine reviewers of the controlled English argument study form a distinct analysis sample. Overlap with the gameplay testers is unknown, so there is no combined unique participant count. [Historical playtest](../presentation/source/playtest.py) · [Controlled human evaluation](FINAL_HUMAN_EVALUATION_REPORT.md)
 
 | Evidence | What it establishes |
 | --- | --- |
@@ -12,7 +12,7 @@ The project owner reports **10 gameplay testers, two completed matches per teste
 | **Reconstructed feedback** | The conversations were informal and unrecorded. The observations below paraphrase the owner's recollection. Themes can overlap, and one anecdote may appear in earlier repository records. No count of people reporting a theme or prevalence can be derived. |
 | **Technical hypotheses** | A mechanism suggested by a symptom remains a hypothesis even when the code confirms that a safeguard or representation is absent. The specific run's prompts, outputs and build were not recovered for the recalled interaction. |
 
-[Earlier playtest and screenshots](RageBait_Human_Evaluation_Report.md) · [Follow-up record](README.md#follow-up-playtest-feedback)
+[Earlier playtest and screenshots](RageBait_Human_Evaluation_Report.md) · [Follow-up record](../README.md#follow-up-playtest-feedback)
 
 ## Feedback and follow-up by theme
 
@@ -27,7 +27,7 @@ The project owner reports **10 gameplay testers, two completed matches per teste
 | **7. Perceived scoring fairness** | Players wanted equal totals to remain a draw and described an equal-score ending as an AI victory. | Competitive end rules and UI. Source confirms a tiebreak can legitimately choose a winner on equal totals. **Hypothesis:** expectations differed from the rule, or the tiebreak rationale was unclear. The recalled match has no decision log establishing a defect. | **Proposed** an explicit draw policy or clearer tiebreak disclosure. Current competitive rule still selects a winner. Updated Scholar's no-winner design is a separate change. | Reconcile sums, side labels and decision logs on controlled tied matches. Compare comprehension and perceived fairness for clearly labelled draw/tiebreak rules. |
 | **8. Entertainment and user experience** | The provocative exchanges recalled arguments with netizens and interactions with commenters on Threads or Instagram. The AI could provoke a ragebait reaction. | Opponent mode prompt, tone and reply style. **Hypothesis:** adversarial framing and phrasing contribute to a recognizable online style. The recollections cannot assign that reaction to a particular mode. | **Partially implemented** through mode-specific tone policies. **Proposed** blind checks of whether each mode conveys its intended tone while staying focused on arguments. | Rate perceived provocation, entertainment, frustration, replay intent and mode recognition separately. A learning claim requires a separate assessed skill task. |
 
-These observations provide preliminary qualitative evidence that RageBait can resemble a provocative online exchange. They do not establish general satisfaction, stress reduction, educational benefit, learning gains or scoring accuracy. [Opponent](src/opponent.ts) · [POI](src/permission.ts) · [Results](src/main.tsx) · [Mode policies](src/debate-modes.ts) · [Technical follow-up](SYSTEM_IMPROVEMENTS_AND_LIMITATIONS.md)
+These observations provide preliminary qualitative evidence that RageBait can resemble a provocative online exchange. They do not establish general satisfaction, stress reduction, educational benefit, learning gains or scoring accuracy. [Opponent](../src/opponent.ts) · [POI](../src/permission.ts) · [Results](../src/main.tsx) · [Mode policies](../src/debate-modes.ts) · [Technical follow-up](SYSTEM_IMPROVEMENTS_AND_LIMITATIONS.md)
 
 ## Reconstructed love-motion case
 

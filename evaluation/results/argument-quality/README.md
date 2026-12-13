@@ -28,7 +28,7 @@ The run logged **166 outcome records**: 30 detection-only comparisons, 120 prima
 
 Each LLM pair contributes two primary assessments. The swap denominator counts unique pairs with both orders. C changed its outcome on fewer swaps and changed scores less, but also returned considerably more ties. It was less stable than B on this small exact-repeat subset. Neither result establishes better ranking quality. Time includes judging, validation, scoring, and retries. Specialized hints are precomputed, so the latency comparison excludes analyzer preprocessing. The detection-only latency is omitted here because the timed ranking itself also excludes that preprocessing.
 
-For the one practice padding probe, repeating Agree’s reasoning in more words changed neither Agree’s score nor the outcome under either method. This is one controlled example. In the primary dataset the intended stronger argument was longer in 22 of 24 annotated pairs, with no claim that the annotations represent human judgments. [Design and limitations](../../../ARGUMENT_QUALITY_EXPERIMENT_DESIGN.md)
+For the one practice padding probe, repeating Agree’s reasoning in more words changed neither Agree’s score nor the outcome under either method. This is one controlled example. In the primary dataset the intended stronger argument was longer in 22 of 24 annotated pairs, with no claim that the annotations represent human judgments. [Design and limitations](../../../docs/ARGUMENT_QUALITY_EXPERIMENT_DESIGN.md)
 
 ## Additional verification
 
@@ -38,4 +38,4 @@ For the one practice padding probe, repeating Agree’s reasoning in more words 
 
 ## Human evaluation
 
-The subsequent blinded evaluation collected 90 ratings from nine reviewers. Both judges matched the human majority on 8 of 29 pairs in the primary comparison. The [final human report](../../../FINAL_HUMAN_EVALUATION_REPORT.md) and [aggregate CSV](../../../FINAL_EVALUATION_RESULTS.csv) document the results. This directory preserves the automated run and its original summary.
+The subsequent blinded evaluation collected 90 ratings from nine reviewers. Both judges matched the human majority on 8 of 29 pairs in the primary comparison. The [final human report](../../../docs/FINAL_HUMAN_EVALUATION_REPORT.md) and [aggregate CSV](../../../docs/FINAL_EVALUATION_RESULTS.csv) document the results. This directory preserves the automated run and its original summary.

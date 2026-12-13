@@ -45,7 +45,7 @@ Imports use new filenames to prevent replacing a previously reviewed response se
 
 ## 3. Reproduce the automated run
 
-The runner uses Node.js 22.18 or later and the existing bundled Qwen3-4B Q4_K_M checkpoint/runtime in `.ragebait-runtime/`. Follow the [local model guide](docs/LOCAL_OPPONENT.md) if the runtime is missing. It verifies the GGUF SHA-256 and uses the same authenticated loopback llama.cpp service as the local game. For repeatability leave that model as the only endpoint serving on port 11435, and avoid playing the game or issuing other requests while benchmarking latency.
+The runner uses Node.js 22.18 or later and the existing bundled Qwen3-4B Q4_K_M checkpoint/runtime in `.ragebait-runtime/`. Follow the [local model guide](LOCAL_OPPONENT.md) if the runtime is missing. It verifies the GGUF SHA-256 and uses the same authenticated loopback llama.cpp service as the local game. For repeatability leave that model as the only endpoint serving on port 11435, and avoid playing the game or issuing other requests while benchmarking latency.
 
 In the first terminal, if the model service is not running:
 
