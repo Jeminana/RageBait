@@ -24,12 +24,9 @@ The React and TypeScript interface runs through Vite. The game engine handles tu
 
 ## Course submission
 
-- [Korean presentation (PDF)](presentation/RageBait_Final_Presentation_KR.pdf)
 - [Korean gameplay demo (2-minute MP4)](demo/RageBait_Cats_vs_Dogs_Korean_2min.mp4) records all five rounds and the results screen for the cats-versus-dogs motion in scripted opponent mode.
 - [Expanded NLP evaluation](evaluation/topic-relevance/TOPIC_RELEVANCE_EXPERIMENT.md) compares the production rules, lemmatization, and MiniLM. See the [dataset and reproduction instructions](evaluation/topic-relevance/DATASET_DOCUMENTATION.md) and the [fallacy, consistency, and extraction results](evaluation/topic-relevance/EXPANDED_COMPONENT_BASELINES.md).
 - [Human evaluation report](FINAL_HUMAN_EVALUATION_REPORT.md) and [aggregate results](FINAL_EVALUATION_RESULTS.csv) document the frozen argument-quality study and gameplay feedback.
-
-The presentation PDF contains the original two-example NLP fixture results. The expanded evaluation report contains the later held-out comparisons.
 
 ## Run locally
 
