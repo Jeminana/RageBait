@@ -50,7 +50,7 @@ const concessionCopy = {
   keyboard_warrior: { button: "Give up", prompt: "Give up?", method: "Gave up", player: "You gave up.", opponent: "The opponent gave up." },
   debater: { button: "Forfeit", prompt: "Forfeit the match?", method: "Forfeit", player: "You forfeited the match.", opponent: "The opponent forfeited the match." },
   scholar: {
-    button: "Concede", prompt: "Concede the whole debate?", method: "Concession",
+    button: "End discussion", prompt: "End the discussion early?", method: "Concession",
     player: "You conceded the whole debate.", opponent: "The opponent conceded the whole debate.",
   },
 } as const satisfies Record<DebateMode, Record<"button" | "prompt" | "method" | "player" | "opponent", Label>>;
@@ -190,12 +190,13 @@ function Setup({ settings, setSettings, start, busy, model, options, setOptions,
 
 function CompetitorStatus({ match, side }: { match: Match; side: Side }) {
   const t = useText();
+  const showHp = !match.settings.turnMinutes && match.settings.debateMode !== "scholar";
   return <div className={`competitor ${side}`}>
     <div className="competitor-line">
       <div><strong>{speaker(side, match, t)}</strong><span className="stance">{stance(side, t)}</span></div>
-      {!match.settings.turnMinutes && <span className="health-value"><strong>{match.hp[side]}</strong> / {rules.startingHp} HP</span>}
+      {showHp && <span className="health-value"><strong>{match.hp[side]}</strong> / {rules.startingHp} HP</span>}
     </div>
-    {!match.settings.turnMinutes && <progress value={match.hp[side]} max={rules.startingHp} aria-label={`${speaker(side, match, t)} HP`} />}
+    {showHp && <progress value={match.hp[side]} max={rules.startingHp} aria-label={`${speaker(side, match, t)} HP`} />}
   </div>;
 }
 
@@ -534,7 +535,7 @@ function Debate({ match, draft, setDraft, busy, submit, concede, advance, reset,
               <button type="button" className="primary" onClick={() => void timed?.finish()}>{t("Retry scoring")}</button>}
             <button type="button" className="text-button" onClick={reset}>{t("Back to setup")}</button>
           </div>}
-          {match.round === "final" && <p className="muted">{t("One final exchange decides the winner. HP stays where it is.")}</p>}
+          {mode !== "scholar" && match.round === "final" && <p className="muted">{t("One final exchange decides the winner. HP stays where it is.")}</p>}
           {match.phase === "review" && (
             <div className="round-review">
               {match.next === "final" && <p className="muted">
@@ -557,7 +558,9 @@ function Debate({ match, draft, setDraft, busy, submit, concede, advance, reset,
           </button>
         </header>
         <div className="concede-content">
-          <p id="concede-description">{t("Ending the match now gives your opponent the win.")}</p>
+          <p id="concede-description">{t(mode === "scholar"
+            ? "The conclusion will use the arguments from completed turns."
+            : "Ending the match now gives your opponent the win.")}</p>
           <div className="concede-actions">
             <button type="button" className="secondary" onClick={() => concedeDialog.current?.close()}>{t("Keep debating")}</button>
             <button type="button" className="primary" disabled={busy} onClick={() => {
@@ -613,30 +616,60 @@ function RoundArgumentSummaries({ match, round }: { match: Match; round: Round }
   </section>;
 }
 
+function DiscussionKeyPoints({ match }: { match: Match }) {
+  const t = useText();
+  const language = match.settings.language ?? "en";
+  return <section className="results-panel">
+    <h2>{t("Key points raised")}</h2>
+    <div className="review-grid">
+      {sides.map((side) => {
+        const points = [...new Set(match.transcript.flatMap((entry) =>
+          entry.side === side ? summarizeSpeech(entry, language).points : [],
+        ))];
+        return <div className={`round-side ${side}`} key={side}>
+          <h3>{stance(side, t)}</h3>
+          {points.length ? <ul className="round-points">{points.map((point) => <li key={point}>{point}</li>)}</ul>
+            : <p>{t("No argument was given.")}</p>}
+        </div>;
+      })}
+    </div>
+    <p><strong>{t("Question to explore")}</strong><br />{t("What evidence would help resolve the main disagreement about this motion?")}</p>
+  </section>;
+}
+
 function Results({ match, reset, transcriptStatus }: {
   match: Extract<Match, { phase: "finished" }>; reset: () => void; transcriptStatus?: ReactNode;
 }) {
   const t = useText();
   const { outcome } = match;
-  const won = outcome.winner === match.settings.player;
+  const discussion = outcome.method === "synthesis";
+  const won = !discussion && outcome.winner === match.settings.player;
   const mode = match.settings.debateMode ?? "debater";
   const ending = concessionCopy[mode];
   const sideOrder = [match.settings.player, opposite(match.settings.player)];
   const timed = !!match.settings.turnMinutes;
+  const showcaseWinner = timed && !discussion;
   const methodLabel = { points: "Points decision", hp: "HP decision", final: "Final Stand", concession: ending.method } as const;
   return <section className="arena results-arena" aria-labelledby="result-title">
-    <header className={`match-header arena-header result-header${timed ? " winner-showcase" : ""}`}>
-      {timed && <div className="winner-portrait"><ArenaPortrait match={match} side={outcome.winner} /></div>}
+    <header className={`match-header arena-header result-header${showcaseWinner ? " winner-showcase" : ""}`}>
+      {showcaseWinner && <div className="winner-portrait"><ArenaPortrait match={match} side={outcome.winner} /></div>}
       <div className="result-copy">
-        <p className="eyebrow">{t("Match results")} · {t(debateModes[mode].title)} · {t(methodLabel[outcome.method])}</p>
-        <h1 id="result-title">{t(won ? "You win." : "Opponent wins.")}</h1>
+        <p className="eyebrow">{discussion ? t(debateModes[mode].title)
+          : `${t("Match results")} · ${t(debateModes[mode].title)} · ${t(methodLabel[outcome.method])}`}</p>
+        <h1 id="result-title">{t(discussion ? "Motion conclusion" : won ? "You win." : "Opponent wins.")}</h1>
         <p className="result-motion">{match.settings.motion.title}</p>
-        <p>{outcome.method === "concession" ? t(won ? ending.opponent : ending.player) : outcome.explanation}</p>
+        {outcome.explanation && <p>{outcome.method === "concession" ? t(won ? ending.opponent : ending.player) : outcome.explanation}</p>}
+        {discussion && outcome.synthesis && <>
+          <p>{outcome.synthesis.takeaway}</p>
+          <p><strong>{t("Question to explore")}</strong><br />{outcome.synthesis.nextQuestion}</p>
+        </>}
         {transcriptStatus}
-        <button type="button" className="primary" onClick={reset}>{t("Play again")}</button>
+        <button type="button" className="primary" onClick={reset}>{t(discussion ? "Start another debate" : "Play again")}</button>
       </div>
     </header>
-    {!timed && <div className="result-competitors">
+    {discussion && !outcome.synthesis && match.transcript.some((entry) => entry.kind === "argument" && !entry.passed) &&
+      <DiscussionKeyPoints match={match} />}
+    {!timed && !discussion && <div className="result-competitors">
       {sideOrder.map((side) => (
         <div key={side} className={`result-competitor${side === outcome.winner ? " winning-side" : ""}`}>
           <div className="arena-hp"><CompetitorStatus match={match} side={side} /></div>
@@ -652,7 +685,7 @@ function Results({ match, reset, transcriptStatus }: {
         <details key={result.round} className="result-round" open={result === match.results.at(-1)}>
           <summary>
             <strong>{roundLabel(result.round, t)}</strong>
-            <span>{t("Rubric scores")} · {sideOrder.map((side) => `${speaker(side, match, t)} ${result.scores[side]}/25`).join(" · ")}</span>
+            {!discussion && <span>{t("Rubric scores")} · {sideOrder.map((side) => `${speaker(side, match, t)} ${result.scores[side]}/25`).join(" · ")}</span>}
           </summary>
           <section className={`round-side player-analysis ${match.settings.player}`}>
             <h3>{t("Your argument analysis")}</h3>
@@ -661,7 +694,7 @@ function Results({ match, reset, transcriptStatus }: {
           <RoundArgumentSummaries match={match} round={result.round} />
           <p className="judge-comment"><JudgeLabel result={result} /> {result.comment}</p>
           {result.decision && <p>{result.decision.source === "fixture_fallback" && <strong>{t("Judge fallback")} </strong>}{result.decision.explanation}</p>}
-          {!timed && <DamageSummary result={result} match={match} />}
+          {!timed && !discussion && <DamageSummary result={result} match={match} />}
           <ChallengeFeedback result={result} match={match} />
           <details className={`round-side opponent-analysis ${sideOrder[1]}`}>
             <summary>{t("Opponent argument analysis")}</summary>

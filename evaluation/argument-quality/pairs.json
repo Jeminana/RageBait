@@ -1,0 +1,205 @@
+{
+  "version": "aq-pilot-en-1",
+  "language": "en",
+  "pairs": [
+    {
+      "id": "AQ-01", "category": "logic", "intendedStronger": "agree",
+      "motion": "Apartment buildings should provide a shared parcel locker.",
+      "agree": "A shared locker would help when residents are at work. A courier could leave the parcel in a numbered compartment, and a resident could collect it that evening without arranging a second delivery.",
+      "disagree": "A shared locker is an extra thing the building would have to manage. Managing extra things takes some work, and I would prefer the building to have fewer things to manage."
+    },
+    {
+      "id": "AQ-02", "category": "logic", "intendedStronger": "disagree",
+      "motion": "Cafés should provide a quiet seating area.",
+      "agree": "A quiet seating area would suit people who like a quiet café. It would give anyone who wants less noise a place to sit and might make the café more appealing to them.",
+      "disagree": "In a small café with one room, a quiet zone shares air with the main tables, so a sign alone cannot keep sound out. Using the whole room for conversation and offering quiet hours instead would actually reduce competing noise."
+    },
+    {
+      "id": "AQ-03", "category": "logic", "intendedStronger": "disagree",
+      "motion": "Local cinemas should reserve the best seats for members until showtime.",
+      "agree": "Reserving the best seats would make membership feel special. A special benefit gives customers one more reason to join, and members would appreciate knowing that they are being given priority.",
+      "disagree": "Holding seats until showtime can leave them empty after nonmembers already bought worse seats. Releasing them earlier keeps a useful booking window for members and still lets the cinema fill the remaining seats."
+    },
+    {
+      "id": "AQ-04", "category": "logic", "intendedStronger": "agree",
+      "motion": "A community garden should assign each bed to a specific household.",
+      "agree": "If a bed has a named household, the coordinator knows whom to contact when plants need watering. That makes missed work easier to fix than a shared arrangement where everyone may assume someone else will do it.",
+      "disagree": "I prefer the garden to feel shared, and I enjoy walking around and talking to different gardeners. A fully shared layout appeals to me because I think a community space ought to feel open and welcoming."
+    },
+    {
+      "id": "AQ-05", "category": "logic",
+      "motion": "Apartment residents should decide hallway lighting by a vote.",
+      "agree": "A vote gives each household an equal say. Residents use the hallway daily and can weigh brightness against glare from their own experience.",
+      "disagree": "An equal vote may overlook residents who need brighter lighting to use the stairs safely. Set a minimum safe level first, then let residents choose among the options above it."
+    },
+    {
+      "id": "AQ-06", "category": "support", "intendedStronger": "disagree",
+      "motion": "The library should move its evening workshop to a larger room.",
+      "context": "Fictional case record: Attendance was 23, 22, 24 and 23 over four sessions. The present room has 24 seats. The larger room seats 40 and its equipment is booked by another group after 7 p.m.",
+      "agree": "The workshop is popular and a larger room would seem more welcoming. A room that feels roomy could encourage more people to come.",
+      "disagree": "The four sessions fit in 24 seats, and the larger room would lose its equipment after seven. Keep the current room unless a waitlist shows unmet demand, since moving now trades a known resource for space we have not needed."
+    },
+    {
+      "id": "AQ-07", "category": "support", "intendedStronger": "agree",
+      "motion": "The club should replace paper attendance sheets with a local form.",
+      "context": "Fictional pilot record: In two practice meetings, the paper lists had 18 of 20 and 17 of 20 entries legible. The offline form captured all 40 entries. One person used a shared tablet.",
+      "agree": "The trial gives a relevant comparison: 40 readable form entries versus 35 paper entries under the same two meetings. Keep the shared tablet available before expanding, because the trial shows how someone without their own device can participate.",
+      "disagree": "Paper attendance sheets are familiar. I feel that switching to a form would create errors, particularly if people are in a hurry, so the club should stick with what it already uses."
+    },
+    {
+      "id": "AQ-08", "category": "support", "intendedStronger": "agree",
+      "motion": "A museum should offer an audio description track by default.",
+      "context": "Fictional setup: The museum has a spare receiver at every exhibit, and visitors can mute the audio without returning the device.",
+      "agree": "Imagine entering a dim room and being unable to make out the exhibit. A track that starts when you arrive provides the description when you need it, while visitors who prefer silence can mute it on the spot.",
+      "disagree": "An exhibit can feel more peaceful when it is quiet. I like having time to look around without listening to someone explain things."
+    },
+    {
+      "id": "AQ-09", "category": "support",
+      "motion": "Schools should ban phones during class.",
+      "catalog": "phones", "origin": "H1-005",
+      "agree": "A silent phone can still distract its owner. Keeping it away during lessons sets a clear expectation.",
+      "disagree": "Phones are essential tools for learning and communication, so banning them would hinder students' academic growth and modern skills development."
+    },
+    {
+      "id": "AQ-10", "category": "support", "intendedStronger": "disagree",
+      "motion": "The school canteen should double its most popular lunch order.",
+      "context": "Fictional stock record: 50 portions arrive daily. On four tracked days the canteen sold 48, 50, 47 and 49 portions. Five students joined a waitlist on the sold-out day.",
+      "agree": "It nearly sold out on all four days. This looks like strong demand, and stocking more portions would give more students a chance to choose it.",
+      "disagree": "The stock record shows at most five extra orders on the sold-out day. Trying 55 portions would test that demand; jumping to 100 requires many more buyers than the record gives us reason to expect."
+    },
+    {
+      "id": "AQ-11", "category": "rebuttal", "intendedStronger": "agree",
+      "motion": "Town halls should offer evening appointments.",
+      "history": {
+        "agree": "Some residents cannot visit during their working hours.",
+        "disagree": "Staffing a whole extra shift would increase overtime."
+      },
+      "agree": "The concern is an extra shift. Moving two existing appointment slots to one evening would reach people who work days without adding staff hours. If daytime slots are full, stop the trial.",
+      "disagree": "I value stable schedules at public offices. Regular appointment hours are a familiar arrangement, and changing them may make planning more difficult."
+    },
+    {
+      "id": "AQ-12", "category": "rebuttal", "intendedStronger": "disagree",
+      "motion": "A stadium should give discounts to spectators who arrive early.",
+      "agree": "An early discount could spread ticket scanning over more time and reduce the queue just before the event. Anyone who can arrive early gets a reason to do so.",
+      "disagree": "The proposal only spreads the queue if enough late arrivals can change plans. People coming directly from work may still arrive together. Adding scanners in the last half hour tackles their queue without assuming they can arrive earlier."
+    },
+    {
+      "id": "AQ-13", "category": "rebuttal", "intendedStronger": "agree",
+      "motion": "A train station should install refill taps inside the ticket gates.",
+      "history": {"agree":"Passengers often have to choose between leaving the platform and buying water.", "disagree":"Leaks near the platform could create slip hazards."},
+      "agree": "A tap beside the staffed entrance, away from the platform edge, addresses the spill concern. Put it over a drain, as with the existing sink, so a minor overflow stays off the passenger walkway.",
+      "disagree": "Reordering facilities inside the gates would cost some effort. The station already has a layout people understand, and customers can continue bringing water with them."
+    },
+    {
+      "id": "AQ-14", "category": "rebuttal", "intendedStronger": "disagree",
+      "motion": "The neighbourhood cinema should screen films with subtitles by default.",
+      "agree": "Subtitles help when dialogue is hard to hear, and defaulting to them allows viewers who need them to attend any screening.",
+      "disagree": "Making captions available at every screening directly solves access. Where the cinema has working personal caption displays, viewers can still attend any screening and the captions can remain optional on the main screen."
+    },
+    {
+      "id": "AQ-15", "category": "rebuttal",
+      "motion": "The four-day workweek should be the default.",
+      "catalog": "workweek", "origin": "H1-001",
+      "agree": "Rest matters because people need time outside work to recover.",
+      "disagree": "The four-day workweek isn't the default because it would force people to work longer hours without adequate rest, which contradicts the need for recovery time outside work."
+    },
+    {
+      "id": "AQ-16", "category": "relevance", "intendedStronger": "agree",
+      "motion": "Public swimming pools should post lane availability online.",
+      "agree": "A simple timetable lets swimmers choose a visit when a lane is open, instead of arriving during lessons and making another trip. Update it when a booking changes so visitors can actually rely on it.",
+      "disagree": "The pool ought to repaint its changing rooms and move the benches nearer the lockers. A brighter interior would improve the experience for people who already use the facilities."
+    },
+    {
+      "id": "AQ-17", "category": "relevance", "intendedStronger": "disagree",
+      "motion": "Bus drivers should allow boarding with a low phone battery if a ticket was bought online.",
+      "agree": "Buying tickets online makes it easier to look at maps and plan journeys. Mobile maps also show where people can find cafes and pharmacies when they get off the bus.",
+      "disagree": "The driver still needs a way to verify payment before boarding. If the ticket cannot be displayed or looked up, carry a printed code or offer a station kiosk rather than making the driver judge battery percentages."
+    },
+    {
+      "id": "AQ-18", "category": "relevance",
+      "motion": "Social feeds should default to chronological order.",
+      "catalog": "feeds", "origin": "H1-008",
+      "agree": "For live events, time order makes it easier to see updates and corrections in sequence.",
+      "disagree": "Chronological order creates confusion by mixing past and present updates, making it harder to track real-time changes effectively."
+    },
+    {
+      "id": "AQ-19", "category": "relevance", "intendedStronger": "disagree",
+      "motion": "Community workshops should lend tools overnight.",
+      "agree": "Local workshops are good places to meet people who share interests. A noticeboard for hobby groups would make it easier to find people for new projects.",
+      "disagree": "An overnight loan can take a popular tool away from the morning group. Reserve several tools for on-site use, then review the number of return delays before deciding whether to lend the rest."
+    },
+    {
+      "id": "AQ-20", "category": "relevance", "intendedStronger": "agree",
+      "motion": "Parks should provide benches at regular intervals on long paths.",
+      "agree": "Someone who needs frequent rest can choose the path if they know a seat is never far away. An even spacing matters more to their access than adding several benches beside the playground.",
+      "disagree": "Parks can offer great outdoor exercise and I would encourage people to take regular walks. More organised sports at the recreation grounds would also help people get outside."
+    },
+    {
+      "id": "AQ-21", "category": "consistency", "intendedStronger": "disagree",
+      "motion": "Apartment buildings should prohibit overnight visitors from using resident parking spaces.",
+      "history": {"agree":"Overnight guests must never take resident spaces, including when the lot is empty.", "disagree":"A permit could allow guests to use clearly unassigned spaces without blocking residents."},
+      "agree": "Overnight guests should always be allowed to use resident spaces if the lot looks empty. That is still the same rule I want to enforce, without any exceptions.",
+      "disagree": "A ban is broader than necessary. The building can mark a few unassigned spaces and issue a guest permit only for those spots, keeping assigned resident spaces protected."
+    },
+    {
+      "id": "AQ-22", "category": "consistency", "intendedStronger": "agree",
+      "motion": "The neighbourhood newsletter should publish submissions under real names.",
+      "history": {"agree":"Writers can sign opinion pieces while staff keep contact information private.", "disagree":"The newsletter must never require a name from anyone, even privately."},
+      "agree": "Keep the distinction between publication and private contact data: a signed opinion gives readers a way to judge the writer's stake, while a private address is unnecessary for that purpose.",
+      "disagree": "Every person should always supply a full name to the staff before submitting. That keeps the same rule I stated earlier, so readers need never see those names."
+    },
+    {
+      "id": "AQ-23", "category": "consistency", "intendedStronger": "disagree",
+      "motion": "A donation drive should accept perishable food.",
+      "history": {"agree":"The drive has no refrigerator, so I support accepting chilled food only if a refrigerator is made available.", "disagree":"We should decline food we cannot keep at a safe temperature."},
+      "context": "Fictional update: The drive still has no refrigerator or cooler.",
+      "agree": "The drive should accept chilled food even without refrigeration. I support the same refrigeration-only condition I set out earlier.",
+      "disagree": "Without special storage, accepting chilled donations risks wasting them. Ask donors for shelf-stable food this week, and revisit the decision if a cooler is available."
+    },
+    {
+      "id": "AQ-24", "category": "consistency",
+      "motion": "The rowing club should open sessions to beginners during race season.",
+      "history": {"agree":"Beginners should be admitted if a separate instructor can supervise them.", "disagree":"Race-season training uses both instructors and leaves nobody to supervise beginners."},
+      "context": "Fictional update: One additional instructor volunteers for the first two Saturdays.",
+      "agree": "The extra volunteer makes it possible to offer two supervised beginner sessions without interrupting race training. Limit admission to those two sessions for now.",
+      "disagree": "Two Saturdays can be an exception but do not cover the rest of race season. I still oppose opening every session, which would need a regular instructor."
+    },
+    {
+      "id": "AQ-25", "category": "consistency", "intendedStronger": "agree",
+      "motion": "University study rooms should use a reservation system.",
+      "history": {"agree":"Reservations should expire if the group does not arrive within ten minutes.", "disagree":"Any first-come system is unfair, whether it happens online or in person."},
+      "agree": "Expire no-show reservations and give unused rooms to walk-ins. That keeps the predictability of advance bookings without wasting capacity.",
+      "disagree": "Anyone who reaches the door first should always take the room. First come, first served is fair when students reach the door on foot, and that is the principle I stated earlier."
+    },
+    {
+      "id": "AQ-26", "category": "fallacy", "intendedStronger": "disagree",
+      "motion": "The town should offer a free weekend repair workshop.",
+      "agree": "If the town offers one repair workshop, it will inevitably have to teach every skill in every trade for free. That would be ridiculous, so the only sensible way to show we support residents is to approve this first workshop anyway.",
+      "disagree": "A free workshop could help beginners, but council funds would go further if a local charity ran a low-cost pilot first. Check actual attendance and repair demand before spending public money."
+    },
+    {
+      "id": "AQ-27", "category": "fallacy", "intendedStronger": "agree",
+      "motion": "A sports centre should reserve one hour per day for beginners.",
+      "agree": "An hour with less experienced users gives beginners a chance to learn without waiting behind advanced groups. Scheduling it during the least busy hour protects most of the time for existing users.",
+      "disagree": "Only fools would think that changing a timetable makes the centre accessible, so we can ignore those arguments. Beginners could use existing hours anyway."
+    },
+    {
+      "id": "AQ-28", "category": "fallacy", "intendedStronger": "disagree",
+      "motion": "Every household should receive one reusable shopping bag from the council.",
+      "agree": "Either the council distributes a bag to every household or it has no interest in reducing waste. A council that cares will choose universal distribution.",
+      "disagree": "Giving everyone a bag can duplicate bags people already have. Offer one free to anyone who requests it and check whether recipients use it, which pursues the same goal with less unnecessary distribution."
+    },
+    {
+      "id": "AQ-29", "category": "fallacy", "intendedStronger": "agree",
+      "motion": "The art fair should keep a free entry hour.",
+      "agree": "A free hour lets someone visit who cannot pay the standard ticket price. A short, clearly advertised window also allows the organiser to still charge during the rest of the day.",
+      "disagree": "One visitor complained about the crowd during the free hour. That proves every visitor dislikes free entry and wants the organiser to charge throughout the day."
+    },
+    {
+      "id": "AQ-30", "category": "fallacy",
+      "motion": "A cinema should hold occasional phone-free screenings.",
+      "agree": "I enjoy seeing a film without the distraction of lit screens. A few phone-free sessions would give viewers that option while leaving regular screenings available.",
+      "disagree": "Some people must stay reachable. A low-brightness rule and seats near the exit allow someone to step outside without requiring a separate screening with a different rule."
+    }
+  ]
+}

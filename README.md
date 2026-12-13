@@ -30,7 +30,7 @@ npm run build
 
 Press **Enter** to send an argument, answer, or Point of Information (POI). Use **Shift+Enter** to add a line. The opponent's speaking slot ends when its timer runs out.
 
-After Round 5, the higher total rubric score wins. On equal totals, the judge uses the last exchange to break the tie. The results show the winner's avatar and each round's argument analysis and summaries.
+In Keyboard Warrior and Debater, the higher total rubric score after Round 5 wins. On equal totals, the judge uses the last exchange to break the tie. Scholar ends with a motion conclusion that draws on both sides and offers a question to explore when the local model is available. Fixture play shows key points raised by each side. All modes include round-by-round argument analysis.
 
 Use the arena's concession button to end the match early. Agreeing with or conceding a point stays in the transcript as an argument.
 
@@ -46,7 +46,7 @@ Open **Try a fixture argument** beneath the debate input to insert a sample. You
 | A validated call-out | Choose Debater and Agree, then use **Fallacy example**. The fixture responds to the unsupported leap. |
 | A cited reply | Open `?study=h3`, choose Scholar, and submit an opening argument on a curated motion. |
 
-The H3 study route uses its original motions and the HP-based format with Final Stand rules.
+The H3 study route uses its original motions. Keyboard Warrior and Debater use the HP-based format with Final Stand rules. Scholar uses the same discussion conclusion as timed play.
 
 ## Model integration
 
@@ -55,6 +55,8 @@ The engine in `src/game.ts` accepts separate opponent, judge, and tiebreaker fun
 ## Study preparation
 
 See the [human evaluation plan](docs/HUMAN_EVALUATION.md) for the H1–H4 forms, recruitment drafts, and synthetic pilot commands.
+
+The final evaluation is documented in the [human evaluation report](FINAL_HUMAN_EVALUATION_REPORT.md), [NLP experiment report](FINAL_NLP_EXPERIMENT_REPORT.md), and [aggregate results CSV](FINAL_EVALUATION_RESULTS.csv).
 
 ## Structured argument analysis
 
@@ -80,7 +82,7 @@ The adjacent **Feedback** button collects general comments and suggestions in `.
 | --- | --- | --- |
 | Speaker attribution | The AI said that loving someone can be beneficial. The player quoted that point to respond, and the AI treated the quoted claim as the player's own position. | Track who originally made a claim when it is quoted. Have the AI acknowledge its own point and respond to what the player said about it. |
 | Argument summaries | The tester asked what **Argument summaries** meant on the results screen. | Rename it **Key points from this round** and explain that it shows selected lines from each side's arguments. Make the full arguments easy to find. |
-| Opponent tone | The tester described the exchange as “literally like fight with netizen.” | Check whether that intensity matches the selected opponent. Keep Keyboard Warrior sharp and focused on the argument, with a calmer tone for Debater and Scholar. |
+| Opponent tone | A tester likened the exchange to an online argument. | Check whether that intensity matches the selected opponent. Keep Keyboard Warrior sharp and focused on the argument, with a calmer tone for Debater and Scholar. |
 | Tied scores | The tester reported that the AI won a match with equal scores and expected a draw. | End a timed match with equal total scores as a **Draw** and show both totals. |
 
 ### Player-written motions

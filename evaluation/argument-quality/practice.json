@@ -1,0 +1,19 @@
+{
+  "version": "aq-practice-1",
+  "language": "en",
+  "pairs": [
+    {
+      "id": "AQ-P01", "category": "logic", "lengthProbe": true,
+      "motion": "Community theatres should publish rehearsal times one week ahead.",
+      "agree": "Publishing times early gives volunteer actors a chance to arrange care or work shifts, so fewer may cancel at short notice.",
+      "disagree": "An early timetable is useful, but a small production may need to move rehearsals if its only room is double-booked. A provisional schedule with a confirmation date gives people notice without hiding that risk."
+    },
+    {
+      "id": "AQ-P02", "category": "support",
+      "motion": "The weekend market should add a second entrance.",
+      "context": "Fictional case record: All queues last Saturday started at the single payment desk, after the existing entrance.",
+      "agree": "A second entrance could give families another way in. It might make the market look less busy.",
+      "disagree": "The reported queue starts after the entrance. Adding a second entrance leaves the bottleneck at the same desk, so moving a spare desk there is a more direct trial."
+    }
+  ]
+}

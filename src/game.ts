@@ -51,11 +51,13 @@ export type Evidence = { status: "supported" | "unsupported" | "contradicted"; q
 export type Review = { ratings: Ratings; reason: string; fallacy?: Fallacy; evidence?: Evidence };
 export type Judgment = { reviews: BySide<Review>; comment: string; challenges?: Challenge[]; source?: "qwen3" | "fixture_fallback" };
 export type Decision = { winner: Side; explanation: string; source?: "qwen3" | "fixture_fallback" };
+export type MotionSynthesis = { takeaway: string; nextQuestion: string };
 
 export interface Services {
   opponent: (context: Context, signal?: AbortSignal) => Move | Promise<Move>;
   judge: (context: Context, exchange: Exchange) => Judgment | Promise<Judgment>;
   breakTie: (context: Context, exchange: Exchange) => Decision | Promise<Decision>;
+  synthesizeMotion?: (context: Context) => Promise<MotionSynthesis | null>;
 }
 
 export type Damage = { score: number; fallacy: number; evidence?: number; before: number; after: number };
@@ -67,13 +69,14 @@ export type RoundResult = Judgment & {
   penalizedFallacies?: FallacyPenalty[];
   decision?: Decision;
 };
-type Outcome = Decision & { method: "hp" | "points" | "concession" | "final" };
+type CompetitiveOutcome = Decision & { method: "hp" | "points" | "concession" | "final" };
+type Outcome = CompetitiveOutcome | { method: "synthesis"; synthesis: MotionSynthesis | null; explanation?: string };
 export type Match = Context & {
   hp: BySide<number>;
   results: readonly RoundResult[];
 } & (
   | { phase: "turn"; turn: Side }
-  | { phase: "review"; next: Round | Outcome }
+  | { phase: "review"; next: Round | CompetitiveOutcome }
   | { phase: "finished"; outcome: Outcome }
 );
 
@@ -96,6 +99,18 @@ export function isReasonedChallenge(challenge: Challenge) {
 function finish(match: Match, outcome: Outcome): Match {
   return { settings: match.settings, round: match.round, transcript: match.transcript,
     hp: match.hp, results: match.results, phase: "finished", outcome };
+}
+
+async function finishScholarDiscussion(match: Match, services: Services, explanation?: string): Promise<Match> {
+  const hasArguments = match.transcript.some((entry) => entry.kind === "argument" && !entry.passed);
+  const synthesis = hasArguments ? await services.synthesizeMotion?.(match) : null;
+  return finish(match, { method: "synthesis", synthesis: synthesis ?? null, explanation });
+}
+
+function reviewOrFinishScholar(match: Match, services: Services): Match | Promise<Match> {
+  return match.round === "final" || match.round === rules.regularRounds
+    ? finishScholarDiscussion(match, services)
+    : { ...match, phase: "review", next: match.round + 1 };
 }
 
 function beginRound(match: Match, round: Round): Match {
@@ -137,8 +152,13 @@ async function acceptMove(match: Match, move: Move, services: Services): Promise
 
   if (entry.kind === "concede") {
     const message = side === match.settings.player ? "You conceded the whole debate." : "The opponent conceded the whole debate.";
+    const language = match.settings.language ?? "en";
+    if (match.settings.debateMode === "scholar") {
+      return finishScholarDiscussion(updated, services, translate(language,
+        side === match.settings.player ? "You ended the discussion early." : "The opponent ended the discussion early."));
+    }
     return finish(updated, {
-      winner: opposite(side), method: "concession", explanation: translate(match.settings.language ?? "en", message),
+      winner: opposite(side), method: "concession", explanation: translate(language, message),
     });
   }
   if (side === "agree") return { ...updated, turn: "disagree" };
@@ -192,7 +212,11 @@ async function acceptMove(match: Match, move: Move, services: Services): Promise
     ...(mode && { challenges: checkedChallenges }), ...(source && { source }) };
   if (match.settings.turnMinutes && match.round !== "final") {
     const noDamage: Damage = { score: 0, fallacy: 0, before: 0, after: 0 };
-    return scoreTimedRound(updated, { ...roundResult, damage: { agree: noDamage, disagree: noDamage } }, exchange, services);
+    const result = { ...roundResult, damage: { agree: noDamage, disagree: noDamage } };
+    if (match.settings.debateMode === "scholar") {
+      return reviewOrFinishScholar({ ...updated, results: [...match.results, result] }, services);
+    }
+    return scoreTimedRound(updated, result, exchange, services);
   }
   const previousPenalties = match.results.flatMap((result) => result.penalizedFallacies ?? []);
   const penalties: FallacyPenalty[] = [];
@@ -232,6 +256,9 @@ async function acceptMove(match: Match, move: Move, services: Services): Promise
   const damage = { agree: damageFor("agree"), disagree: damageFor("disagree") };
   const hp = { agree: damage.agree.after, disagree: damage.disagree.after };
   const result: RoundResult = { ...roundResult, damage, ...(mode && { penalizedFallacies: penalties }) };
+  if (match.settings.debateMode === "scholar") {
+    return reviewOrFinishScholar({ ...updated, hp, results: [...match.results, result] }, services);
+  }
   const tie = scores.agree === scores.disagree;
 
   if (match.round === "final") {
@@ -245,7 +272,7 @@ async function acceptMove(match: Match, move: Move, services: Services): Promise
       { ...decision, method: "final" });
   }
 
-  let next: Round | Outcome = match.round + 1;
+  let next: Round | CompetitiveOutcome = match.round + 1;
   if (hp.agree === 0 || hp.disagree === 0 || (match.round === rules.regularRounds && hp.agree === hp.disagree)) {
     next = "final";
   } else if (match.round === rules.regularRounds) {

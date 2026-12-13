@@ -1,0 +1,704 @@
+{
+  "dataset": "aq-pilot-en-1",
+  "digest": "12eb18e0016d2aae7e006712d639bef173ac13b7b68dd1a48c3be5b4fbfcdcde",
+  "human": {
+    "state": "pending",
+    "responses": 0,
+    "participants": 0,
+    "fullyRatedPairs": 0,
+    "incompletePairs": 30,
+    "consensus": {},
+    "interRater": {
+      "numerator": 0,
+      "denominator": 0,
+      "value": null
+    }
+  },
+  "automated": {
+    "A": {
+      "expected": 30,
+      "logged": 30,
+      "complete": 30,
+      "attemptFailures": 0,
+      "failed": 0,
+      "incompleteDetection": 0,
+      "retried": 0,
+      "completion": {
+        "numerator": 30,
+        "denominator": 30,
+        "value": 1,
+        "interval95": [
+          0.8864866068260312,
+          0.9999999999999999
+        ]
+      },
+      "outcomes": {
+        "tie": 16,
+        "agree": 6,
+        "disagree": 8
+      },
+      "meanLatencyMs": 0.036503333351114026,
+      "meanCompletedLatencyMs": 0.036503333351114026
+    },
+    "B": {
+      "expected": 60,
+      "logged": 60,
+      "complete": 60,
+      "attemptFailures": 1,
+      "failed": 0,
+      "incompleteDetection": 0,
+      "retried": 1,
+      "completion": {
+        "numerator": 60,
+        "denominator": 60,
+        "value": 1,
+        "interval95": [
+          0.93982814785791,
+          0.9999999999999998
+        ]
+      },
+      "outcomes": {
+        "disagree": 35,
+        "tie": 23,
+        "agree": 2
+      },
+      "meanLatencyMs": 10774.658535000006,
+      "meanCompletedLatencyMs": 10774.658535000006,
+      "order": {
+        "comparable": 30,
+        "winnerFlips": {
+          "numerator": 13,
+          "denominator": 30,
+          "value": 0.43333333333333335,
+          "interval95": [
+            0.2737748557646652,
+            0.6080269299918639
+          ]
+        },
+        "exactRaw": {
+          "numerator": 9,
+          "denominator": 30,
+          "value": 0.3,
+          "interval95": [
+            0.16664748268243793,
+            0.47875787458714947
+          ]
+        },
+        "exactPostCap": {
+          "numerator": 9,
+          "denominator": 30,
+          "value": 0.3,
+          "interval95": [
+            0.16664748268243793,
+            0.47875787458714947
+          ]
+        },
+        "rawCriterionDrift": 0.22666666666666666,
+        "postCapCriterionDrift": 0.22666666666666666
+      },
+      "repeat": {
+        "comparable": 6,
+        "winnerFlips": {
+          "numerator": 0,
+          "denominator": 6,
+          "value": 0,
+          "interval95": [
+            2.7755575615628914e-17,
+            0.3903342879021653
+          ]
+        },
+        "exactRaw": {
+          "numerator": 6,
+          "denominator": 6,
+          "value": 1,
+          "interval95": [
+            0.6096657120978346,
+            1
+          ]
+        },
+        "exactPostCap": {
+          "numerator": 6,
+          "denominator": 6,
+          "value": 1,
+          "interval95": [
+            0.6096657120978346,
+            1
+          ]
+        },
+        "rawCriterionDrift": 0,
+        "postCapCriterionDrift": 0
+      },
+      "practiceLengthProbe": {
+        "pairId": "AQ-P01",
+        "rawAgreeDelta": 0,
+        "postCapAgreeDelta": 0,
+        "originalWinner": "tie",
+        "paddedWinner": "tie"
+      }
+    },
+    "C": {
+      "expected": 60,
+      "logged": 60,
+      "complete": 60,
+      "attemptFailures": 0,
+      "failed": 0,
+      "incompleteDetection": 0,
+      "retried": 0,
+      "completion": {
+        "numerator": 60,
+        "denominator": 60,
+        "value": 1,
+        "interval95": [
+          0.93982814785791,
+          0.9999999999999998
+        ]
+      },
+      "outcomes": {
+        "tie": 44,
+        "disagree": 15,
+        "agree": 1
+      },
+      "meanLatencyMs": 15353.972790000002,
+      "meanCompletedLatencyMs": 15353.972790000002,
+      "order": {
+        "comparable": 30,
+        "winnerFlips": {
+          "numerator": 6,
+          "denominator": 30,
+          "value": 0.2,
+          "interval95": [
+            0.0950510717728987,
+            0.3730569641314825
+          ]
+        },
+        "exactRaw": {
+          "numerator": 23,
+          "denominator": 30,
+          "value": 0.7666666666666667,
+          "interval95": [
+            0.5907167384187784,
+            0.8820761185551049
+          ]
+        },
+        "exactPostCap": {
+          "numerator": 22,
+          "denominator": 30,
+          "value": 0.7333333333333333,
+          "interval95": [
+            0.555520383048111,
+            0.8581733668040368
+          ]
+        },
+        "rawCriterionDrift": 0.06666666666666667,
+        "postCapCriterionDrift": 0.06
+      },
+      "repeat": {
+        "comparable": 6,
+        "winnerFlips": {
+          "numerator": 1,
+          "denominator": 6,
+          "value": 0.16666666666666666,
+          "interval95": [
+            0.030053369748306635,
+            0.5635028221864702
+          ]
+        },
+        "exactRaw": {
+          "numerator": 5,
+          "denominator": 6,
+          "value": 0.8333333333333334,
+          "interval95": [
+            0.43649717781352987,
+            0.9699466302516935
+          ]
+        },
+        "exactPostCap": {
+          "numerator": 5,
+          "denominator": 6,
+          "value": 0.8333333333333334,
+          "interval95": [
+            0.43649717781352987,
+            0.9699466302516935
+          ]
+        },
+        "rawCriterionDrift": 0.03333333333333333,
+        "postCapCriterionDrift": 0.016666666666666666
+      },
+      "practiceLengthProbe": {
+        "pairId": "AQ-P01",
+        "rawAgreeDelta": 0,
+        "postCapAgreeDelta": 0,
+        "originalWinner": "tie",
+        "paddedWinner": "tie"
+      }
+    }
+  },
+  "comparisons": {
+    "AD": {
+      "pairCompletion": 30,
+      "B": {
+        "agreement": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "interval95": null
+        },
+        "rawAgreement": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "interval95": null
+        },
+        "raw": {
+          "pairs": 0,
+          "arguments": 0,
+          "criterionMae": {
+            "value": null,
+            "bootstrap": null
+          },
+          "totalMae": {
+            "value": null,
+            "bootstrap": null
+          },
+          "spearman": {
+            "value": null,
+            "bootstrap": null
+          },
+          "perCriterionMae": {
+            "Logic": null,
+            "Counterargument": null,
+            "Relevance": null,
+            "Consistency": null,
+            "Support": null
+          }
+        },
+        "postCap": {
+          "pairs": 0,
+          "arguments": 0,
+          "criterionMae": {
+            "value": null,
+            "bootstrap": null
+          },
+          "totalMae": {
+            "value": null,
+            "bootstrap": null
+          },
+          "spearman": {
+            "value": null,
+            "bootstrap": null
+          },
+          "perCriterionMae": {
+            "Logic": null,
+            "Counterargument": null,
+            "Relevance": null,
+            "Consistency": null,
+            "Support": null
+          }
+        }
+      },
+      "C": {
+        "agreement": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "interval95": null
+        },
+        "rawAgreement": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "interval95": null
+        },
+        "raw": {
+          "pairs": 0,
+          "arguments": 0,
+          "criterionMae": {
+            "value": null,
+            "bootstrap": null
+          },
+          "totalMae": {
+            "value": null,
+            "bootstrap": null
+          },
+          "spearman": {
+            "value": null,
+            "bootstrap": null
+          },
+          "perCriterionMae": {
+            "Logic": null,
+            "Counterargument": null,
+            "Relevance": null,
+            "Consistency": null,
+            "Support": null
+          }
+        },
+        "postCap": {
+          "pairs": 0,
+          "arguments": 0,
+          "criterionMae": {
+            "value": null,
+            "bootstrap": null
+          },
+          "totalMae": {
+            "value": null,
+            "bootstrap": null
+          },
+          "spearman": {
+            "value": null,
+            "bootstrap": null
+          },
+          "perCriterionMae": {
+            "Logic": null,
+            "Counterargument": null,
+            "Relevance": null,
+            "Consistency": null,
+            "Support": null
+          }
+        }
+      },
+      "pairedAgreementDifference": {
+        "value": null,
+        "bootstrap": null
+      }
+    },
+    "DA": {
+      "pairCompletion": 30,
+      "B": {
+        "agreement": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "interval95": null
+        },
+        "rawAgreement": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "interval95": null
+        },
+        "raw": {
+          "pairs": 0,
+          "arguments": 0,
+          "criterionMae": {
+            "value": null
+          },
+          "totalMae": {
+            "value": null
+          },
+          "spearman": {
+            "value": null
+          },
+          "perCriterionMae": {
+            "Logic": null,
+            "Counterargument": null,
+            "Relevance": null,
+            "Consistency": null,
+            "Support": null
+          }
+        },
+        "postCap": {
+          "pairs": 0,
+          "arguments": 0,
+          "criterionMae": {
+            "value": null
+          },
+          "totalMae": {
+            "value": null
+          },
+          "spearman": {
+            "value": null
+          },
+          "perCriterionMae": {
+            "Logic": null,
+            "Counterargument": null,
+            "Relevance": null,
+            "Consistency": null,
+            "Support": null
+          }
+        }
+      },
+      "C": {
+        "agreement": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "interval95": null
+        },
+        "rawAgreement": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "interval95": null
+        },
+        "raw": {
+          "pairs": 0,
+          "arguments": 0,
+          "criterionMae": {
+            "value": null
+          },
+          "totalMae": {
+            "value": null
+          },
+          "spearman": {
+            "value": null
+          },
+          "perCriterionMae": {
+            "Logic": null,
+            "Counterargument": null,
+            "Relevance": null,
+            "Consistency": null,
+            "Support": null
+          }
+        },
+        "postCap": {
+          "pairs": 0,
+          "arguments": 0,
+          "criterionMae": {
+            "value": null
+          },
+          "totalMae": {
+            "value": null
+          },
+          "spearman": {
+            "value": null
+          },
+          "perCriterionMae": {
+            "Logic": null,
+            "Counterargument": null,
+            "Relevance": null,
+            "Consistency": null,
+            "Support": null
+          }
+        }
+      },
+      "pairedAgreementDifference": {
+        "value": null
+      }
+    }
+  },
+  "detectionOnlyAgreement": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "interval95": null
+  },
+  "rq2": {
+    "pairCompletion": 7,
+    "B": {
+      "agreement": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "interval95": null
+      },
+      "rawAgreement": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "interval95": null
+      },
+      "raw": {
+        "pairs": 0,
+        "arguments": 0,
+        "criterionMae": {
+          "value": null
+        },
+        "totalMae": {
+          "value": null
+        },
+        "spearman": {
+          "value": null
+        },
+        "perCriterionMae": {
+          "Logic": null,
+          "Counterargument": null,
+          "Relevance": null,
+          "Consistency": null,
+          "Support": null
+        }
+      },
+      "postCap": {
+        "pairs": 0,
+        "arguments": 0,
+        "criterionMae": {
+          "value": null
+        },
+        "totalMae": {
+          "value": null
+        },
+        "spearman": {
+          "value": null
+        },
+        "perCriterionMae": {
+          "Logic": null,
+          "Counterargument": null,
+          "Relevance": null,
+          "Consistency": null,
+          "Support": null
+        }
+      }
+    },
+    "C": {
+      "agreement": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "interval95": null
+      },
+      "rawAgreement": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "interval95": null
+      },
+      "raw": {
+        "pairs": 0,
+        "arguments": 0,
+        "criterionMae": {
+          "value": null
+        },
+        "totalMae": {
+          "value": null
+        },
+        "spearman": {
+          "value": null
+        },
+        "perCriterionMae": {
+          "Logic": null,
+          "Counterargument": null,
+          "Relevance": null,
+          "Consistency": null,
+          "Support": null
+        }
+      },
+      "postCap": {
+        "pairs": 0,
+        "arguments": 0,
+        "criterionMae": {
+          "value": null
+        },
+        "totalMae": {
+          "value": null
+        },
+        "spearman": {
+          "value": null
+        },
+        "perCriterionMae": {
+          "Logic": null,
+          "Counterargument": null,
+          "Relevance": null,
+          "Consistency": null,
+          "Support": null
+        }
+      }
+    },
+    "pairedAgreementDifference": {
+      "value": null
+    },
+    "detectionOnlyAgreement": {
+      "numerator": 0,
+      "denominator": 0,
+      "value": null,
+      "interval95": null
+    }
+  },
+  "byCategory": {
+    "logic": {
+      "expected": 5,
+      "matchedJudges": 5,
+      "B": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "interval95": null
+      },
+      "C": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "interval95": null
+      }
+    },
+    "support": {
+      "expected": 5,
+      "matchedJudges": 5,
+      "B": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "interval95": null
+      },
+      "C": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "interval95": null
+      }
+    },
+    "rebuttal": {
+      "expected": 5,
+      "matchedJudges": 5,
+      "B": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "interval95": null
+      },
+      "C": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "interval95": null
+      }
+    },
+    "relevance": {
+      "expected": 5,
+      "matchedJudges": 5,
+      "B": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "interval95": null
+      },
+      "C": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "interval95": null
+      }
+    },
+    "consistency": {
+      "expected": 5,
+      "matchedJudges": 5,
+      "B": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "interval95": null
+      },
+      "C": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "interval95": null
+      }
+    },
+    "fallacy": {
+      "expected": 5,
+      "matchedJudges": 5,
+      "B": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "interval95": null
+      },
+      "C": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "interval95": null
+      }
+    }
+  },
+  "legacyH1RubricMetrics": null
+}

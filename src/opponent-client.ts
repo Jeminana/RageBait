@@ -1,7 +1,7 @@
 import { fixtures } from "./fixtures.ts";
 import type { Context, Services, SpeechMessage } from "./game.ts";
 import { scriptedPermissionAnswer } from "./permission.ts";
-import { readDecision, readJudgment } from "./model-judge.ts";
+import { readDecision, readJudgment, readMotionSynthesis } from "./model-judge.ts";
 import type { Condition, Generation, Intensity, Language } from "./opponent.ts";
 
 export type OpponentMode = "fixture" | Condition;
@@ -53,6 +53,10 @@ export function matchServices(options: OpponentOptions, request = fetch) {
       if (decision) return decision;
       if (context.settings.motion.id === "custom") throw new Error("No valid tiebreak for the custom motion.");
       return { ...await fixtures.breakTie(context, exchange), source: "fixture_fallback" };
+    },
+    async synthesizeMotion(context) {
+      const transcript = context.transcript.filter((entry) => entry.kind === "argument" && !entry.passed);
+      return readMotionSynthesis(await post("judge", { ...context, transcript }, { action: "synthesis" }, AbortSignal.timeout(45_000)));
     },
   };
   return { ...services,

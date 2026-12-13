@@ -19,6 +19,23 @@ const context = readOpponentContext({
   language: "en", intensity: "casual", difficulty: "medium", motion: "A shorter workweek", player: "agree", round: 1, transcript: exchange,
 });
 
+test("Scholar synthesis uses the motion and both sides' arguments without a score or verdict", async () => {
+  const result = {
+    takeaway: "A pilot could test the shorter workweek while measuring the risk of shop closures.",
+    nextQuestion: "What staffing plan would keep shops open during a pilot?",
+  };
+  const judge = createModelJudge(async ([system, request]) => {
+    assert.match(system.content, /Do not rank the speakers, choose a winner/);
+    assert.deepEqual(JSON.parse(request.content), {
+      motion: context.settings.motion.title,
+      turns: exchange.map(({ side, round, text }) => ({ side, round, points: [text] })),
+    });
+    return result;
+  });
+  assert.deepEqual(await judge.synthesizeMotion(context), result);
+  assert.equal(await createModelJudge(async () => ({ winner: "agree" })).synthesizeMotion(context), null);
+});
+
 test("model judge validates both ratings and literal fallacy evidence", async () => {
   const valid = { reviews: { agree: reviews(), disagree: { ...reviews(), fallacy: { label: "Slippery slope", quote: exchange[1].text } } }, comment: "Judge comment" };
   const parsed = await createModelJudge(async () => valid).judge(context);

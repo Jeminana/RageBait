@@ -71,16 +71,22 @@ export function opponentMiddleware(opponent = localOpponent()) {
     try {
       body = await readBody(request);
       if (path === "/api/ragebait/opponent" && !conditions.includes(body?.condition)) throw new Error("Invalid generation condition.");
-      if (path === "/api/ragebait/judge" && !["round", "tiebreak"].includes(body?.action)) throw new Error("Invalid judge action.");
+      if (path === "/api/ragebait/judge" && !["round", "tiebreak", "synthesis"].includes(body?.action)) throw new Error("Invalid judge action.");
       context = readOpponentContext(body);
       if (path === "/api/ragebait/permission" && (!context.settings.turnMinutes || !validPermissionQuestion(body.question) ||
           typeof body.speech !== "string" || !body.speech.trim() || body.speech.length > timedTurnLimit)) {
         throw new Error("Invalid point of information.");
       }
       if (path === "/api/ragebait/judge") {
-        readExchange(context);
-        const lastRound = context.settings.turnMinutes ? rules.regularRounds : "final";
-        if (body.action === "tiebreak" && context.round !== lastRound) throw new Error("Invalid tiebreaker round.");
+        if (body.action === "synthesis") {
+          if (context.settings.debateMode !== "scholar") throw new Error("Synthesis is for Scholar discussions.");
+        } else {
+          readExchange(context);
+          const lastRound = context.settings.turnMinutes ? rules.regularRounds : "final";
+          if (body.action === "tiebreak" && (context.round !== lastRound || context.settings.debateMode === "scholar")) {
+            throw new Error("Invalid tiebreaker round.");
+          }
+        }
       }
     } catch {
       return send(response, 400, { error: "Invalid opponent request." });
@@ -94,7 +100,8 @@ export function opponentMiddleware(opponent = localOpponent()) {
         return;
       }
       if (path === "/api/ragebait/permission") return send(response, 200, await opponent.answerPermission(context, body.question.trim(), body.speech));
-      const value = body.action === "tiebreak" ? await opponent.breakTie(context) : await opponent.judge(context);
+      const value = body.action === "synthesis" ? await opponent.synthesizeMotion(context)
+        : body.action === "tiebreak" ? await opponent.breakTie(context) : await opponent.judge(context);
       send(response, value ? 200 : 502, value ?? { error: "The local judge did not return a valid decision." });
     } catch {
       if (!response.destroyed) send(response, 503, { error: "Local model call failed." });

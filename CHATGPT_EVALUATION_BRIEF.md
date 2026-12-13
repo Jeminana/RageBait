@@ -1,0 +1,55 @@
+# RageBait evaluation brief for ChatGPT
+
+This is a standalone handoff for a Korean final NLP course presentation of approximately 10–12 minutes, including a demo. Use the evidence below to discuss results and prepare slides. Preserve the distinction between a measured result, a historical gameplay observation and a current feature.
+
+## Project and current build
+
+RageBait is a web debate game supporting English, Korean and Malay. The public match uses localized motions such as pets, loving vs being loved and proverbs, five timed rounds, and a No POI option. Agree opens each exchange. Keyboard Warrior is provocative and can use deliberately flawed rhetoric. Debater focuses on civil rebuttal. The two competitive modes select a points winner and use a tiebreak on equal totals. **Current Scholar is a discussion mode.** It displays round analyses and ends with a synthesis of the motion without determining a winner. The local model may integrate both sides and suggest a question. The fixture version can present key points from each side. A separate legacy study route has different motions and competitive HP rules. The earlier Scholar playtest took place before the no-winner change.
+
+The system uses language-specific rules to extract claims, reasons and evidence spans in English, Korean and Malay. Its specialized fallacy candidate, consistency and relevance rules are English-specific. Hybrid rebuttal generation uses these signals plus debate context. A separate judge scores both arguments for Logic, Counterargument, Relevance, Consistency and Support, each 1–5. It produces explanations and runs through validation and game score caps. The optional curated retrieval catalog and bounded Wikipedia lookup are topic-dependent. Sources are not available equally across public motions. Both generation and judging use upstream **Qwen3-4B Q4_K_M**, with prompts and validation. No project-trained or fine-tuned checkpoint exists in the evaluation record.
+
+## What humans actually evaluated
+
+**Structured ratings.** Nine consented reviewers each rated ten of 30 frozen English argument pairs in offline packets. There are 90 fully valid rows, three per pair, with zero incomplete pairs or rejected rows. Readers received motion, facts or source excerpts if applicable, previous turns and the two arguments. The packets withheld model conditions and scores. Display labels A and B were counterbalanced with 45 assignments per display order, preserving the actual Agree-first chronology. After a practice item, readers rated both arguments on the five criteria and selected stronger A, stronger B or Equal. This explicit choice could differ from their own score totals. Every score and vote was retained. There were 44 dash-only explanations and 46 substantive explanation fields.
+
+The primary reference requires two matching explicit votes among three reviewers. Out of 30 pairs, 14 favored Agree, 14 Disagree, one Equal and one split three ways. Individual votes were 37 Agree, 46 Disagree and 7 Equal. Reviewers matched on 57/90 comparisons between two reviewers within a pair (63.3%). Reviewer-level ratings (180 argument ratings per criterion) averaged 4.317 Logic, 3.633 Counterargument, 4.078 Relevance, 4.061 Consistency and 3.917 Support. The average five-item total was 20.006/25. These were ratings of arguments and not measures of enjoyment.
+
+**Gameplay feedback.** A different evidence source records six people in an informal December 11 playtest and four later observations. The identities and overlap with the nine reviewers are unknown. One documented Malay Scholar custom-motion match had repeated missing AI replies and ended **78–0**. Other evidence describes an objection to repetition in a Malay Round 5 POI, long waiting, confusing motion or text, and a follow-up example where the AI treated its own quoted claim as the player's. Another follow-up asked about the argument summaries label, one described the tone as adversarial like an online argument, and one expected a draw on equal scores. No issue prevalence, gameplay satisfaction average, current Scholar user evidence or competitive fairness estimate can be inferred. Paraphrase feedback on slides.
+
+**Original H1–H4.** H1 was AI judge reliability on paired rubric ratings. Its original analyzer derived winners from totals and its planning targets were ≥75% agreement and Spearman ≥0.70. The later pilot added explicit preferences and tested an NLP input ablation. The result **does not support the H1 judge-alignment claim in this pilot**, with both agreement and score correlation well below the historical planning targets. H2, blind hybrid versus LLM-only reply preference and six quality ratings, is **inconclusive** with zero completed human forms. H3, paired comfort and emotion ratings plus post-match satisfaction, entertainment and related items, is **inconclusive** with zero completed structured sessions. The informal playtest identifies issues. H4, human factual and citation verification of paired RAG-on/off responses, is **inconclusive** with zero recovered human claim or citation judgments.
+
+## Controlled judge experiment
+
+The frozen dataset has 30 distinct English motions, 27 authored pairs and three archived English pairs, balanced across six types of quality contrast. A counts only comparable detected fallacy/contradiction/off-topic faults and outputs a rank or tie. B uses the standard five-criterion Qwen3 judge. C uses the same judge and inputs plus structured spans, claim type, candidate fault and context signals. Both share a frozen checkpoint, facts, sources, prior turns, settings and cap rules, with no external lookup. The offline test ranks timed totals without a gameplay tiebreak. AD puts Agree first on screen and is primary. DA is a secondary reverse-display condition. Chronology stays fixed.
+
+| Measure | A · faults | B · judge | C · judge + NLP |
+| --- | ---: | ---: | ---: |
+| AD agreement with human majority | 9/29 | **8/29 (27.6%)** | **8/29 (27.6%)** |
+| DA agreement, secondary | — | 9/29 | 8/29 |
+| AD capped rubric MAE, 1–5 | — | 1.259 | 1.194 |
+| AD capped total MAE, 5–25 | — | 5.939 | 5.672 |
+| AD capped Spearman of totals | — | 0.228 | 0.242 |
+| Prespecified relevant/no-obvious-fault subset, AD | 1/7 | 1/7 | 1/7 |
+| Changed winner/tie on display swap | — | 13/30 | 6/30 |
+| Ties across both display orders | 16/30 in A's one order | 23/60 | 44/60 |
+| All ten scores identical on same-input repeat | — | 6/6 | 5/6 |
+| Mean judging time excluding NLP preprocessing | — | 10.77 s | 15.35 s |
+
+Agreement uses 29 majority-resolved pairs, including one majority Equal. Score comparisons include the split pair, use the mean of the three reviewers per argument and cover 60 arguments. MAE averages absolute score differences (300 criterion values or 60 totals). Spearman uses the average rank for tied totals. There were 166 model/detector outcomes (30 A, 120 main B/C, 12 repeats, four length probes). Each judge completed 60/60 main runs, and B needed one retry. The 95% pair-bootstrap interval for the paired agreement difference of zero is −20.7 to +17.2 percentage points. A high tie rate can contribute to fewer order switches. The result gives no observed primary agreement benefit. C's lower error is small, and the one-model, 30-pair pilot does not establish general superiority.
+
+## Other experiments and failure cases
+
+- **Detector fixtures:** Two English synthetic cases each. Fallacy 2/2, consistency 1/2 with no gold contradictions, relevance 0/2 with two relevant examples labelled off-topic, and exact mining 2/2 with no positive evidence spans. These checks do not establish real-game detection accuracy.
+- **Generation and retrieval:** On 10 authored scenarios in English, Korean and Malay (30 records), hybrid and LLM-only both completed 30/30 matched generations, with mean per-arm times 3.96 vs 3.71 s. RAG on/off also completed 30/30. Retrieval-on returned all 30 seeded references at Recall@5 and emitted 33 citations, with zero human-checked links. Generation coverage cannot establish quality.
+- **Modes:** An earlier four-input English benchmark returned 4/4 Keyboard Warrior, 1/4 Debater and 0/4 Scholar valid arguments, with zero human ratings. The same historical archive includes 1/3 correct fallacy labels and 3/3 correct challenge validity judgments in a separate synthetic check. It does not evaluate current Scholar conclusions or establish differences between styles.
+- **AQ-07:** Agree used stipulated results (40 legible digital entries vs 35 paper) and a shared tablet for access. Humans voted 2 Agree and 1 Equal. B gave Agree lower Support and favored Disagree 15–14. C tied 15–15, and A also tied.
+- **AQ-21:** Agree reversed a prior position on guest use of resident parking spaces. All three reviewers chose Disagree, with one explicitly identifying the reversal. A tied. B and C both assigned equal Consistency scores and tied the pair. This shows a concrete case. Human detector labels are still needed to measure agreement about weakness types.
+- **Live pets audit:** A broad cat preference and a concrete example of dog walking both scored 13/25, with Support 1 each. This diagnostic had no independent human rating and motivates distinguishing hypotheticals from factual claims requiring sources.
+
+## Interpretation and presentation
+
+Lead with the distinction between spotting faults and judging comparative quality. Show the separate generation and scoring paths, then explain the same-judge experiment. Show **8/29 vs 8/29** along with **13/30 vs 6/30** display changes and **23/60 vs 44/60** ties. Give a concrete failure on one slide. A short public Debater run can demonstrate normal gameplay, with a prepared result screen clearly labelled. Explain Scholar's current purpose without drawing conclusions from its old playtest.
+
+The strongest evidence is a controlled, reproducible evaluation of a system that implements separate analysis, generation, judging and retrieval. The main weaknesses are a small, English-only and mostly authored sample, unknown recruitment/expertise, moderate descriptive reviewer agreement, repeated ratings per person, one checkpoint and a length confound (the author-intended stronger argument was longer in 22/24 directional items). There is no verified current mode experience, match fairness, citation fidelity or learning gain. Do not claim general judge accuracy, improved human agreement, proven order neutrality, academic skill gains or multilingual parity.
+
+Future work can improve score anchors for stipulated and hypothetical support, track quote ownership and earlier positions, test with length-controlled real arguments and expert adjudication, collect versioned mode-appropriate user trials and verify claim–citation links. The reporting pass reimported all nine raw CSVs against the frozen assignment, reproduced the saved 166-outcome analysis and used archived benchmark figures. It did not edit the application or archived evaluations. Participant identifiers and verbatim explanations are omitted.

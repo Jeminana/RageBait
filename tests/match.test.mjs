@@ -94,6 +94,61 @@ for (const tied of [false, true]) {
   });
 }
 
+for (const turnMinutes of [1, undefined]) {
+  test(`Scholar reaches a motion conclusion after five ${turnMinutes ? "timed" : "untimed"} rounds`, async () => {
+    const synthesis = {
+      takeaway: "The motion depends on maintaining service coverage with a shorter schedule.",
+      nextQuestion: "Could a staggered pilot maintain service coverage?",
+    };
+    const ratings = (score) => Object.fromEntries(rubric.map((criterion) => [criterion, score]));
+    const services = {
+      opponent: () => ({ kind: "argument", text: "Coverage may fall on Fridays." }),
+      judge: () => ({
+        reviews: {
+          agree: { ratings: ratings(5), reason: "Proposed a staggered schedule." },
+          disagree: { ratings: ratings(turnMinutes ? 5 : 1), reason: "Raised a coverage concern." },
+        },
+        comment: "Coverage is the open question.",
+      }),
+      breakTie: () => assert.fail("Scholar should never call the tiebreaker."),
+      synthesizeMotion: async ({ transcript }) => {
+        assert.equal(transcript.length, 10);
+        return synthesis;
+      },
+    };
+    let match = await createMatch({ motion: base.motion, player: "agree", feedback: "round", debateMode: "scholar", turnMinutes }, services);
+    for (let round = 1; round <= rules.regularRounds; round++) {
+      const move = { kind: "argument", text: "Staggered schedules could protect service coverage." };
+      if (turnMinutes) {
+        match = await completeTimedTurn(match, move, services);
+        match = await completeTimedTurn(match, services.opponent(), services);
+      } else {
+        match = await playMove(match, move, services);
+      }
+      if (round < rules.regularRounds) {
+        assert.equal(match.next, round + 1);
+        match = await continueMatch(match, services);
+      }
+    }
+    assert.equal(match.phase, "finished");
+    assert.equal(match.results.length, rules.regularRounds);
+    assert.equal(match.outcome.method, "synthesis");
+    assert.deepEqual(match.outcome.synthesis, synthesis);
+    assert.equal(Object.hasOwn(match.outcome, "winner"), false);
+  });
+}
+
+test("ending Scholar early keeps completed arguments without awarding a win", async () => {
+  const config = { motion: base.motion, player: "disagree", feedback: "round", debateMode: "scholar" };
+  let match = await createMatch(config, fixtures);
+  match = await playMove(match, { kind: "concede" }, fixtures);
+  assert.equal(match.phase, "finished");
+  assert.deepEqual(match.transcript.map(({ kind }) => kind), ["argument", "concede"]);
+  assert.deepEqual(match.outcome, {
+    method: "synthesis", synthesis: null, explanation: "You ended the discussion early.",
+  });
+});
+
 for (const player of sides) {
   test(`Agree opens and Disagree responds across five rounds when the player is ${player}`, async () => {
     const config = { ...base, player };
