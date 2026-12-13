@@ -1,0 +1,65 @@
+{
+  "seed": 42,
+  "methods": "ABC",
+  "semantic_device": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "semantic_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "synthetic_sha256": "1143f8c9df955ad2e365b4a915bbdaf38b6dc3c21b9087ba0d8305a484bb598e",
+  "datasets": {
+    "synthetic": {
+      "thresholds": {
+        "A": {
+          "threshold": 0.25
+        },
+        "B": {
+          "threshold": 0.8,
+          "dev_macro_f1": 0.5238095238095238,
+          "search_min": 0.0,
+          "search_max": 1.0,
+          "step": 0.01
+        },
+        "B_fixed": {
+          "threshold": 0.25
+        },
+        "C": {
+          "threshold": 0.32,
+          "dev_macro_f1": 0.7027105800058292,
+          "search_min": -1.0,
+          "search_max": 1.0,
+          "step": 0.01
+        }
+      },
+      "splits": {
+        "dev": 60,
+        "test": 140
+      }
+    },
+    "touche_v3": {
+      "thresholds": {
+        "A": {
+          "threshold": 0.25
+        },
+        "B": {
+          "threshold": 0.4,
+          "dev_macro_f1": 0.76,
+          "search_min": 0.0,
+          "search_max": 1.0,
+          "step": 0.01
+        },
+        "B_fixed": {
+          "threshold": 0.25
+        },
+        "C": {
+          "threshold": 0.66,
+          "dev_macro_f1": 0.8166157265907197,
+          "search_min": -1.0,
+          "search_max": 1.0,
+          "step": 0.01
+        }
+      },
+      "splits": {
+        "dev": 60,
+        "test": 140
+      }
+    }
+  }
+}

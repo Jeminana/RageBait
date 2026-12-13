@@ -1,0 +1,51 @@
+# Rows contain label | turn, or label | turn | opposing turn.
+none|The evening bus should run one more trip because people leaving the hospital at ten currently have to pay for a taxi.
+none|A second reading room would be worthwhile if the library can staff it with the current budget.
+none|The pilot survey was small, so I would repeat it before changing the policy.
+none|Keeping the trees would cost some parking space, but that seems reasonable given the shade they provide.
+none|We may need both a new drain and stricter rules on building over wetlands.
+none|A higher price may lower demand, although the change depends on what alternatives shoppers have.
+none|You argued that weekly practice would help beginners. I agree with that part of your proposal.
+none|I prefer the cheaper bid because it includes the same warranty and installation.
+none|The volunteer drive could expand gradually after the first group has trained.
+none|The city can reopen the bridge after inspectors sign off on the repairs.
+ad_hominem|She's a washed-up comedian, so her proposal for more streetlights is worthless.
+ad_hominem|Nothing a scruffy kid like you says about the tax rate deserves to be heard.
+ad_hominem|Ignore his argument about the carburetor; he's ugly.
+ad_hominem|A person who dresses that badly obviously has nothing sensible to say about pension policy.
+ad_hominem|That motion was written by a loser, so there is no need to consider it.
+ad_hominem|You are an idiot and your conclusion about the rent is wrong for that reason alone.
+ad_hominem|Who would believe somebody with such an irritating voice about groundwater testing?
+ad_hominem|There is no point discussing the budget proposal because its author is a pathetic nobody.
+ad_hominem|The plan can't work; look at the ridiculous haircut of the person proposing it.
+ad_hominem|Her suggestion about using a different glue is invalid because she's a fool.
+false_dilemma|Either we fund this stadium or we have no pride in the city.
+false_dilemma|Choose my proposal or accept that you are against any reform whatsoever.
+false_dilemma|We can switch off every computer permanently or resign ourselves to endless data theft.
+false_dilemma|Give me the lead role or admit you do not care whether the play succeeds.
+false_dilemma|We must buy this particular generator or let the whole neighborhood go dark.
+false_dilemma|Anyone who opposes this bridge design is choosing to leave the river uncrossable.
+false_dilemma|The only two options are complete surveillance and doing nothing about crime.
+false_dilemma|If you won't back the new golf course, you clearly want tourism to disappear.
+false_dilemma|We either preserve the building exactly as it is or throw away our entire history.
+false_dilemma|You have to endorse my bill, because the only alternative is chaos.
+slippery_slope|If the board lets one student postpone an exam, deadlines will become suggestions and eventually a degree will mean nothing.
+slippery_slope|Approve a tiny increase for park maintenance now and we will soon be spending the entire budget on gardening.
+slippery_slope|Let them move one chair out of the auditorium and before long every chair will be gone and all concerts canceled.
+slippery_slope|Once we permit one mural, artists will inevitably paint every building in town.
+slippery_slope|A single evening parade will lead to nightly street closures and eventually traffic will stop permanently.
+slippery_slope|The moment we let people refill their bottles here, the place will become a campground and then no visitor will be able to get in.
+slippery_slope|If they install a bench in one station, they will have to put furniture in all public buildings.
+slippery_slope|Allow one extra page on this assignment and next term every submission will be a thousand pages long.
+slippery_slope|If we open a repair workshop one Saturday, people will demand it every Saturday and soon there will be no weekends for anyone.
+slippery_slope|Let the theater book a jazz trio this month and next year there will not be a single play on the calendar.
+straw_man|So you want every shop to stop selling meat. That's a plan to bankrupt butchers.|The town should add a vegetarian stall to its weekend market.
+straw_man|My opponent's proposal would confiscate every privately owned car. How would anyone get to work?|I support designated car-free streets on festival days.
+straw_man|Apparently you'd rather deny everyone access to the internet than tolerate an occasional distraction.|I suggest silencing push notifications during the weekly team meeting.
+straw_man|You want all newspaper articles locked up forever, which would make research impossible.|Newspapers could wait a day before making paid articles freely available.
+straw_man|You must be saying we should close every library as soon as the sun sets.|The smallest branch could close an hour early on Fridays.
+straw_man|Apparently you think that no one should ever get to own a dog.|Dog owners should keep their pets on leads near the bird sanctuary.
+straw_man|They are really proposing that radio stations play no music at all.|I'd like the public radio station to add a morning news segment.
+straw_man|So your position is that all buses should be removed from the city.|An empty bus route could use smaller vehicles on Sundays.
+straw_man|She wants to ban any visitor from entering the campus, even parents.|The chemistry lab should ask visitors to check in at reception.
+straw_man|You must be saying that all players should be barred from the tournament.|I suggested adding a safety check before the first match.

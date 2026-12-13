@@ -1,0 +1,187 @@
+{
+  "LOGIC": {
+    "n": 53,
+    "accuracy": 0.0,
+    "macro_f1": 0.0,
+    "by_label": {
+      "ad_hominem": {
+        "support": 41,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "false_dilemma": {
+        "support": 12,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "missing": 0,
+    "confusion": {
+      "ad_hominem": {
+        "none": 41
+      },
+      "false_dilemma": {
+        "none": 12
+      }
+    }
+  },
+  "fallacy_synthetic": {
+    "n": 50,
+    "accuracy": 0.32,
+    "macro_f1": 0.2801346801346801,
+    "by_label": {
+      "ad_hominem": {
+        "support": 10,
+        "precision": 1.0,
+        "recall": 0.1,
+        "f1": 0.18181818181818182
+      },
+      "false_dilemma": {
+        "support": 10,
+        "precision": 1.0,
+        "recall": 0.2,
+        "f1": 0.3333333333333333
+      },
+      "slippery_slope": {
+        "support": 10,
+        "precision": 1.0,
+        "recall": 0.1,
+        "f1": 0.18181818181818182
+      },
+      "straw_man": {
+        "support": 10,
+        "precision": 1.0,
+        "recall": 0.2,
+        "f1": 0.3333333333333333
+      },
+      "none": {
+        "support": 10,
+        "precision": 0.22727272727272727,
+        "recall": 1.0,
+        "f1": 0.37037037037037035
+      }
+    },
+    "missing": 0,
+    "confusion": {
+      "ad_hominem": {
+        "ad_hominem": 1,
+        "false_dilemma": 0,
+        "none": 9,
+        "slippery_slope": 0,
+        "straw_man": 0
+      },
+      "false_dilemma": {
+        "ad_hominem": 0,
+        "false_dilemma": 2,
+        "none": 8,
+        "slippery_slope": 0,
+        "straw_man": 0
+      },
+      "slippery_slope": {
+        "ad_hominem": 0,
+        "false_dilemma": 0,
+        "none": 9,
+        "slippery_slope": 1,
+        "straw_man": 0
+      },
+      "straw_man": {
+        "ad_hominem": 0,
+        "false_dilemma": 0,
+        "none": 8,
+        "slippery_slope": 0,
+        "straw_man": 2
+      },
+      "none": {
+        "ad_hominem": 0,
+        "false_dilemma": 0,
+        "none": 10,
+        "slippery_slope": 0,
+        "straw_man": 0
+      }
+    }
+  },
+  "SNLI": {
+    "n": 120,
+    "accuracy": 0.375,
+    "macro_f1": 0.24562394127611517,
+    "by_label": {
+      "consistent": {
+        "support": 40,
+        "precision": 0.8333333333333334,
+        "recall": 0.125,
+        "f1": 0.21739130434782608
+      },
+      "neutral": {
+        "support": 40,
+        "precision": 0.3508771929824561,
+        "recall": 1.0,
+        "f1": 0.5194805194805194
+      },
+      "contradiction": {
+        "support": 40,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "missing": 0,
+    "confusion": {
+      "consistent": {
+        "consistent": 5,
+        "neutral": 35
+      },
+      "neutral": {
+        "consistent": 0,
+        "neutral": 40
+      },
+      "contradiction": {
+        "consistent": 1,
+        "neutral": 39
+      }
+    }
+  },
+  "IAM": {
+    "n": 100,
+    "by_role": {
+      "claim": {
+        "matches": 0,
+        "gold": 100,
+        "predicted": 100,
+        "exact": 0,
+        "token_matches": 1919,
+        "token_gold": 2037,
+        "token_predicted": 2151,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "exact_match": 0.0,
+        "token_f1": 0.9164278892072588
+      },
+      "evidence": {
+        "matches": 4,
+        "gold": 100,
+        "predicted": 7,
+        "exact": 4,
+        "token_matches": 286,
+        "token_gold": 2498,
+        "token_predicted": 339,
+        "precision": 0.5714285714285714,
+        "recall": 0.04,
+        "f1": 0.07476635514018691,
+        "exact_match": 0.04,
+        "token_f1": 0.2016214310891787
+      }
+    },
+    "joint_exact_match": 0.0,
+    "claim_match_ignoring_terminal_punctuation": 84,
+    "evidence_exactly_predicted_as_reason": 89,
+    "missing": 0
+  },
+  "source_sha256": {
+    "logic.csv": "47f6b86ec6c5256e9db97844f86684dc1fdc72c593e14db230e532098f668534",
+    "snli.parquet": "4696deda851c4d2385f26b58f2e13f9ed9f08ea7b42a3f4c2b97a9d08448878c",
+    "iam.zip": "4bc0761b64740889d2483261063b74a2203823d85d34ca4f531f8e70bd41ce96"
+  }
+}

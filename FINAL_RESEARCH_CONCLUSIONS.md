@@ -1,0 +1,38 @@
+# RageBait final research conclusions
+
+**Central question.** Can structured NLP analysis improve the argument evaluation performance of a large language model?
+
+**발표 연구 질문** 구조화된 NLP 분석 정보를 활용하면 LLM의 논증 평가 성능을 향상시킬 수 있는가?
+
+Structured signals changed how the same Qwen3 judge scored arguments. They yielded slightly smaller numerical errors and fewer changes under a display swap, alongside substantially more ties. **There was no observed improvement in agreement with the human majority.** This is evidence of a trade-off in one blinded English pilot.
+
+## Presentation research questions
+
+These questions were formulated during project synthesis. Their numbering is local to the presentation. The [original offline design](ARGUMENT_QUALITY_EXPERIMENT_DESIGN.md) and [original H1–H4 plan](docs/HUMAN_EVALUATION.md) retain their historical questions and endpoints.
+
+| Presentation question | Evidence | Interpretation |
+| --- | --- | --- |
+| **RQ1. Does structured NLP assistance improve agreement with human argument quality judgments?** | Under the primary Agree-first display (AD), baseline B and assisted C both matched **8/29 (27.6%)** human-majority choices. Fault count A matched **9/29**. The paired C-minus-B effect was **0 percentage points**, with a 95% pair-bootstrap interval from **−20.7 to +17.2 pp**. | No observed agreement gain. Uncertainty is too wide to establish equality of underlying performance or general ranking accuracy. |
+| **RQ2. Does structured NLP assistance reduce numerical scoring errors?** | Capped total MAE fell from **5.94 to 5.67** on a 25-point maximum. Capped criterion MAE fell from **1.259 to 1.194** on a 1–5 scale. Spearman rose from **0.228 to 0.242** across 60 argument totals. | Small descriptive reductions in score error. Rank alignment remained weak. Equal categorical agreement can coexist with smaller scores-to-human distances because ranking and winner selection depend on how each pair's two totals compare. |
+| **RQ3. Does structured NLP assistance reduce sensitivity to argument presentation order?** | Outcome changes fell from **13/30 to 6/30** and ties rose from **23/60 to 44/60**. A direct tally of the fixed log finds all changes were winner ↔ tie. Both-order ties rose from **5/30 to 19/30**; stable non-tie winners fell from **12/30 to 5/30**. No direct Agree ↔ Disagree reversals occurred. Exact ten-score agreement on identical-input repeats was **6/6 vs 5/6**. | This sample shows fewer categorical changes under display reversal. A tendency to tie in both orders can lower the count. The tally establishes neither a causal share for ties nor a general reduction in positional bias. Display order changed while actual speech chronology stayed fixed. |
+| **RQ4. What practical limitations emerge in interactive gameplay?** | The owner reports **10 testers, 20 matches and 100 rounds**. Reconstructed feedback describes attribution and repetition failures, unclear responses, waiting, motion quality, summary interpretation, fairness expectations and provocative online-like exchanges. | Case-level evidence identifies product and NLP priorities. The most actionable NLP case is the AI assigning its own quoted claim to the player. There are no prevalence estimates or controlled experience outcomes. Updated Scholar was untested. |
+
+Agreement uses 29 pairs with a majority, including one majority Equal. All 30 pairs enter scoring and order analyses. The 90 assessments from nine reviewers support 180 individual argument ratings and 900 criterion ratings. Overall gameplay participation is owner-reported and overlap is unknown. [Human results](FINAL_HUMAN_EVALUATION_REPORT.md) · [Fixed model log](evaluation/results/argument-quality/full.jsonl) · [Aggregate results](FINAL_EVALUATION_RESULTS.csv) · [Gameplay provenance](QUALITATIVE_GAMEPLAY_FEEDBACK.md)
+
+## Three presentation evidence layers
+
+| Layer | Evidence | Boundary |
+| --- | --- | --- |
+| **1. NLP Component Evaluation · NLP 구성 요소 평가** | English synthetic fixtures for fallacy **2/2**, consistency **1/2**, relevance **0/2**, extraction exact **2/2**. The consistency slice lacked positive contradictions and extraction lacked positive evidence spans. | These are the existing E1–E4 checks. A fallacy count is a fault signal. Few faults can coexist with weak reasoning or no evidence. Evidence span detection finds words presented as support. Factual correctness requires verification against relevant sources. |
+| **2. Argument Quality Evaluation · 논증 품질 평가** | Nine blinded English reviewers and fault count A, baseline B, assisted C. Compare the human-majority match rate, MAE and Spearman, display changes and tie frequency. | This is the revised H1-related offline pilot. Agreement measures alignment with the panel's judgments. It cannot establish objective truth. Stability measures consistency across repeated or rearranged inputs. Accuracy against a reference is a different property. The full C packet is not used by the live game judge. |
+| **3. Gameplay User Evaluation · 사용자 경험 평가** | Owner-reported 10 testers, 20 completed matches and 100 rounds. Historical screenshots and reconstructed feedback document user experience and motivate No POI, new attribution work and future testing. | This layer is qualitative gameplay evaluation. It did not use the original H3 surveys. Reported provocation and online resemblance give preliminary evidence about style. User enjoyment and scoring accuracy require different measurements. |
+
+## Defensible findings and remaining tests
+
+- **Strongest academic contribution:** The project connects multilingual argument mining, contextual generation, an independent five-criterion judge and topic-based retrieval, then isolates the effect of the structured hints in a controlled same-model comparison using blinded human judgments. That design makes it possible to see fewer order changes and unchanged human agreement together.
+- **Biggest experimental limitation:** The pilot covers one quantized model and 30 mostly authored English pairs rated by a small panel. Reviewer agreement was 57/90 dyads, and the authored stronger side was longer in 22/24 directional items. The paired agreement interval is wide. Gameplay observations lack controlled exposure and anonymous match-by-match records.
+- **Most important gameplay failure:** Quoting an earlier opposing statement can be treated as asserting it. Turn-level speaker labels are already available. Claim-level provenance and stance are an explicit proposed improvement and require evaluation. [Technical proposal](SYSTEM_IMPROVEMENTS_AND_LIMITATIONS.md#proposed-future-work--context-aware-argument-mining-with-speaker-attribution)
+- **Claims still unsupported:** Statistically significant improvement, general scoring accuracy, objective argument correctness, multilingual quality parity, competitive fairness, factual citation accuracy, reduced stress, improved debate skill, or current Scholar effectiveness. The gameplay feedback can motivate experiments on these topics. It cannot measure those outcomes.
+- **Original study status:** The H1-related revision showed weak human alignment and no agreement advantage for C. Original H2 blind preferences, H3 structured surveys and H4 factual verification are inconclusive because no completed forms were recovered. Informal gameplay completion and structured H3 completion are separate facts.
+
+The main presentation takeaway is that adding NLP cues changed the judge's behavior and modestly reduced point error in this sample. To test a quality gain, the next study needs more diverse, length-controlled pairs, a stronger reference and prespecified treatment of ties and uncertainty.

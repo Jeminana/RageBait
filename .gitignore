@@ -2,3 +2,7 @@ node_modules/
 dist/
 .npm-cache/
 .ragebait-runtime/
+/presentation/previews/slide-*.png
+/presentation/previews/review-*.jpg
+/presentation/previews/kr/slide-*.png
+/presentation/previews/kr/review-*.jpg

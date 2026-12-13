@@ -1,0 +1,221 @@
+# Each row is category | argument | rationale. The split is fixed by motion.
+@dev|Schools should start classes later.
+high|Starting school classes later would give teenagers more time to sleep before their first lesson.|Directly connects schedule to sleep.
+low|Kids who are half awake when the bell rings are unlikely to remember that first hour of instruction.|Explains a cost of early instruction.
+synonym|Moving the opening bell back would leave adolescents more alert for their morning lessons.|Uses opening bell and morning lessons for start time and classes.
+morphology|Delaying when schooling starts would complicate the schedules of parents who work early shifts.|Uses schooling and starts in different forms.
+indirect|Our district runs the same bus fleet for three campuses, so changing one timetable could affect two others.|Introduces a scheduling constraint for implementation.
+low_off|Public museums should publish digital copies of their collections.|Museum access is a separate policy.
+shared|Schools should offer smaller classes because crowded rooms make it hard to ask questions.|Discusses class size only.
+shared|Later classes in a pottery course should focus on glazing rather than clay preparation.|Refers to lesson order in pottery.
+context|An early basketball practice can improve a team's chances of winning its league.|Concerns athletic practice without connecting it to class schedules.
+context|Teenagers ought to learn to cook before they leave home.|Youth education is a shared domain but the policy is unrelated.
+@dev|Cities should charge drivers to enter downtown at peak hours.
+high|Charging drivers to enter downtown at peak hours could reduce traffic when the streets are busiest.|Direct mechanism for the proposed fee.
+low|People who can afford another daily bill will keep taking the easiest route while poorer commuters have fewer choices.|Addresses the equity effects of a commuter fee.
+synonym|A rush-hour toll for motorists entering the city center would make public transport more attractive.|Rephrases the fee, motorists, city center and time.
+morphology|A charge for driving into town at the busiest time would hit workers who cannot change their shifts.|Uses driving and charge in alternate forms.
+indirect|If the last park-and-ride fills before eight, some workers have no practical alternative to paying.|Alternative capacity changes the burden of the fee.
+low_off|Old cookbooks should be cataloged before their binding falls apart.|Preservation has no transport connection.
+shared|Drivers should check tire pressure before entering a racetrack.|The entering drivers are at a racetrack.
+shared|Downtown shops should charge a small deposit on reusable coffee cups.|The downtown charge is for cups.
+context|Peak-hour trains should have quieter announcements so passengers can read.|Rail noise does not address road pricing.
+context|Tax credits for installing vehicle chargers should favor apartment buildings.|Vehicle charging subsidies are a separate policy.
+@dev|Libraries should waive overdue fines.
+high|Waiving overdue fines would make it less intimidating for borrowers to come back to libraries.|Addresses a direct effect of the waiver.
+low|People sometimes keep a book for months because they are embarrassed by what they now owe.|Explains a current penalty's effect on returns.
+synonym|Abolishing late fees would encourage patrons who have stopped checking out books to return.|Late fees names the same charge.
+morphology|Forgiving a borrower's penalty would be fairer than fining them for forgetting a return date.|Uses fining as a verb.
+indirect|A reminder sent before the due date might bring materials back more reliably than a bill sent afterward.|Proposes an alternative way to preserve timely returns.
+low_off|Cycling races should supply extra water at the steepest part of a course.|Race operations have no borrowing connection.
+shared|Libraries should digitize fine art prints before the originals fade.|Fine denotes art quality.
+shared|Courts should waive overdue parking fines for people notified at the wrong address.|The fees are parking penalties.
+context|Library study rooms should be bookable for longer blocks during exams.|Addresses room reservations, not return penalties.
+context|A rare manuscript may be too fragile to leave the reading room.|Concerns physical preservation only.
+@dev|Employers should adopt a four-day workweek.
+high|A four-day workweek could help employers retain people who need more time for family commitments.|Provides a staffing reason for the policy.
+low|A longer weekend gives staff more time to recover and can cut the number of mistakes on Monday.|Links added rest to output.
+synonym|Businesses should offer a three-day weekend so employees can attend appointments without losing pay.|Restates the shorter schedule from the weekend side.
+morphology|When a workplace shortens its working week, it still needs a plan to cover Friday calls.|Uses workplace, working and week separately.
+indirect|Customer calls are evenly spread over five days, so any schedule reform would need staggered teams.|Explains how to maintain coverage under a shorter schedule.
+low_off|Citrus trees should be protected from a sudden overnight frost.|Crop protection addresses a separate topic.
+shared|Employers should let new hires work four days from home during onboarding.|Discusses location rather than week length.
+shared|A four-day workweek trial should be mentioned in the company newsletter's archive index.|Concerns indexing a past trial without weighing the policy.
+context|Pay stubs should display overtime and regular wages on separate lines.|Concerns payroll disclosure.
+context|Giving employees a standing desk could reduce back pain.|Ergonomics is a separate workplace intervention.
+@dev|Retailers should eliminate single-use plastic bags.
+high|Eliminating single-use plastic bags would reduce the number that retailers hand out at checkout.|Identifies direct reduction in disposable bag use.
+low|Carry sacks turn up in roadside drains because they are light enough to blow out of bins.|Describes an environmental cost of disposable bags.
+synonym|Shops could stop providing throwaway carrier sacks and offer sturdier alternatives instead.|Uses shops and throwaway carrier sacks.
+morphology|A policy that eliminates disposable bagging should still let grocers wrap a leaking package safely.|Uses eliminates and bagging in alternate forms.
+indirect|People who arrive without a tote still need a low-cost way to get heavy purchases home.|Describes an implementation cost.
+low_off|High school orchestras need enough storage for their instruments.|Music storage is unrelated.
+shared|Retailers should use plastic display stands because they are lighter to move between stores.|Display stands are a different product.
+shared|Plastic bags recovered as evidence should be labeled before the trial.|Police evidence handling is unrelated to checkout policy.
+context|Recycling facilities should color-code their signs so people can sort batteries correctly.|Battery sorting shares an environmental domain only.
+context|Manufacturers should disclose ingredients in fragranced products.|Concerns consumer disclosure in another product class.
+@dev|Governments should require paid parental leave.
+high|Requiring paid parental leave would give new parents time to care for an infant without giving up income.|States the direct income and caregiving benefit.
+low|A family should not have to choose between buying groceries and staying home with a newborn.|Presents the economic rationale for paid time away.
+synonym|A legal mandate for compensated time off after a birth or adoption would make care more affordable.|Restates the legal requirement and benefit.
+morphology|Paying parents who temporarily leave their jobs could also help small firms retain experienced workers.|Uses paying and parents for paid parental.
+indirect|Small shops that must hire temporary cover may need an insurance pool to spread the cost.|Addresses funding and feasibility.
+low_off|Flood maps should be easier for prospective homebuyers to understand.|Housing risk disclosure is unrelated.
+shared|Governments should require parents to sign a permission slip before children leave on class trips.|Parents and leaving refer to school trips.
+shared|Businesses that paid a late license fee should receive a clearer receipt.|A paid fee is unrelated to parental time off.
+context|Advertising for infant formula should distinguish nutrition facts from endorsements.|Infant welfare is shared, but regulation differs.
+context|Managers should tell every applicant when a hiring decision will be made.|Concerns hiring communication only.
+@test|Public transit should be free of charge.
+high|Making public transit free of charge would remove a daily expense for riders who already rely on buses.|Directly addresses the cost to riders.
+low|Someone who has only enough cash for groceries should still be able to get to a job interview.|Illustrates an access benefit of zero fares.
+synonym|Fareless buses and trains would let people make necessary trips even when they cannot buy a ticket.|Describes the same zero-price policy.
+morphology|Ending the practice of charging passengers could make boarding faster on busy routes.|Uses charging as a verb and links it to boarding.
+indirect|If seats are already scarce in the morning, more riders could leave low-income workers waiting at stops.|Tests the service capacity consequence of lower fares.
+low_off|Concert halls should preserve handwritten scores from local composers.|Archive preservation is unrelated to transit fares.
+shared|Public transit stations should charge their radios overnight before the morning shift.|Charge means replenish a battery.
+shared|Public museums should be free of charge on Sundays.|The price policy concerns museums.
+context|An express bus should stop at the hospital even if the detour adds six minutes.|Concerns bus routing without a fare argument.
+context|New rail platforms should have brighter lighting after dark.|Safety lighting stays a separate transit decision.
+@test|Restaurants should publish calorie counts on their menus.
+high|Restaurants that publish calorie counts on their menus would give customers comparable information before they order.|Gives a direct reason for disclosure.
+low|Someone managing a strict diet should be able to distinguish two equally priced lunches before ordering.|Shows why customers need the indicated nutrition data.
+synonym|Eateries should list each dish's energy content where customers choose what to buy.|Rephrases venue, energy content and menu position.
+morphology|Counting the energy in every custom order would add work when cooks substitute ingredients routinely.|Uses counting and addresses burden of changing listings.
+indirect|A single printed figure can be misleading when two servers routinely dish out different portion sizes.|Portion variation threatens accuracy of posted values.
+low_off|Ice rinks should check their emergency exits before opening.|Facility safety is unrelated.
+shared|Restaurants should publish menus in larger print so customers with impaired vision can read them.|Discusses font size, independent of calorie disclosure.
+shared|Calorie counts in runners' journals are often inconsistent between fitness apps.|Concerns personal records rather than food listings.
+context|Some diners want to know whether their meal uses produce from nearby farms.|Addresses sourcing disclosure only.
+context|New cooks should learn how to sanitize counters after preparing raw chicken.|Food sanitation is unrelated to the menu requirement.
+@test|The government should lower the voting age to sixteen.
+high|Lowering the voting age to sixteen would let young people influence policies that already affect them.|Directly supports the change.
+low|Someone who can earn wages and pay taxes ought to have a say in choosing lawmakers.|Makes a case for extending the franchise to working teenagers.
+synonym|Sixteen-year-olds should be eligible to cast a ballot in national elections.|States the same change using ballot eligibility.
+morphology|Allowing younger voters to participate could change which issues candidates talk about.|Voters and younger replace voting and lower age.
+indirect|If first-time registration can happen in high school, administrators could reach more new electors at once.|Explains a feasibility benefit of extending eligibility while in school.
+low_off|Farmers should be able to repair planting equipment with generic parts.|Machinery repair rights are unrelated.
+shared|The government should lower the minimum age for supervised swimming lessons to sixteen months.|The age change concerns a different activity.
+shared|Counting voting slips should begin only when all polls have closed.|Concerns timing of ballot counting.
+context|Schools should teach students how legislative committees work.|Civic education can occur at any voting age.
+context|Political candidates should disclose campaign donors before a televised debate.|Concerns funding transparency rather than eligibility.
+@test|Apartment buildings should allow residents to keep pets.
+high|Allowing residents to keep pets in apartment buildings would prevent some owners from giving up their animals when they move.|Directly describes a consequence of permission.
+low|An older tenant who lives alone can get company and a reason to go outdoors from a small dog.|Offers a benefit of keeping animals at home.
+synonym|People who rent flats should be permitted to live with companion animals.|Uses flats, permitted and companion animals.
+morphology|Pet owners in rented apartments should be allowed to keep an animal if they cover any damage.|Uses pet and allowed in alternate forms to support conditional permission.
+indirect|A rule requiring quiet after ten could address neighbors' complaints without making tenants surrender their dogs.|Suggests a narrower alternative to prohibiting pets.
+low_off|Mountain bike routes should avoid fragile wildflower patches.|Trail planning is unrelated.
+shared|Apartment buildings should allow residents to store bicycles in a covered room.|The permission concerns bicycles.
+shared|Animal shelters should keep pets indoors during a thunderstorm.|The rule concerns shelter operations.
+context|Veterinarians should post their prices before booking routine appointments.|Pet care pricing itself does not address housing.
+context|Renters should have advance notice before communal laundry machines are replaced.|Tenant convenience in a separate policy.
+@test|Students should be allowed to use phones during lunch at school.
+high|Allowing students to use phones during lunch at school would give them a chance to message caregivers without disrupting lessons.|Addresses why lunch is a distinct window for use.
+low|Giving teenagers one approved break for checking messages could reduce the temptation to sneak a look in class.|Links an authorized midday exception to behavior.
+synonym|Pupils should be permitted to check their mobiles during the midday break on campus.|Rephrases all core concepts.
+morphology|Letting a student use a phone at lunchtime would make it easier to confirm pickup plans.|Uses singular student and phone, and lunchtime.
+indirect|Children with medical monitoring apps need a way to check alerts even when the bell has just rung for lunch.|Raises an accommodation issue for the rule.
+low_off|The town should inspect storm drains before autumn leaves fall.|Drain maintenance is unrelated.
+shared|Schools should use phones to call the cafeteria when lunch deliveries are late.|The phone users are school staff.
+shared|Students should be allowed to choose lunch from two different menus.|Concerns meal choice.
+context|Using screens just before bedtime can interfere with sleep.|Phone use in a separate setting.
+context|Cafeteria chairs should fit under the tables to preserve clear walkways.|Lunch setting alone does not address devices.
+@test|Cities should replace some parking spaces with bike lanes.
+high|Replacing some parking spaces with bike lanes would give riders a safer route past busy shops.|Direct benefit of reallocating curb space.
+low|A painted strip beside moving traffic is little help if cyclists still have to swing out around parked vans.|Explains the safety value of clear cycling space.
+synonym|Municipalities should convert a few curbside car bays into dedicated corridors for cyclists.|Rephrases both uses of curb space.
+morphology|Taking away a place where someone parks could make cycling through the area less hazardous.|Uses parks and cycling as alternate forms or related terms.
+indirect|Shops that receive daily deliveries would still need somewhere for trucks to stop without blocking riders.|Identifies a tradeoff in curb design.
+low_off|A science museum should host free evening sessions for working adults.|Museum hours are unrelated.
+shared|Cities should replace worn bike lanes' paint with brighter markings.|Existing lane maintenance does not change parking allocation.
+shared|Some parking spaces should have higher curbs to prevent rainwater from pooling.|Drainage design remains a separate decision.
+context|Cyclists should use lamps after dark on quiet rural roads.|Bike safety in another setting.
+context|A garage should install clearer signs showing how many spots are available.|Parking information without curb reallocation.
+@test|Schools should offer free breakfast to all students.
+high|Offering free breakfast to all students would help schools avoid singling out children whose families cannot pay.|Directly addresses universal access and stigma.
+low|It is harder to concentrate on a fractions lesson if the last thing you ate was yesterday's dinner.|Explains why a before-class meal is relevant.
+synonym|Every pupil should be able to get a morning meal on campus without paying.|Restates all students, breakfast and free.
+morphology|Feeding a student before lessons begin can avoid the afternoon slump that sometimes follows a skipped breakfast.|Uses feeding and student in alternate forms.
+indirect|The first bus arrives only five minutes before the bell, so a grab-and-go cart would serve more pupils.|Identifies a practical condition for reaching all students.
+low_off|National parks should publish clearer maps of seasonal creek crossings.|Trail access is unrelated.
+shared|Schools should give all students a free calculator for math class.|The free item is a calculator.
+shared|Hotels should offer free breakfast to weekend guests.|Breakfast is in an unrelated institution.
+context|Teaching families to cook meals with less added salt might reduce consumption at home.|Home nutrition is a different intervention.
+context|Cafeteria teams should rehearse how to report a broken refrigerator.|Food service operations without a breakfast policy stake.
+@test|Employers should let employees work from home at least two days a week.
+high|Letting employees work from home at least two days a week would cut commute time while preserving in-person collaboration.|Direct benefit of the proposed split.
+low|An hour usually spent on the train could instead go toward finishing a report before dinner.|Shows a benefit derived from doing office work elsewhere.
+synonym|Companies should permit staff to telecommute for part of each week.|Restates permission and the hybrid arrangement.
+morphology|A worker who works remotely twice weekly can still come in for client meetings.|Uses worker, works and weekly to argue feasibility.
+indirect|A loaner laptop scheme matters because shared family computers may be unavailable during meetings.|Explains a prerequisite for remote work access.
+low_off|A city pool should reserve a lane for swimmers recovering from injury.|Aquatic access is unrelated.
+shared|Employees who work two days a week should be allowed to join the company pension plan.|Concerns part-time benefits rather than working location.
+shared|Home delivery drivers should work two days before getting access to route planning tools.|Home denotes the recipient's address.
+context|Organizations should publish salary ranges in job advertisements.|Workplace policy with no remote schedule connection.
+context|The break room needs a second microwave because lunch queues are slow.|Office amenities do not address the hybrid rule.
+@test|Grocery stores should be required to donate unsold edible food.
+high|Requiring grocery stores to donate unsold edible food would redirect surplus to households that need it.|Directly supports the mandate.
+low|A loaf baked that morning can still feed a family even if nobody buys it before closing.|Identifies lost value that a donation could recover.
+synonym|Supermarkets should have to give safe leftover goods to charities that distribute meals.|Paraphrases retailers, mandatory donations and edibility.
+morphology|A grocer who donates rather than discards still needs to refrigerate prepared meals during collection.|Uses grocer and donates in alternate forms.
+indirect|Volunteer pickup cannot happen reliably after midnight without refrigerated storage near the loading area.|Describes infrastructure needed for compliant distribution.
+low_off|The election office should list expected waiting times at polling places.|Election administration is irrelevant.
+shared|Grocery stores should donate a portion of gift card sales to the city orchestra.|A separate donation of money.
+shared|Edible food left unsold at a school bake sale should have its price marked down before closing.|Different venue and policy.
+context|Food packaging should make allergen text easier to read.|Concerns labels for safety without a donation claim.
+context|Grocers should widen the aisles so shoppers using wheelchairs can turn around.|Store access is unrelated to surplus distribution.
+@test|Governments should ban targeted advertising to children online.
+high|Banning targeted advertising to children online would limit profiling before children understand how their data is used.|Direct privacy rationale.
+low|A game that remembers which prizes a ten-year-old clicks can pressure that player into buying things repeatedly.|Describes age-targeted personalization harm.
+synonym|Authorities should prohibit personalized digital promotions aimed at minors.|Restates the regulation in alternate terms.
+morphology|Advertising that targets a child because of earlier searches should be restricted.|Uses targets and child in alternate forms.
+indirect|Requiring every visitor to upload an identity document could introduce a different privacy risk when platforms enforce the rule.|Considers an enforcement tradeoff.
+low_off|Reservoir operators should plan for longer dry seasons.|Water planning is unrelated.
+shared|Governments should ban targeted advertising about tobacco to adults at sporting venues.|Audience, product and medium differ.
+shared|Children should learn online how advertising signs were printed a century ago.|Advertising is the subject of a history lesson.
+context|A video service should provide captions on lessons for children with hearing loss.|Kids' online access is distinct from targeting.
+context|Adults should be able to remove an old shopping account from their phone.|Account deletion concerns adult users generally.
+@test|Universities should make introductory textbooks available at no cost.
+high|Making introductory textbooks available at no cost would let university students start the assigned reading immediately.|Directly addresses access to course books.
+low|Some first-years wait for a paycheck before buying their required readings and fall behind by week two.|Identifies an early financial barrier.
+synonym|Colleges should provide beginner course books free of charge.|Uses equivalent institutions, level and price.
+morphology|A university can reduce the cost of studying by supplying the text for each introductory class.|Uses university, text and introductory in rephrased construction.
+indirect|Open editions need someone to correct errors each semester if they are going to replace commercial books.|Describes maintenance of a free alternative.
+low_off|A swimming association should revise the procedure for starting a race.|Sports organization rules are unrelated.
+shared|Universities should make introductory meetings available at no cost to local businesses.|The free resource is a meeting.
+shared|Introductory textbooks should use larger diagrams when figures are complicated.|Design is separate from price or availability.
+context|Second-year lectures should be moved out of a room with unreliable speakers.|Teaching facilities do not address course material costs.
+context|Librarians should label areas where students can talk on the phone.|Campus sound policy is unrelated.
+@test|Office buildings should switch to renewable electricity.
+high|Switching office buildings to renewable electricity would lower the emissions tied to their daily operations.|Direct reason to change energy source.
+low|Running lights and computers from wind and sun could cut the pollution created at power stations.|Identifies how supply choices affect emissions.
+synonym|Commercial workplaces should obtain their power from clean sources such as wind and solar generation.|Rephrases buildings and renewable power.
+morphology|An office that renews its electrical supply contract could choose generators that rely on wind.|Uses office and electrical with a contracting mechanism.
+indirect|A landlord who buys on behalf of several tenants can negotiate a contract a small tenant could never obtain alone.|Describes a procurement pathway for the switch.
+low_off|Dog owners should clean up waste beside hiking trails.|Outdoor maintenance unrelated to power sourcing.
+shared|Office buildings should replace old switches because exposed wiring is unsafe.|Switch is electrical hardware rather than an energy source change.
+shared|Public agencies should switch to renewables for streetlights in rural areas.|The specific consuming assets are streetlights.
+context|Workers should be able to adjust the brightness of desk lamps.|Lighting comfort does not address energy sourcing.
+context|Office tenants should be offered lockers for coats and bags.|Building amenities are separate.
+@test|Cities should allow community gardens on vacant public lots.
+high|Allowing community gardens on vacant public lots would put idle land to use while giving neighbors a place to grow food.|Directly supports community use of vacant land.
+low|Neighbors without yards could raise vegetables together instead of watching unused ground fill with trash.|Describes a benefit of opening idle land.
+synonym|Municipalities should let local groups plant shared allotments on unused city property.|Rephrases authority, shared cultivation and vacant land.
+morphology|A city that permits gardening where its empty lots stand could bring more people outside.|Uses city, gardening and lots in alternate constructions.
+indirect|A lease must spell out who pays for water or the caretakers may lose access in the hottest week.|Identifies a condition for a viable project.
+low_off|Hospitals should offer more evening appointments for medical scans.|Health scheduling is unrelated.
+shared|Cities should allow street festivals to use vacant public lots on weekends.|Concerns a different use of public lots.
+shared|Community gardens should grow fewer pumpkins if their vines block paths.|Crop choice does not address access to vacant land.
+context|Parks should place more benches near playgrounds.|Nearby public-space policy without a cultivation or vacant-land link.
+context|Garden supply shops should give clearer instructions for sharpening tools.|Tool care is separate from allocating space.
+@test|Governments should introduce a deposit on beverage containers.
+high|A deposit on beverage containers would give buyers a reason to return empty bottles instead of leaving them on the sidewalk.|Directly explains the incentive.
+low|People are more likely to bring empties back if the shop gives them part of the price again.|Describes the refund mechanism without policy terminology.
+synonym|A refundable fee on bottles and cans would encourage customers to take them back for recycling.|Uses refundable fee for deposit and names the containers.
+morphology|When shoppers return bottled drinks' packaging, the money they deposited should be refunded immediately.|Uses bottled and deposited in alternate forms.
+indirect|Small kiosks need practical collection options because they often lack room to store a week's worth of returns.|Addresses a constraint on implementing returns.
+low_off|Insurance forms should explain how to report a stolen bicycle.|Claims procedure is irrelevant.
+shared|Governments should introduce safer procedures for depositing hazardous waste containers at municipal sites.|Deposit refers to disposal rather than a refund system.
+shared|Beverage containers should carry nutrition labels large enough to read.|Concerns container labeling.
+context|Restaurants should use smaller glasses so customers waste less water at meals.|Consumption and waste without a deposit link.
+context|A store should sell reusable shopping totes near its front entrance.|Retail sustainability intervention for a different item.
